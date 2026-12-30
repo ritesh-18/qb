@@ -1,0 +1,26 @@
+{
+  "name": "@qbank/worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsc -p tsconfig.json && concurrently -k -n tsc,node \"tsc -p tsconfig.json --watch --preserveWatchOutput\" \"node --env-file-if-exists=../../.env --watch dist/main.js\"",
+    "start": "node dist/main.js",
+    "test": "node --env-file-if-exists=../../.env dist/selftest.js"
+  },
+  "dependencies": {
+    "@qbank/shared": "*",
+    "bullmq": "^5.58.0",
+    "dockerode": "^4.0.7",
+    "ioredis": "^5.7.0",
+    "tar-stream": "^3.1.7"
+  },
+  "devDependencies": {
+    "@types/dockerode": "^3.3.42",
+    "@types/node": "^24.0.0",
+    "@types/tar-stream": "^3.1.4",
+    "concurrently": "^9.2.0"
+  }
+}

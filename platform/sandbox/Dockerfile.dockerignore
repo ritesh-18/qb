@@ -1,0 +1,8 @@
+**
+!sde/*/tests
+!ai/*/tests
+!dsa/*/tests
+!bug-squash/[0-9]*/tests
+!bug-squash/[0-9]*/checks
+!platform/sandbox/runner.mjs
+!platform/sandbox/vitest.config.mjs

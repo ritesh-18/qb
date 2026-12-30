@@ -1,0 +1,80 @@
+# Deploys main after CI passes. Needs repository secrets:
+#   APP_HOST, WORKER_HOST, SPEECH_HOST, SSH_USER, SSH_KEY  (or switch the ssh steps to AWS SSM send-command)
+# The web app deploys separately through Vercel's (or Amplify's) Git integration, root: platform/apps/web,
+# env VITE_API_URL=https://api.example.com
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  images:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.event.workflow_run.head_sha }}' }
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with: { registry: ghcr.io, username: '${{ github.actor }}', password: '${{ secrets.GITHUB_TOKEN }}' }
+      - name: API image
+        uses: docker/build-push-action@v6
+        with:
+          context: platform
+          file: platform/apps/api/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ghcr.io/${{ github.repository_owner }}/qbank-api:latest,ghcr.io/${{ github.repository_owner }}/qbank-api:${{ github.event.workflow_run.head_sha }}
+      - name: Sandbox image (tests baked in, so it changes whenever questions change)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: platform/sandbox/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ghcr.io/${{ github.repository_owner }}/qbank-sandbox:latest,ghcr.io/${{ github.repository_owner }}/qbank-sandbox:${{ github.event.workflow_run.head_sha }}
+
+      - name: Speech image (Kokoro fp32 + faster-whisper, models baked in)
+        uses: docker/build-push-action@v6
+        with:
+          context: platform/apps/speech
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ghcr.io/${{ github.repository_owner }}/qbank-speech:latest,ghcr.io/${{ github.repository_owner }}/qbank-speech:${{ github.event.workflow_run.head_sha }}
+
+  deploy:
+    needs: images
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      HAS_SPEECH_HOST: ${{ secrets.SPEECH_HOST != '' }}
+    steps:
+      - name: Worker first (new sandbox image has the new tests)
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.WORKER_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          script: sudo -u qbank bash /opt/qbank/repo/platform/infra/worker/deploy.sh ${{ github.event.workflow_run.head_sha }}
+      - name: Speech server (the API falls back to AWS Polly + Transcribe while it restarts)
+        if: env.HAS_SPEECH_HOST == 'true'
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.SPEECH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          script: bash /opt/qbank/repo/platform/infra/speech/deploy.sh ${{ github.event.workflow_run.head_sha }}
+      - name: API (migrations run on start, content re-synced)
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.APP_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          script: bash /opt/qbank/repo/platform/infra/app/deploy.sh ${{ github.event.workflow_run.head_sha }}

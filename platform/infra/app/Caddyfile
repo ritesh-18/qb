@@ -1,0 +1,14 @@
+# Automatic HTTPS (Let's Encrypt) for the API domain. Point an A record at this instance first.
+{$API_DOMAIN} {
+	encode gzip
+	# Server-sent events must not be buffered.
+	@stream path /api/stream
+	reverse_proxy @stream api:4000 {
+		flush_interval -1
+	}
+	reverse_proxy api:4000
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+}

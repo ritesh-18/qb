@@ -1,0 +1,52 @@
+{
+  "name": "@qbank/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsc -p tsconfig.json && concurrently -k -n tsc,node \"tsc -p tsconfig.json --watch --preserveWatchOutput\" \"node --env-file-if-exists=../../.env --watch dist/main.js\"",
+    "start": "node dist/main.js",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node --env-file-if-exists=../../.env dist/cli/migrate.js",
+    "content:sync": "node --env-file-if-exists=../../.env dist/cli/sync-content.js",
+    "seed": "node --env-file-if-exists=../../.env dist/cli/seed.js",
+    "admin:reset": "SEED_RESET_PASSWORD=1 node --env-file-if-exists=../../.env dist/cli/seed.js",
+    "test:ai": "node dist/cli/test-ai.js",
+    "test": "node dist/cli/test-ai.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/bedrock-sdk": "^1.4.2",
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@aws-sdk/client-bedrock-runtime": "^3.1197.0",
+    "@aws-sdk/client-polly": "^3.1197.0",
+    "@aws-sdk/client-transcribe-streaming": "^3.1197.0",
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/platform-express": "^11.1.0",
+    "@node-rs/argon2": "^2.0.2",
+    "@qbank/shared": "*",
+    "bullmq": "^5.58.0",
+    "cookie-parser": "^1.4.7",
+    "drizzle-orm": "^0.44.0",
+    "helmet": "^8.1.0",
+    "ioredis": "^5.7.0",
+    "mammoth": "^1.13.1",
+    "nodemailer": "^7.0.0",
+    "pg": "^8.16.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "unpdf": "^3.1.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.9",
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.0.0",
+    "@types/nodemailer": "^7.0.0",
+    "@types/pg": "^8.15.0",
+    "concurrently": "^9.2.0",
+    "drizzle-kit": "^0.31.4"
+  }
+}

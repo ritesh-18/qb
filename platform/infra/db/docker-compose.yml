@@ -1,0 +1,31 @@
+# EC2 #2, the database server. Port 5432 is published on the PRIVATE IP only;
+# the security group must allow 5432 from the app server's security group and nothing else.
+name: qbank-db
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: qbank
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: qbank
+    command:
+      - postgres
+      - -c
+      - shared_buffers=256MB
+      - -c
+      - effective_cache_size=768MB
+      - -c
+      - max_connections=100
+      - -c
+      - log_min_duration_statement=500
+    ports: ['${PRIVATE_IP:?set PRIVATE_IP}:5432:5432']
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U qbank -d qbank']
+      interval: 5s
+      retries: 20
+
+volumes:
+  pgdata:

@@ -1,0 +1,18 @@
+{
+  "name": "bug-squash-practice",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "CHECKS=1 vitest run",
+    "test:solution": "SOLUTION=1 vitest run",
+    "check:solution": "SOLUTION=1 CHECKS=1 vitest run",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.0.0"
+  }
+}

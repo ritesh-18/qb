@@ -1,0 +1,22 @@
+[Unit]
+Description=qbank sandbox worker (runs submissions in gVisor containers)
+After=docker.service network-online.target
+Requires=docker.service
+
+[Service]
+User=qbank
+Group=qbank
+WorkingDirectory=/opt/qbank/repo/platform/apps/worker
+EnvironmentFile=/opt/qbank/worker.env
+ExecStart=/usr/bin/node dist/main.js
+Restart=always
+RestartSec=3
+# Let in-flight runs finish on deploys.
+KillSignal=SIGTERM
+TimeoutStopSec=40
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

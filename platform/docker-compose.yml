@@ -1,0 +1,75 @@
+# Local stack. Ports avoid the common defaults (5432/6379/3000) so it can run beside other projects.
+#   docker compose up -d postgres redis mailpit     # infra only; run api/worker/web with `npm run dev`
+#   docker compose --profile app up -d --build      # everything except the worker, which runs on the host
+#   docker compose up -d --build speech             # interview voice: Kokoro fp32 + faster-whisper (CPU) on :8100
+name: qbank
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: qbank
+      POSTGRES_PASSWORD: qbank
+      POSTGRES_DB: qbank
+    ports: ['5544:5432']
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U qbank -d qbank']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    command: ['redis-server', '--appendonly', 'yes', '--maxmemory-policy', 'noeviction']
+    ports: ['6390:6379']
+    volumes: [redisdata:/data]
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Catches every email locally. Inbox UI: http://localhost:8026
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ['1026:1025', '8026:8025']
+
+  # Interview voice (apps/speech): Kokoro-82M fp32 speaks, faster-whisper listens. CPU only.
+  speech:
+    build: { context: apps/speech }
+    image: qbank-speech:local
+    environment:
+      SPEECH_TOKEN: ${SPEECH_TOKEN:-}
+    ports: ['8100:8000']
+    restart: unless-stopped
+
+  api:
+    profiles: [app]
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    env_file: [{ path: .env, required: false }]
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://qbank:qbank@postgres:5432/qbank
+      REDIS_URL: redis://redis:6379
+      SMTP_URL: smtp://mailpit:1025
+      APP_URL: http://localhost:8080
+      API_URL: http://localhost:8080
+      COOKIE_SECURE: 'false'
+      CONTENT_DIR: /content
+      SPEECH_URL: http://speech:8000
+    volumes: ['..:/content:ro']
+    ports: ['4000:4000']
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  web:
+    profiles: [app]
+    build: { context: ., dockerfile: apps/web/Dockerfile }
+    ports: ['8080:80']
+    depends_on: [api]
+
+volumes:
+  pgdata:
+  redisdata:

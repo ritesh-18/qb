@@ -1,0 +1,50 @@
+# EC2 #1, the app server: API + Redis + Caddy (automatic HTTPS).
+# Postgres runs on its own instance (infra/db). The worker runs on its own instance (infra/worker).
+#   cp .env.example .env && docker compose up -d
+name: qbank
+
+services:
+  api:
+    image: ${API_IMAGE:-ghcr.io/OWNER/qbank-api:latest}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
+      CONTENT_DIR: /content
+    volumes:
+      - ../repo:/content:ro # the practice/ repo checkout, updated by deploy.sh (git checkout)
+    depends_on:
+      redis: { condition: service_healthy }
+    deploy:
+      resources:
+        limits: { memory: 768m }
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    # The worker EC2 connects to Redis over the private network (port 6379, security group: worker only).
+    command: ['redis-server', '--requirepass', '${REDIS_PASSWORD}', '--appendonly', 'yes', '--maxmemory', '256mb', '--maxmemory-policy', 'noeviction']
+    ports: ['${PRIVATE_IP:-127.0.0.1}:6379:6379']
+    volumes: [redis:/data]
+    healthcheck:
+      test: ['CMD', 'redis-cli', '-a', '${REDIS_PASSWORD}', 'ping']
+      interval: 5s
+      retries: 20
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ['80:80', '443:443']
+    environment:
+      API_DOMAIN: ${API_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [api]
+
+volumes:
+  redis:
+  caddy_data:
+  caddy_config:

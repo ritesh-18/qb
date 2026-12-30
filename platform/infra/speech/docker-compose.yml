@@ -1,0 +1,15 @@
+# Speech server for interview voice: Kokoro-82M fp32 (speaks) + faster-whisper small.en (listens), CPU only.
+# Runs on its own EC2 instance (c7i.2xlarge recommended), reachable only from the app server.
+#   cd /opt/qbank-speech && docker compose up -d
+services:
+  speech:
+    image: ${SPEECH_IMAGE:-ghcr.io/OWNER/qbank-speech:latest}
+    environment:
+      SPEECH_TOKEN: ${SPEECH_TOKEN:?set SPEECH_TOKEN in .env}
+      # Measured best on 8-vCPU boxes; raise STT_THREADS on bigger instances.
+      TTS_THREADS: ${TTS_THREADS:-4}
+      STT_THREADS: ${STT_THREADS:-4}
+      WHISPER_MODEL: ${WHISPER_MODEL:-small.en}
+    ports: ['${PRIVATE_IP:-0.0.0.0}:8000:8000']
+    restart: unless-stopped
+    logging: { driver: json-file, options: { max-size: 10m, max-file: '3' } }

@@ -1,0 +1,100 @@
+# CI for the whole repo: the question bank AND the platform.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Every question must stay honest: reference solutions pass, starters fail.
+  question-bank:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        track: [sde, ai, dsa, bug-squash]
+    defaults:
+      run:
+        working-directory: ${{ matrix.track }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: '${{ matrix.track }}/package-lock.json' }
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Reference solutions pass
+        run: npm run ${{ matrix.track == 'bug-squash' && 'check:solution' || 'test:solution' }}
+      - name: Starters fail (every test must fail against the stub)
+        if: matrix.track != 'bug-squash'
+        run: |
+          npx vitest run --reporter=json --outputFile=stub.json || true
+          node -e "const r=require('./stub.json'); if (r.numPassedTests>0) { console.error(r.numPassedTests+' tests pass against the starters'); process.exit(1) } console.log('all '+r.numFailedTests+' tests fail against the starters')"
+
+  platform:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: platform
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: { POSTGRES_USER: qbank, POSTGRES_PASSWORD: qbank, POSTGRES_DB: qbank }
+        ports: ['5544:5432']
+        options: --health-cmd "pg_isready -U qbank" --health-interval 3s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ['6390:6379']
+      mailpit:
+        image: axllent/mailpit:latest
+        ports: ['1026:1025', '8026:8025']
+    env:
+      DATABASE_URL: postgres://qbank:qbank@localhost:5544/qbank
+      REDIS_URL: redis://localhost:6390
+      SMTP_URL: smtp://localhost:1026
+      CONTENT_DIR: ${{ github.workspace }}
+      SANDBOX_IMAGE: qbank-sandbox:ci
+      AI_PROVIDER: mock # the smoke test exercises the assistant without a real key
+      SPEECH_PROVIDER: mock # and interview speech without the speech server or AWS
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: platform/package-lock.json }
+      - run: npm ci
+      - run: npm run build
+      - name: Build the sandbox image
+        run: docker build -f platform/sandbox/Dockerfile -t qbank-sandbox:ci .
+        working-directory: .
+      - name: Sandbox security checks (network, filesystem, limits, timeouts)
+        run: npm test -w @qbank/worker
+      - name: AI provider checks (OpenAI + Gemini code paths against a local fake server)
+        run: npm test -w @qbank/api
+      - name: Migrate, seed, sync
+        run: |
+          npm run db:migrate
+          npm run seed
+          npm run content:sync
+      - name: Start API and worker
+        run: |
+          (cd apps/api && nohup node dist/main.js > ../../api.log 2>&1 &)
+          (cd apps/worker && nohup node dist/main.js > ../../worker.log 2>&1 &)
+          for i in $(seq 1 30); do curl -sf localhost:4000/api/health && break; sleep 1; done
+      - name: End-to-end smoke test
+        run: node scripts/smoke.mjs http://localhost:4000
+      - name: Logs
+        if: failure()
+        run: tail -n 200 api.log worker.log
+      - name: Speech service (Kokoro fp32 + faster-whisper) round-trip
+        run: |
+          docker build -t qbank-speech:ci apps/speech
+          docker run -d --name speech -p 8100:8000 -e SPEECH_TOKEN=ci-token qbank-speech:ci
+          python3 apps/speech/selftest.py http://localhost:8100 ci-token
+      - name: Docker images build
+        working-directory: .
+        run: |
+          docker build -f platform/apps/api/Dockerfile -t qbank-api:ci platform
+          docker build -f platform/apps/web/Dockerfile -t qbank-web:ci platform

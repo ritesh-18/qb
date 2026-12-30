@@ -1,0 +1,23 @@
+{
+  "name": "qbank-platform",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "build": "npm run build -w @qbank/shared && npm run build -w @qbank/api -w @qbank/worker -w @qbank/web",
+    "typecheck": "npm run build -w @qbank/shared && npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "infra:up": "docker compose up -d postgres redis mailpit",
+    "infra:down": "docker compose down",
+    "sandbox:build": "docker build -f sandbox/Dockerfile -t qbank-sandbox:local ..",
+    "db:migrate": "npm run db:migrate -w @qbank/api",
+    "content:sync": "npm run content:sync -w @qbank/api",
+    "seed": "npm run seed -w @qbank/api",
+    "dev": "concurrently -k -n shared,api,worker,web -c gray,blue,magenta,green \"npm run dev -w @qbank/shared\" \"npm run dev -w @qbank/api\" \"npm run dev -w @qbank/worker\" \"npm run dev -w @qbank/web\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "typescript": "~5.9.3"
+  },
+  "engines": { "node": ">=22.12" }
+}
