@@ -14,7 +14,7 @@ if ! swapon --show | grep -q /swapfile; then
   grep -q /swapfile /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
 fi
 
-apt-get update -q && apt-get install -y -q git amazon-ecr-credential-helper
+apt-get update -q && apt-get install -y -q git
 command -v aws >/dev/null || snap install aws-cli --classic
 mkdir -p /opt/qbank
 if [ ! -d /opt/qbank/repo/.git ]; then git clone --quiet "$REPO_URL" /opt/qbank/repo; fi
@@ -25,9 +25,11 @@ if ! command -v runsc >/dev/null || ! command -v node >/dev/null; then
   bash /opt/qbank/repo/platform/infra/worker/setup.sh
 fi
 
-umask 077
-aws ssm get-parameter --region "$REGION" --with-decryption --name /qbank/worker-env --query Parameter.Value --output text > /opt/qbank/worker.env
-umask 022
+# After Docker is in (setup.sh): no recommends, or apt pulls Ubuntu's docker.io next to docker-ce.
+apt-get install -y -q --no-install-recommends amazon-ecr-credential-helper
+ENV_BODY="$(aws ssm get-parameter --region "$REGION" --with-decryption --name /qbank/worker-env --query Parameter.Value --output text)"
+case "$ENV_BODY" in *REDIS_URL=*) ;; *) echo "could not read /qbank/worker-env from SSM" >&2; exit 1;; esac
+install -m 600 /dev/null /opt/qbank/worker.env && printf '%s\n' "$ENV_BODY" > /opt/qbank/worker.env && unset ENV_BODY
 chown -R qbank:qbank /opt/qbank
 chmod 600 /opt/qbank/worker.env
 
@@ -52,4 +54,4 @@ sleep 5
 systemctl is-active qbank-worker
 journalctl -u qbank-worker -n 5 --no-pager
 docker image prune -f >/dev/null
-echo "worker deployed at $(git -C /opt/qbank/repo rev-parse --short HEAD)"
+echo "worker deployed at $(sudo -u qbank git -C /opt/qbank/repo rev-parse --short HEAD)"
