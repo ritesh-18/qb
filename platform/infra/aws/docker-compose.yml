@@ -1,0 +1,69 @@
+# App server on AWS (one EC2): web (Caddy + built site), API, Postgres, Redis.
+# The worker runs on its own EC2 and reaches Redis on this server's private IP.
+# /opt/qbank/app/.env is written by fetch-env.sh from SSM Parameter Store; never commit it.
+name: qbank
+
+services:
+  web:
+    image: ${WEB_IMAGE}
+    restart: unless-stopped
+    ports: ['80:80', '443:443', '443:443/udp']
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN}
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [api]
+
+  api:
+    image: ${API_IMAGE}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://qbank:${POSTGRES_PASSWORD}@postgres:5432/qbank
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
+      CONTENT_DIR: /content
+    volumes:
+      - ../repo:/content:ro # the practice/ repo checkout (question bank)
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    deploy:
+      resources:
+        limits: { memory: 700m }
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: qbank
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: qbank
+    command: ['postgres', '-c', 'shared_buffers=128MB', '-c', 'effective_cache_size=512MB', '-c', 'max_connections=50', '-c', 'log_min_duration_statement=500']
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U qbank -d qbank']
+      interval: 5s
+      retries: 20
+    deploy:
+      resources:
+        limits: { memory: 400m }
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ['redis-server', '--requirepass', '${REDIS_PASSWORD}', '--appendonly', 'yes', '--maxmemory', '200mb', '--maxmemory-policy', 'noeviction']
+    # Published on the private IP only; the security group allows 6379 from the worker only.
+    ports: ['${PRIVATE_IP}:6379:6379']
+    volumes: [redis:/data]
+    healthcheck:
+      test: ['CMD', 'redis-cli', '-a', '${REDIS_PASSWORD}', 'ping']
+      interval: 5s
+      retries: 20
+
+volumes:
+  pgdata:
+  redis:
+  caddy_data:
+  caddy_config:

@@ -2,3 +2,6 @@
 **/dist
 .env
 *.log
+*.local
+.env.*
+!.env.example
