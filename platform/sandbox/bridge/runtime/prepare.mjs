@@ -14,7 +14,7 @@ export const LABELS = { ts: 'TypeScript', js: 'JavaScript', python: 'Python', ja
 export const FILE_RULES = { ts: /\.ts$/, js: /\.(js|mjs)$/, python: /\.py$/, java: /\.java$/, cpp: /\.(cpp|cc|h|hpp)$/ };
 // Only part of a native call's own time counts towards a speed test (LeetCode-style allowance per language).
 const FACTOR = { python: 0.3, java: 0.8, cpp: 1 };
-const TEST_TIMEOUT = { js: 10_000, python: 60_000, java: 60_000, cpp: 60_000 };
+const TEST_TIMEOUT = { js: 10_000, python: 100_000, java: 100_000, cpp: 100_000 };
 
 function writeFiles(dir, files, rule) {
   mkdirSync(dir, { recursive: true });

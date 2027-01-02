@@ -27,7 +27,7 @@ async function main() {
     connection,
     concurrency: config.concurrency,
     name: `worker@${hostname()}`,
-    lockDuration: config.timeoutMs * 3 + 30_000,
+    lockDuration: config.timeoutMs * 6 + 30_000,
     removeOnComplete: { age: 3600, count: 1000 },
     removeOnFail: { age: 24 * 3600 },
   });

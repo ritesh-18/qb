@@ -18,7 +18,10 @@ apt-get update -q && apt-get install -y -q git
 command -v aws >/dev/null || snap install aws-cli --classic
 mkdir -p /opt/qbank
 if [ ! -d /opt/qbank/repo/.git ]; then git clone --quiet "$REPO_URL" /opt/qbank/repo; fi
-git -C /opt/qbank/repo fetch --quiet origin && git -C /opt/qbank/repo checkout --quiet --force "$REF"
+# -c safe.directory: the checkout may belong to another user (qbank), and root has no HOME under SSM
+GIT="git -c safe.directory=/opt/qbank/repo -C /opt/qbank/repo"
+$GIT fetch --quiet origin
+$GIT checkout --quiet --force "$REF"
 
 # Docker + gVisor + Node 24 + the systemd unit (one time).
 if ! command -v runsc >/dev/null || ! command -v node >/dev/null; then
@@ -54,4 +57,4 @@ sleep 5
 systemctl is-active qbank-worker
 journalctl -u qbank-worker -n 5 --no-pager
 docker image prune -f >/dev/null
-echo "worker deployed at $(sudo -u qbank git -C /opt/qbank/repo rev-parse --short HEAD)"
+echo "worker deployed at $($GIT rev-parse --short HEAD)"

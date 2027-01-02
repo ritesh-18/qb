@@ -35,7 +35,10 @@ echo "{\"credHelpers\":{\"$REGISTRY\":\"ecr-login\"}}" > /root/.docker/config.js
 # The question bank (read by the API as content).
 mkdir -p /opt/qbank/app
 if [ ! -d /opt/qbank/repo/.git ]; then git clone --quiet "$REPO_URL" /opt/qbank/repo; fi
-git -C /opt/qbank/repo fetch --quiet origin && git -C /opt/qbank/repo checkout --quiet --force "$REF"
+# -c safe.directory: the checkout may belong to another user (qbank), and root has no HOME under SSM
+GIT="git -c safe.directory=/opt/qbank/repo -C /opt/qbank/repo"
+$GIT fetch --quiet origin
+$GIT checkout --quiet --force "$REF"
 
 cd /opt/qbank/app
 # docker-compose.yml and backup.sh are put here by the caller (SSM) or copied from the repo.
@@ -59,4 +62,4 @@ BUCKET="$(grep -E '^BACKUP_BUCKET=' .env | cut -d= -f2- || true)"
 if [ -n "$BUCKET" ]; then
   echo "30 2 * * * root BACKUP_BUCKET=$BUCKET PATH=/usr/local/bin:/usr/bin:/bin:/snap/bin bash /opt/qbank/app/backup.sh >> /var/log/qbank-backup.log 2>&1" > /etc/cron.d/qbank-backup
 fi
-echo "app deployed at $(git -C /opt/qbank/repo rev-parse --short HEAD)"
+echo "app deployed at $($GIT rev-parse --short HEAD)"

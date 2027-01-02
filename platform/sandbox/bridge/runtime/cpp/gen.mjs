@@ -523,8 +523,10 @@ export function build({ spec, files, dir, runtimeDir }) {
   if (!Object.keys(files).some((f) => f === 'solution.cpp')) return { ok: false, error: 'Add your code in solution.cpp.' };
   writeFileSync(join(dir, 'qb_main.cpp'), src);
   const pch = join(runtimeDir, 'cpp/qb_pch.hpp');
+  const lib = join(runtimeDir, 'cpp/libqb.a'); // the compiled-once runtime (built in the image)
   const flags = ['-std=gnu++20', '-O2', '-pipe', '-w', '-fno-diagnostics-color', '-fmax-errors=8'];
-  const args = [...flags, '-include', existsSync(pch) ? pch : join(runtimeDir, 'cpp/qb_runtime.hpp'), '-I', join(runtimeDir, 'cpp'), '-I', dir, '-o', join(dir, 'prog'), join(dir, 'qb_main.cpp'), '-lpthread'];
+  const runtime = existsSync(lib) ? [lib] : [join(runtimeDir, 'cpp/qb_runtime.cpp')];
+  const args = [...flags, '-include', existsSync(pch + '.gch') ? pch : join(runtimeDir, 'cpp/qb_runtime.hpp'), '-I', join(runtimeDir, 'cpp'), '-I', dir, '-o', join(dir, 'prog'), join(dir, 'qb_main.cpp'), ...runtime, '-lpthread'];
   const r = spawnSync('g++', args, { encoding: 'utf8', timeout: 90_000 });
   if (r.status !== 0) return { ok: false, error: r.error ? `C++ compiler failed: ${r.error.message}` : friendlyErrors(r.stderr || '', spec) };
   return { ok: true, cmd: [join(dir, 'prog')] };

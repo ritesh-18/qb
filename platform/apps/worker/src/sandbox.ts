@@ -34,7 +34,7 @@ export async function runInSandbox(input: SandboxInput, signal?: AbortSignal): P
   // Python / Java / C++ run through the language bridge (compile step + a second process): more time and memory.
   const lang = input.language ?? 'ts';
   const bridged = lang === 'python' || lang === 'java' || lang === 'cpp';
-  const timeoutMs = bridged ? config.timeoutMs * 3 : config.timeoutMs;
+  const timeoutMs = bridged ? config.timeoutMs * 6 : config.timeoutMs;
   const memoryMb = lang === 'java' ? Math.max(config.memoryMb, 1280) : bridged ? Math.max(config.memoryMb, 1024) : config.memoryMb;
   const mem = memoryMb * 1024 * 1024;
   const container = await docker.createContainer({
@@ -123,7 +123,7 @@ function tail(s: string): string {
 }
 
 /** Removes sandbox containers left behind by a crash (older than the timeout + margin). */
-export async function cleanupStale(maxAgeMs = config.timeoutMs * 3 + 60_000): Promise<number> {
+export async function cleanupStale(maxAgeMs = config.timeoutMs * 6 + 60_000): Promise<number> {
   const list = await docker.listContainers({ all: true, filters: { label: [`${SANDBOX_LABEL}=true`] } });
   const now = Date.now() / 1000;
   let removed = 0;
