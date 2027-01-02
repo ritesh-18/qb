@@ -1,0 +1,224 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "113-house-robber-ii",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "robCircle": [
+   "L1",
+   "L2"
+  ],
+  "TreeNode": [
+   "L3"
+  ],
+  "fromArray": [
+   "L3"
+  ],
+  "robTree": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "TreeNode",
+   "user": false,
+   "role": "node",
+   "ctor": {
+    "params": [
+     {
+      "name": "val",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "left",
+      "type": {
+       "t": "nullable",
+       "of": {
+        "t": "ref",
+        "name": "TreeNode"
+       }
+      },
+      "default": "null"
+     },
+     {
+      "name": "right",
+      "type": {
+       "t": "nullable",
+       "of": {
+        "t": "ref",
+        "name": "TreeNode"
+       }
+      },
+      "default": "null"
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "val",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "left",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "TreeNode"
+      }
+     }
+    },
+    {
+     "name": "right",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "TreeNode"
+      }
+     }
+    }
+   ],
+   "methods": []
+  },
+  {
+   "kind": "function",
+   "name": "fromArray",
+   "user": false,
+   "mutates": false,
+   "params": [
+    {
+     "name": "values",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "nullable",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "nullable",
+    "of": {
+     "t": "ref",
+     "name": "TreeNode"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "toArray",
+   "user": false,
+   "mutates": true,
+   "params": [
+    {
+     "name": "root",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "TreeNode"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int"
+     }
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "robCircle",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "robTree",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "root",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "TreeNode"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  }
+ ],
+ "types": {
+  "TreeNode": {
+   "kind": "class"
+  }
+ },
+ "throws": [
+  "robCircle"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// ---- Given: tree helpers for L3. These are finished; don't change them. ----\nexport class TreeNode {\n  constructor(\n    public val: number,\n    public left: TreeNode | null = null,\n    public right: TreeNode | null = null,\n  ) {}\n}\n\n/** Builds a tree from LeetCode-style level order: `null` marks a missing child. */\nexport function fromArray(values: (number | null)[]): TreeNode | null {\n  if (values.length === 0 || values[0] == null) return null;\n  const root = new TreeNode(values[0]);\n  const queue: TreeNode[] = [root];\n  let head = 0;\n  let i = 1;\n  while (head < queue.length && i < values.length) {\n    const node = queue[head++]!;\n    const l = values[i++];\n    if (l != null) queue.push((node.left = new TreeNode(l)));\n    if (i < values.length) {\n      const r = values[i++];\n      if (r != null) queue.push((node.right = new TreeNode(r)));\n    }\n  }\n  return root;\n}\n\n/** The reverse of fromArray, with trailing nulls removed. */\nexport function toArray(root: TreeNode | null): (number | null)[] {\n  const out: (number | null)[] = [];\n  const queue: (TreeNode | null)[] = [root];\n  let head = 0;\n  while (head < queue.length) {\n    const node = queue[head++]!;\n    out.push(node ? node.val : null);\n    if (node) queue.push(node.left, node.right);\n  }\n  while (out.length > 0 && out[out.length - 1] === null) out.pop();\n  return out;\n}\n// ---- end of given code ----\n\n// L1 (and L2: O(n) time, O(1) extra space)\nexport function robCircle(nums: number[]): number {\n  throw new Error('TODO');\n}\n\n// L3\nexport function robTree(root: TreeNode | null): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

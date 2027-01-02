@@ -1,0 +1,382 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "078-document-loader",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "normalizeText": [
+   "L1"
+  ],
+  "loadText": [
+   "L1"
+  ],
+  "parseFrontMatter": [
+   "L1"
+  ],
+  "loadMarkdown": [
+   "L1"
+  ],
+  "decodeEntities": [
+   "L2"
+  ],
+  "htmlToText": [
+   "L2"
+  ],
+  "loadHtml": [
+   "L2"
+  ],
+  "loadPdfPages": [
+   "L3"
+  ],
+  "pageAt": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "normalizeText",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "s",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "loadText",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "id",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "raw",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "Doc"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "parseFrontMatter",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "raw",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "data",
+      "type": {
+       "t": "record",
+       "k": {
+        "t": "string"
+       },
+       "v": {
+        "t": "ref",
+        "name": "MetaValue"
+       }
+      }
+     },
+     {
+      "name": "body",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "function",
+   "name": "loadMarkdown",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "id",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "raw",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "Doc"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "decodeEntities",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "s",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "htmlToText",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "html",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "loadHtml",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "id",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "html",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "Doc"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "loadPdfPages",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "id",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "pages",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "PageInput"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "PdfDoc"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "pageAt",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "doc",
+     "type": {
+      "t": "ref",
+      "name": "PdfDoc"
+     }
+    },
+    {
+     "name": "offset",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  }
+ ],
+ "types": {
+  "Doc": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "id",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "metadata",
+     "type": {
+      "t": "record",
+      "k": {
+       "t": "string"
+      },
+      "v": {
+       "t": "ref",
+       "name": "MetaValue"
+      }
+     }
+    }
+   ]
+  },
+  "MetaValue": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "string"
+     },
+     {
+      "t": "double"
+     },
+     {
+      "t": "bool"
+     },
+     {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  },
+  "PageInput": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "pageNumber",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ]
+  },
+  "PdfDoc": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "pageSpans",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "PageSpan"
+      }
+     }
+    }
+   ]
+  },
+  "PageSpan": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "page",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "start",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "end",
+     "type": {
+      "t": "int"
+     }
+    }
+   ]
+  }
+ },
+ "throws": [
+  "loadPdfPages",
+  "pageAt",
+  "parseFrontMatter"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type MetaValue = string | number | boolean | string[];\n\nexport interface Doc {\n  id: string;\n  text: string;\n  metadata: Record<string, MetaValue>;\n}\n\nexport interface PageInput {\n  pageNumber: number;\n  text: string;\n}\n\nexport interface PageSpan {\n  page: number;\n  start: number;\n  end: number;\n}\n\nexport interface PdfDoc extends Doc {\n  pageSpans: PageSpan[];\n}\n\n// ---------- L1 ----------\n\nexport function normalizeText(s: string): string {\n  throw new Error('TODO');\n}\n\nexport function loadText(id: string, raw: string): Doc {\n  throw new Error('TODO');\n}\n\nexport function parseFrontMatter(raw: string): { data: Record<string, MetaValue>; body: string } {\n  throw new Error('TODO');\n}\n\nexport function loadMarkdown(id: string, raw: string): Doc {\n  throw new Error('TODO');\n}\n\n// ---------- L2 ----------\n\nexport function decodeEntities(s: string): string {\n  throw new Error('TODO');\n}\n\nexport function htmlToText(html: string): string {\n  throw new Error('TODO');\n}\n\nexport function loadHtml(id: string, html: string): Doc {\n  throw new Error('TODO');\n}\n\n// ---------- L3 ----------\n\nexport function loadPdfPages(id: string, pages: PageInput[]): PdfDoc {\n  throw new Error('TODO');\n}\n\nexport function pageAt(doc: PdfDoc, offset: number): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

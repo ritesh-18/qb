@@ -1,0 +1,148 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "081-subsets",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L3"
+   ],
+   "unsupported": {
+    "subsetsLazy": "it is a generator"
+   },
+   "note": "L2 is TypeScript/JavaScript-only in Java for now (subsetsLazy: it is a generator)."
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L3"
+   ],
+   "unsupported": {
+    "subsetsLazy": "it is a generator"
+   },
+   "note": "L2 is TypeScript/JavaScript-only in C++ for now (subsetsLazy: it is a generator)."
+  }
+ },
+ "levels": {
+  "subsets": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "subsetsLazy": [
+   "L2"
+  ],
+  "subsetsWithSum": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "subsets",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "array",
+     "of": {
+      "t": "int"
+     }
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "subsetsLazy",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "gen",
+    "of": {
+     "t": "array",
+     "of": {
+      "t": "int"
+     }
+    }
+   },
+   "generator": true
+  },
+  {
+   "kind": "function",
+   "name": "subsetsWithSum",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "target",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "array",
+     "of": {
+      "t": "int"
+     }
+    }
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "subsets",
+  "subsetsWithSum"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1: every subset (the power set) of distinct numbers.\n// Throws RangeError if nums contains a duplicate value.\nexport function subsets(nums: number[]): number[][] {\n  throw new Error('TODO');\n}\n\n// L2: the same subsets, produced lazily one at a time with O(n) extra memory.\n// Each yielded array must be a fresh copy.\nexport function* subsetsLazy(nums: number[]): Generator<number[], void, undefined> {\n  throw new Error('TODO');\n}\n\n// L3: every subset whose sum equals target. Values may be negative.\nexport function subsetsWithSum(nums: number[], target: number): number[][] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

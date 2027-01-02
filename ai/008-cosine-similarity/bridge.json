@@ -1,0 +1,508 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "008-cosine-similarity",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "dot": [
+   "L1"
+  ],
+  "norm": [
+   "L1"
+  ],
+  "cosine": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "normalize": [
+   "L1"
+  ],
+  "VectorMatrix": [
+   "L2",
+   "L3"
+  ],
+  "quantizeInt8": [
+   "L3"
+  ],
+  "dequantize": [
+   "L3"
+  ],
+  "Int8Matrix": [
+   "L3"
+  ],
+  "recallAtK": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "dot",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "ref",
+      "name": "Vec"
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "ref",
+      "name": "Vec"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "norm",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "ref",
+      "name": "Vec"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "cosine",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "ref",
+      "name": "Vec"
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "ref",
+      "name": "Vec"
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "normalize",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "ref",
+      "name": "Vec"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "double"
+    }
+   }
+  },
+  {
+   "kind": "class",
+   "name": "VectorMatrix",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "dim",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "capacity",
+      "type": {
+       "t": "int"
+      },
+      "default": "16"
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "dim",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "methods": [
+    {
+     "name": "size",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "add",
+     "mutates": false,
+     "params": [
+      {
+       "name": "v",
+       "type": {
+        "t": "ref",
+        "name": "Vec"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "row",
+     "mutates": true,
+     "params": [
+      {
+       "name": "i",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Float32Array"
+     }
+    },
+    {
+     "name": "topK",
+     "mutates": false,
+     "params": [
+      {
+       "name": "query",
+       "type": {
+        "t": "ref",
+        "name": "Vec"
+       }
+      },
+      {
+       "name": "k",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Hit"
+      }
+     }
+    },
+    {
+     "name": "topKBatch",
+     "mutates": false,
+     "params": [
+      {
+       "name": "queries",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "ref",
+         "name": "Vec"
+        }
+       }
+      },
+      {
+       "name": "k",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Hit"
+       }
+      }
+     }
+    },
+    {
+     "name": "bytes",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "function",
+   "name": "quantizeInt8",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "v",
+     "type": {
+      "t": "ref",
+      "name": "Vec"
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "QuantizedVec"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "dequantize",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "q",
+     "type": {
+      "t": "ref",
+      "name": "QuantizedVec"
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "Float32Array"
+   }
+  },
+  {
+   "kind": "class",
+   "name": "Int8Matrix",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "dim",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "dim",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "methods": [
+    {
+     "name": "size",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "add",
+     "mutates": false,
+     "params": [
+      {
+       "name": "v",
+       "type": {
+        "t": "ref",
+        "name": "Vec"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "topK",
+     "mutates": false,
+     "params": [
+      {
+       "name": "query",
+       "type": {
+        "t": "ref",
+        "name": "Vec"
+       }
+      },
+      {
+       "name": "k",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Hit"
+      }
+     }
+    },
+    {
+     "name": "bytes",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "function",
+   "name": "recallAtK",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "truth",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    },
+    {
+     "name": "approx",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  }
+ ],
+ "types": {
+  "Vec": {
+   "kind": "alias",
+   "type": {
+    "t": "array",
+    "of": {
+     "t": "double"
+    }
+   }
+  },
+  "Float32Array": {
+   "kind": "external"
+  },
+  "Hit": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "index",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "score",
+      "type": {
+       "t": "double"
+      }
+     }
+    ]
+   }
+  },
+  "QuantizedVec": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "data",
+      "type": {
+       "t": "ref",
+       "name": "Int8Array"
+      }
+     },
+     {
+      "name": "scale",
+      "type": {
+       "t": "double"
+      }
+     }
+    ]
+   }
+  },
+  "Int8Array": {
+   "kind": "external"
+  }
+ },
+ "throws": [
+  "add",
+  "cosine",
+  "dot",
+  "recallAtK",
+  "row",
+  "topK"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Vec = ArrayLike<number>;\nexport type Hit = { index: number; score: number };\nexport type QuantizedVec = { data: Int8Array; scale: number };\n\n// L1\nexport function dot(a: Vec, b: Vec): number {\n  throw new Error('TODO');\n}\n\nexport function norm(a: Vec): number {\n  throw new Error('TODO');\n}\n\nexport function cosine(a: Vec, b: Vec): number {\n  throw new Error('TODO');\n}\n\nexport function normalize(a: Vec): number[] {\n  throw new Error('TODO');\n}\n\n// L2\nexport class VectorMatrix {\n  constructor(readonly dim: number, capacity = 16) {\n    throw new Error('TODO');\n  }\n\n  get size(): number {\n    throw new Error('TODO');\n  }\n\n  add(v: Vec): number {\n    throw new Error('TODO');\n  }\n\n  row(i: number): Float32Array {\n    throw new Error('TODO');\n  }\n\n  topK(query: Vec, k: number): Hit[] {\n    throw new Error('TODO');\n  }\n\n  topKBatch(queries: Vec[], k: number): Hit[][] {\n    throw new Error('TODO');\n  }\n\n  bytes(): number {\n    throw new Error('TODO');\n  }\n}\n\n// L3\nexport function quantizeInt8(v: Vec): QuantizedVec {\n  throw new Error('TODO');\n}\n\nexport function dequantize(q: QuantizedVec): Float32Array {\n  throw new Error('TODO');\n}\n\nexport class Int8Matrix {\n  constructor(readonly dim: number) {\n    throw new Error('TODO');\n  }\n\n  get size(): number {\n    throw new Error('TODO');\n  }\n\n  add(v: Vec): number {\n    throw new Error('TODO');\n  }\n\n  topK(query: Vec, k: number): Hit[] {\n    throw new Error('TODO');\n  }\n\n  bytes(): number {\n    throw new Error('TODO');\n  }\n}\n\nexport function recallAtK(truth: number[][], approx: number[][]): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

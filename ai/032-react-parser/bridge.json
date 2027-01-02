@@ -1,0 +1,403 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "032-react-parser",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "ReActParseError": [
+   "L1"
+  ],
+  "parseReAct": [
+   "L1",
+   "L2"
+  ],
+  "MaxStepsError": [
+   "L3"
+  ],
+  "PARSE_ERROR_OBSERVATION": [
+   "L3"
+  ],
+  "truncateObservation": [
+   "L3"
+  ],
+  "renderScratchpad": [
+   "L3"
+  ],
+  "runReAct": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "ReActParseError",
+   "user": false,
+   "role": "object",
+   "extends": "Error",
+   "ctor": {
+    "params": [
+     {
+      "name": "message",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": []
+  },
+  {
+   "kind": "function",
+   "name": "parseReAct",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "ReActStep"
+   }
+  },
+  {
+   "kind": "class",
+   "name": "MaxStepsError",
+   "user": false,
+   "role": "object",
+   "extends": "Error",
+   "ctor": {
+    "params": [
+     {
+      "name": "steps",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "ReActTraceStep"
+       }
+      }
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "steps",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "ReActTraceStep"
+      }
+     }
+    }
+   ],
+   "methods": []
+  },
+  {
+   "kind": "const",
+   "name": "PARSE_ERROR_OBSERVATION",
+   "user": false
+  },
+  {
+   "kind": "function",
+   "name": "truncateObservation",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "obs",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "max",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "renderScratchpad",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "steps",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "ReActTraceStep"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "runReAct",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "ReActOptions"
+     }
+    }
+   ],
+   "ret": {
+    "t": "promise",
+    "of": {
+     "t": "obj",
+     "fields": [
+      {
+       "name": "answer",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "steps",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "ref",
+         "name": "ReActTraceStep"
+        }
+       }
+      }
+     ]
+    }
+   },
+   "async": true
+  }
+ ],
+ "types": {
+  "ReActStep": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "type",
+        "type": {
+         "t": "literal",
+         "values": [
+          "action"
+         ]
+        }
+       },
+       {
+        "name": "thought",
+        "type": {
+         "t": "string"
+        },
+        "optional": true
+       },
+       {
+        "name": "action",
+        "type": {
+         "t": "string"
+        }
+       },
+       {
+        "name": "actionInput",
+        "type": {
+         "t": "string"
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "type",
+        "type": {
+         "t": "literal",
+         "values": [
+          "final"
+         ]
+        }
+       },
+       {
+        "name": "thought",
+        "type": {
+         "t": "string"
+        },
+        "optional": true
+       },
+       {
+        "name": "answer",
+        "type": {
+         "t": "string"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "ReActTraceStep": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "thought",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "action",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "actionInput",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "observation",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  },
+  "ReActOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "llm",
+      "type": {
+       "t": "fn",
+       "params": [
+        {
+         "name": "prompt",
+         "type": {
+          "t": "string"
+         }
+        }
+       ],
+       "ret": {
+        "t": "promise",
+        "of": {
+         "t": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "tools",
+      "type": {
+       "t": "record",
+       "k": {
+        "t": "string"
+       },
+       "v": {
+        "t": "ref",
+        "name": "Tool"
+       }
+      }
+     },
+     {
+      "name": "question",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "maxSteps",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     },
+     {
+      "name": "maxObservationChars",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "Tool": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "input",
+      "type": {
+       "t": "string"
+      }
+     }
+    ],
+    "ret": {
+     "t": "union",
+     "of": [
+      {
+       "t": "promise",
+       "of": {
+        "t": "string"
+       }
+      },
+      {
+       "t": "string"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "throws": [
+  "parseReAct"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type ReActStep =\n  | { type: 'action'; thought?: string; action: string; actionInput: string }\n  | { type: 'final'; thought?: string; answer: string };\n\nexport class ReActParseError extends Error {\n  constructor(message: string) {\n    super(message);\n    this.name = 'ReActParseError';\n  }\n}\n\n// L1 (strict format) and L2 (robust to variants): one function.\nexport function parseReAct(text: string): ReActStep {\n  throw new Error('TODO');\n}\n\n// ---------- L3 ----------\n\nexport type Tool = (input: string) => Promise<string> | string;\n\nexport type ReActTraceStep = {\n  thought: string;\n  action: string;\n  actionInput: string;\n  observation: string;\n};\n\nexport type ReActOptions = {\n  llm: (prompt: string) => Promise<string>;\n  tools: Record<string, Tool>;\n  question: string;\n  maxSteps?: number; // default 8\n  maxObservationChars?: number; // default 2000\n};\n\nexport class MaxStepsError extends Error {\n  constructor(public readonly steps: ReActTraceStep[]) {\n    super(`Agent did not finish within ${steps.length} steps`);\n    this.name = 'MaxStepsError';\n  }\n}\n\nexport const PARSE_ERROR_OBSERVATION =\n  'Error: could not parse your output. Reply with \"Action:\" and \"Action Input:\", or with \"Final Answer:\".';\n\n// L3\nexport function truncateObservation(obs: string, max: number): string {\n  throw new Error('TODO');\n}\n\n// L3\nexport function renderScratchpad(steps: ReActTraceStep[]): string {\n  throw new Error('TODO');\n}\n\n// L3\nexport async function runReAct(\n  opts: ReActOptions,\n): Promise<{ answer: string; steps: ReActTraceStep[] }> {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

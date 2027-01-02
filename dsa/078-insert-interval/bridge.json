@@ -1,0 +1,228 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "078-insert-interval",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "insert": [
+   "L1",
+   "L2"
+  ],
+  "insertMany": [
+   "L2"
+  ],
+  "RangeModule": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "insert",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "intervals",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Interval"
+      }
+     }
+    },
+    {
+     "name": "newInterval",
+     "type": {
+      "t": "ref",
+      "name": "Interval"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "Interval"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "insertMany",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "intervals",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Interval"
+      }
+     }
+    },
+    {
+     "name": "newIntervals",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Interval"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "Interval"
+    }
+   }
+  },
+  {
+   "kind": "class",
+   "name": "RangeModule",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": []
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "addRange",
+     "mutates": true,
+     "params": [
+      {
+       "name": "left",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "right",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "removeRange",
+     "mutates": true,
+     "params": [
+      {
+       "name": "left",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "right",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "queryRange",
+     "mutates": true,
+     "params": [
+      {
+       "name": "left",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "right",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "ranges",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Interval"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "Interval": {
+   "kind": "alias",
+   "type": {
+    "t": "tuple",
+    "items": [
+     {
+      "t": "int"
+     },
+     {
+      "t": "int"
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "addRange",
+  "insert",
+  "insertMany",
+  "queryRange",
+  "removeRange"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// Given\nexport type Interval = [number, number];\n\n// L1\nexport function insert(intervals: Interval[], newInterval: Interval): Interval[] {\n  throw new Error('TODO');\n}\n\n// L2\nexport function insertMany(intervals: Interval[], newIntervals: Interval[]): Interval[] {\n  throw new Error('TODO');\n}\n\n// L3 (half-open ranges [left, right))\nexport class RangeModule {\n  constructor() {\n    throw new Error('TODO: implement RangeModule');\n  }\n\n  addRange(left: number, right: number): void {\n    throw new Error('TODO');\n  }\n\n  removeRange(left: number, right: number): void {\n    throw new Error('TODO');\n  }\n\n  queryRange(left: number, right: number): boolean {\n    throw new Error('TODO');\n  }\n\n  ranges(): Interval[] {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

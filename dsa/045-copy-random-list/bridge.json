@@ -1,0 +1,395 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "045-copy-random-list",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "fromPairs": [
+   "L1",
+   "L2"
+  ],
+  "toPairs": [
+   "L1",
+   "L2"
+  ],
+  "copyRandomList": [
+   "L1",
+   "L2"
+  ],
+  "RandomTreeNode": [
+   "L3"
+  ],
+  "describeTree": [
+   "L3"
+  ],
+  "copyRandomTree": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "RandomNode",
+   "user": false,
+   "role": "node",
+   "ctor": {
+    "params": [
+     {
+      "name": "val",
+      "type": {
+       "t": "int"
+      },
+      "default": "0"
+     },
+     {
+      "name": "next",
+      "type": {
+       "t": "nullable",
+       "of": {
+        "t": "ref",
+        "name": "RandomNode"
+       }
+      },
+      "default": "null"
+     },
+     {
+      "name": "random",
+      "type": {
+       "t": "nullable",
+       "of": {
+        "t": "ref",
+        "name": "RandomNode"
+       }
+      },
+      "default": "null"
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "val",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "next",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "RandomNode"
+      }
+     }
+    },
+    {
+     "name": "random",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "RandomNode"
+      }
+     }
+    }
+   ],
+   "methods": []
+  },
+  {
+   "kind": "function",
+   "name": "fromPairs",
+   "user": false,
+   "mutates": false,
+   "params": [
+    {
+     "name": "pairs",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "tuple",
+       "items": [
+        {
+         "t": "int"
+        },
+        {
+         "t": "nullable",
+         "of": {
+          "t": "int"
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "nullable",
+    "of": {
+     "t": "ref",
+     "name": "RandomNode"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "toPairs",
+   "user": false,
+   "mutates": false,
+   "params": [
+    {
+     "name": "head",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "RandomNode"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "tuple",
+     "items": [
+      {
+       "t": "int"
+      },
+      {
+       "t": "nullable",
+       "of": {
+        "t": "int"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "class",
+   "name": "RandomTreeNode",
+   "user": false,
+   "role": "node",
+   "ctor": {
+    "params": [
+     {
+      "name": "val",
+      "type": {
+       "t": "int"
+      },
+      "default": "0"
+     },
+     {
+      "name": "left",
+      "type": {
+       "t": "nullable",
+       "of": {
+        "t": "ref",
+        "name": "RandomTreeNode"
+       }
+      },
+      "default": "null"
+     },
+     {
+      "name": "right",
+      "type": {
+       "t": "nullable",
+       "of": {
+        "t": "ref",
+        "name": "RandomTreeNode"
+       }
+      },
+      "default": "null"
+     },
+     {
+      "name": "random",
+      "type": {
+       "t": "nullable",
+       "of": {
+        "t": "ref",
+        "name": "RandomTreeNode"
+       }
+      },
+      "default": "null"
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "val",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "left",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "RandomTreeNode"
+      }
+     }
+    },
+    {
+     "name": "right",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "RandomTreeNode"
+      }
+     }
+    },
+    {
+     "name": "random",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "RandomTreeNode"
+      }
+     }
+    }
+   ],
+   "methods": []
+  },
+  {
+   "kind": "function",
+   "name": "describeTree",
+   "user": false,
+   "mutates": false,
+   "params": [
+    {
+     "name": "root",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "RandomTreeNode"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "tuple",
+     "items": [
+      {
+       "t": "int"
+      },
+      {
+       "t": "nullable",
+       "of": {
+        "t": "int"
+       }
+      },
+      {
+       "t": "nullable",
+       "of": {
+        "t": "int"
+       }
+      },
+      {
+       "t": "nullable",
+       "of": {
+        "t": "int"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "copyRandomList",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "head",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "RandomNode"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "nullable",
+    "of": {
+     "t": "ref",
+     "name": "RandomNode"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "copyRandomTree",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "root",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "RandomTreeNode"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "nullable",
+    "of": {
+     "t": "ref",
+     "name": "RandomTreeNode"
+    }
+   }
+  }
+ ],
+ "types": {
+  "RandomNode": {
+   "kind": "class"
+  },
+  "RandomTreeNode": {
+   "kind": "class"
+  }
+ },
+ "throws": [],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// ---- Given: helpers (finished code, shared with the tests) ----\n\nexport class RandomNode {\n  val: number;\n  next: RandomNode | null;\n  random: RandomNode | null;\n  constructor(val = 0, next: RandomNode | null = null, random: RandomNode | null = null) {\n    this.val = val;\n    this.next = next;\n    this.random = random;\n  }\n}\n\n/**\n * Builds a list from [value, randomIndex] pairs. randomIndex is the 0-based position\n * of the node that `random` points to, or null.\n */\nexport function fromPairs(pairs: [number, number | null][]): RandomNode | null {\n  const nodes = pairs.map(([v]) => new RandomNode(v));\n  nodes.forEach((n, i) => {\n    n.next = nodes[i + 1] ?? null;\n    const r = pairs[i]![1];\n    if (r !== null) {\n      const target = nodes[r];\n      if (!target) throw new RangeError(`random index ${r} is out of range`);\n      n.random = target;\n    }\n  });\n  return nodes[0] ?? null;\n}\n\n/** Converts a list back to [value, randomIndex] pairs. Throws if a random pointer leaves the list. */\nexport function toPairs(head: RandomNode | null): [number, number | null][] {\n  const index = new Map<RandomNode, number>();\n  const nodes: RandomNode[] = [];\n  for (let n = head; n; n = n.next) {\n    if (nodes.length >= 10_000_000) throw new Error('toPairs: list too long or has a cycle');\n    index.set(n, nodes.length);\n    nodes.push(n);\n  }\n  return nodes.map((n) => {\n    if (n.random === null) return [n.val, null];\n    const i = index.get(n.random);\n    if (i === undefined) throw new Error('toPairs: a random pointer points outside the list');\n    return [n.val, i];\n  });\n}\n\nexport class RandomTreeNode {\n  val: number;\n  left: RandomTreeNode | null;\n  right: RandomTreeNode | null;\n  random: RandomTreeNode | null;\n  constructor(val = 0, left: RandomTreeNode | null = null, right: RandomTreeNode | null = null, random: RandomTreeNode | null = null) {\n    this.val = val;\n    this.left = left;\n    this.right = right;\n    this.random = random;\n  }\n}\n\n/**\n * Describes a tree as a pre-order list of [val, leftIndex, rightIndex, randomIndex],\n * where each index is a node's position in that same pre-order list (or null).\n * Two trees with equal descriptions have the same shape, values and random links.\n * Iterative, so it works on very deep trees. Throws if a random pointer leaves the tree.\n */\nexport function describeTree(root: RandomTreeNode | null): [number, number | null, number | null, number | null][] {\n  const order: RandomTreeNode[] = [];\n  const stack: RandomTreeNode[] = root ? [root] : [];\n  while (stack.length) {\n    const n = stack.pop()!;\n    order.push(n);\n    if (n.right) stack.push(n.right);\n    if (n.left) stack.push(n.left);\n  }\n  const index = new Map(order.map((n, i) => [n, i] as const));\n  const idx = (n: RandomTreeNode | null): number | null => {\n    if (n === null) return null;\n    const i = index.get(n);\n    if (i === undefined) throw new Error('describeTree: a random pointer points outside the tree');\n    return i;\n  };\n  return order.map((n) => [n.val, idx(n.left), idx(n.right), idx(n.random)]);\n}\n\n// ---- Your code ----\n\n/**\n * L1 + L2: return a deep copy of the list. The copy has new nodes only; its `next` and\n * `random` pointers point into the copy, never into the original.\n * L2: O(1) extra space besides the copy itself (no Map), no recursion,\n * and the original list must be exactly as it was when you return.\n */\nexport function copyRandomList(head: RandomNode | null): RandomNode | null {\n  throw new Error('TODO');\n}\n\n/** L3: deep copy a binary tree whose nodes also have a `random` pointer to any node in the tree (or null). */\nexport function copyRandomTree(root: RandomTreeNode | null): RandomTreeNode | null {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { formatDistanceToNowStrict } from 'date-fns';
-import type { SubmissionListItem } from '@qbank/shared';
+import { LANGUAGE_LABELS, type SubmissionListItem } from '@qbank/shared';
 import { cn, formatDuration, questionHref } from '@/lib/utils';
 import { SubmissionStatusBadge } from './SubmissionStatusBadge';
 
@@ -18,7 +18,7 @@ export function SubmissionRows({ items, showQuestion = true }: { items: Submissi
               <span className="min-w-0">
                 {showQuestion && <span className="block truncate text-[14.5px] group-hover:underline">{s.questionTitle}</span>}
                 <span className="block truncate font-mono text-[11.5px] text-muted-foreground">
-                  {s.questionId} · {s.mode === 'check' ? 'checks' : s.level ? `run ${s.level}` : 'run'} · {formatDistanceToNowStrict(new Date(s.createdAt), { addSuffix: true })}
+                  {s.questionId} · {s.mode === 'check' ? 'checks' : s.level ? `run ${s.level}` : 'run'}{s.language && s.language !== 'ts' ? ` · ${LANGUAGE_LABELS[s.language]}` : ''} · {formatDistanceToNowStrict(new Date(s.createdAt), { addSuffix: true })}
                 </span>
               </span>
               <span className="num hidden text-right text-[13px] sm:block">{s.total != null && s.passed != null ? `${s.passed}/${s.total}` : ''}</span>

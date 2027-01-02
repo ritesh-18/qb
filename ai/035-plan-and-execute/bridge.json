@@ -1,0 +1,374 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "035-plan-and-execute",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2"
+   ],
+   "note": "L3 is TypeScript/JavaScript-only in Python for now: its tests depend on JavaScript timers, promise timing, cancellation or concurrent calls, which don't cross the language bridge yet."
+  }
+ },
+ "levels": {
+  "validatePlan": [
+   "L1",
+   "L3"
+  ],
+  "planAndExecute": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "PlanFailedError": [
+   "L2"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "PlanFailedError",
+   "user": false,
+   "role": "object",
+   "extends": "Error",
+   "ctor": {
+    "params": [
+     {
+      "name": "stepId",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "reason",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "results",
+      "type": {
+       "t": "record",
+       "k": {
+        "t": "string"
+       },
+       "v": {
+        "t": "string"
+       }
+      }
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "stepId",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "reason",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "results",
+     "type": {
+      "t": "record",
+      "k": {
+       "t": "string"
+      },
+      "v": {
+       "t": "string"
+      }
+     }
+    }
+   ],
+   "methods": []
+  },
+  {
+   "kind": "function",
+   "name": "validatePlan",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "steps",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "PlanStep"
+      }
+     }
+    },
+    {
+     "name": "completed",
+     "type": {
+      "t": "set",
+      "of": {
+       "t": "string"
+      }
+     },
+     "default": "new Set()"
+    }
+   ],
+   "ret": {
+    "t": "void"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "planAndExecute",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "PlanOptions"
+     }
+    }
+   ],
+   "ret": {
+    "t": "promise",
+    "of": {
+     "t": "ref",
+     "name": "PlanResult"
+    }
+   },
+   "async": true
+  }
+ ],
+ "types": {
+  "PlanStep": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "task",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "dependsOn",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "PlanOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "goal",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "planner",
+      "type": {
+       "t": "ref",
+       "name": "Planner"
+      }
+     },
+     {
+      "name": "executor",
+      "type": {
+       "t": "ref",
+       "name": "Executor"
+      }
+     },
+     {
+      "name": "maxReplans",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     },
+     {
+      "name": "concurrency",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "PlanResult": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "results",
+      "type": {
+       "t": "record",
+       "k": {
+        "t": "string"
+       },
+       "v": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "order",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "replans",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  },
+  "Planner": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "input",
+      "type": {
+       "t": "ref",
+       "name": "PlannerInput"
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "PlanStep"
+      }
+     }
+    }
+   }
+  },
+  "Executor": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "step",
+      "type": {
+       "t": "ref",
+       "name": "PlanStep"
+      }
+     },
+     {
+      "name": "results",
+      "type": {
+       "t": "record",
+       "k": {
+        "t": "string"
+       },
+       "v": {
+        "t": "string"
+       }
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "string"
+     }
+    }
+   }
+  },
+  "PlannerInput": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "goal",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "completed",
+      "type": {
+       "t": "record",
+       "k": {
+        "t": "string"
+       },
+       "v": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "failure",
+      "type": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "stepId",
+         "type": {
+          "t": "string"
+         }
+        },
+        {
+         "name": "error",
+         "type": {
+          "t": "string"
+         }
+        }
+       ]
+      },
+      "optional": true
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "Set",
+  "step",
+  "validatePlan"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type PlanStep = { id: string; task: string; dependsOn?: string[] }; // dependsOn: L3\n\nexport type PlannerInput = {\n  goal: string;\n  completed: Record<string, string>;\n  failure?: { stepId: string; error: string }; // L2\n};\n\nexport type Planner = (input: PlannerInput) => Promise<PlanStep[]>;\nexport type Executor = (step: PlanStep, results: Record<string, string>) => Promise<string>;\n\nexport type PlanOptions = {\n  goal: string;\n  planner: Planner;\n  executor: Executor;\n  maxReplans?: number; // L2, default 2\n  concurrency?: number; // L3, default 1\n};\n\nexport type PlanResult = {\n  results: Record<string, string>;\n  order: string[];\n  replans: number;\n};\n\n// L2\nexport class PlanFailedError extends Error {\n  constructor(\n    public readonly stepId: string,\n    public readonly reason: string,\n    public readonly results: Record<string, string>,\n  ) {\n    super(`Plan failed at step \"${stepId}\": ${reason}`);\n    this.name = 'PlanFailedError';\n  }\n}\n\n// L1: duplicates. L3: unknown dependencies and cycles.\nexport function validatePlan(steps: PlanStep[], completed: ReadonlySet<string> = new Set()): void {\n  throw new Error('TODO');\n}\n\nexport async function planAndExecute(opts: PlanOptions): Promise<PlanResult> {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

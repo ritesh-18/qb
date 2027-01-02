@@ -1,0 +1,381 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "040-rate-limiter-rpm-tpm",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2"
+   ],
+   "note": "L3 is TypeScript/JavaScript-only in Python for now: its tests depend on JavaScript timers, promise timing, cancellation or concurrent calls, which don't cross the language bridge yet."
+  }
+ },
+ "levels": {
+  "RpmTpmLimiter": [
+   "L1",
+   "L2"
+  ],
+  "FairScheduler": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "RpmTpmLimiter",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "LimiterOptions"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "tryAcquire",
+     "mutates": true,
+     "params": [
+      {
+       "name": "estimatedTokens",
+       "type": {
+        "t": "int"
+       },
+       "default": "0"
+      }
+     ],
+     "ret": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "Lease"
+      }
+     }
+    },
+    {
+     "name": "usage",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "requests",
+        "type": {
+         "t": "int"
+        }
+       },
+       {
+        "name": "tokens",
+        "type": {
+         "t": "int"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "reconcile",
+     "mutates": true,
+     "params": [
+      {
+       "name": "lease",
+       "type": {
+        "t": "ref",
+        "name": "Lease"
+       }
+      },
+      {
+       "name": "actualTokens",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "waitTimeMs",
+     "mutates": true,
+     "params": [
+      {
+       "name": "estimatedTokens",
+       "type": {
+        "t": "int"
+       },
+       "default": "0"
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "class",
+   "name": "FairScheduler",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "limits",
+         "type": {
+          "t": "record",
+          "k": {
+           "t": "string"
+          },
+          "v": {
+           "t": "ref",
+           "name": "ModelLimits"
+          }
+         }
+        },
+        {
+         "name": "now",
+         "type": {
+          "t": "fn",
+          "params": [],
+          "ret": {
+           "t": "int"
+          }
+         }
+        },
+        {
+         "name": "windowMs",
+         "type": {
+          "t": "int"
+         },
+         "optional": true
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "submit",
+     "mutates": true,
+     "params": [
+      {
+       "name": "tenant",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "model",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "estimatedTokens",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "ref",
+       "name": "Lease"
+      }
+     }
+    },
+    {
+     "name": "pump",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Grant"
+      }
+     }
+    },
+    {
+     "name": "reconcile",
+     "mutates": true,
+     "params": [
+      {
+       "name": "model",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "lease",
+       "type": {
+        "t": "ref",
+        "name": "Lease"
+       }
+      },
+      {
+       "name": "actualTokens",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "queueLength",
+     "mutates": true,
+     "params": [
+      {
+       "name": "tenant",
+       "type": {
+        "t": "string"
+       },
+       "optional": true
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "LimiterOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "rpm",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "tpm",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "now",
+     "type": {
+      "t": "fn",
+      "params": [],
+      "ret": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "windowMs",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "Lease": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "id",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "at",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "estimatedTokens",
+     "type": {
+      "t": "int"
+     }
+    }
+   ]
+  },
+  "ModelLimits": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "rpm",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "tpm",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "Grant": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "tenant",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "model",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "lease",
+     "type": {
+      "t": "ref",
+      "name": "Lease"
+     }
+    }
+   ]
+  }
+ },
+ "throws": [
+  "RpmTpmLimiter",
+  "check",
+  "constructor",
+  "reconcile",
+  "tryAcquire"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport interface Lease {\n  id: number;\n  at: number;\n  estimatedTokens: number;\n}\n\nexport interface LimiterOptions {\n  rpm: number;\n  tpm?: number; // L2\n  now: () => number;\n  windowMs?: number;\n}\n\nexport class RpmTpmLimiter {\n  constructor(opts: LimiterOptions) {\n    throw new Error('TODO: implement RpmTpmLimiter');\n  }\n\n  // L1 (L2 adds the token check)\n  tryAcquire(estimatedTokens = 0): Lease | null {\n    throw new Error('TODO');\n  }\n\n  usage(): { requests: number; tokens: number } {\n    throw new Error('TODO');\n  }\n\n  // L2\n  reconcile(lease: Lease, actualTokens: number): void {\n    throw new Error('TODO');\n  }\n\n  waitTimeMs(estimatedTokens = 0): number {\n    throw new Error('TODO');\n  }\n}\n\n// L3\nexport interface ModelLimits {\n  rpm: number;\n  tpm?: number;\n}\n\nexport interface Grant {\n  tenant: string;\n  model: string;\n  lease: Lease;\n}\n\nexport class FairScheduler {\n  constructor(opts: { limits: Record<string, ModelLimits>; now: () => number; windowMs?: number }) {\n    throw new Error('TODO: implement FairScheduler');\n  }\n\n  submit(tenant: string, model: string, estimatedTokens: number): Promise<Lease> {\n    throw new Error('TODO');\n  }\n\n  pump(): Grant[] {\n    throw new Error('TODO');\n  }\n\n  reconcile(model: string, lease: Lease, actualTokens: number): void {\n    throw new Error('TODO');\n  }\n\n  queueLength(tenant?: string): number {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

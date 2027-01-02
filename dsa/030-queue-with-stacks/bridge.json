@@ -1,0 +1,250 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "030-queue-with-stacks",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "MyQueue": [
+   "L1",
+   "L2"
+  ],
+  "MyStack": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "SimpleQueue",
+   "user": false,
+   "role": "object",
+   "ctor": {
+    "params": []
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "enqueue",
+     "mutates": true,
+     "params": [
+      {
+       "name": "x",
+       "type": {
+        "t": "unknown",
+        "runtime": [
+         "int",
+         "str"
+        ]
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "dequeue",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "unknown",
+      "runtime": [
+       "int",
+       "str"
+      ]
+     }
+    },
+    {
+     "name": "front",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "unknown",
+      "runtime": [
+       "int",
+       "str"
+      ]
+     }
+    },
+    {
+     "name": "size",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    }
+   ],
+   "generic": [
+    "T"
+   ]
+  },
+  {
+   "kind": "class",
+   "name": "MyQueue",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": []
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "push",
+     "mutates": true,
+     "params": [
+      {
+       "name": "x",
+       "type": {
+        "t": "unknown",
+        "runtime": [
+         "int",
+         "str"
+        ]
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "pop",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "unknown",
+      "runtime": [
+       "int",
+       "str"
+      ]
+     }
+    },
+    {
+     "name": "peek",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "empty",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "size",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    }
+   ],
+   "generic": [
+    "T"
+   ]
+  },
+  {
+   "kind": "class",
+   "name": "MyStack",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": []
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "push",
+     "mutates": true,
+     "params": [
+      {
+       "name": "x",
+       "type": {
+        "t": "unknown",
+        "runtime": [
+         "int",
+         "str"
+        ]
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "pop",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "unknown",
+      "runtime": [
+       "int",
+       "str"
+      ]
+     }
+    },
+    {
+     "name": "top",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "unknown",
+      "runtime": [
+       "int",
+       "str"
+      ]
+     }
+    },
+    {
+     "name": "empty",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "size",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    }
+   ],
+   "generic": [
+    "T"
+   ]
+  }
+ ],
+ "types": {},
+ "throws": [
+  "peek",
+  "pop",
+  "top"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// Given (finished code, used by L3): a FIFO queue. Use only these four members inside MyStack.\nexport class SimpleQueue<T> {\n  private items: T[] = [];\n  private head = 0;\n\n  enqueue(x: T): void {\n    this.items.push(x);\n  }\n\n  dequeue(): T {\n    if (this.head >= this.items.length) throw new RangeError('dequeue from empty queue');\n    const x = this.items[this.head++]!;\n    // Drop the consumed prefix now and then, so memory doesn't grow for ever.\n    if (this.head > 1024 && this.head * 2 > this.items.length) {\n      this.items = this.items.slice(this.head);\n      this.head = 0;\n    }\n    return x;\n  }\n\n  front(): T {\n    if (this.head >= this.items.length) throw new RangeError('front of empty queue');\n    return this.items[this.head]!;\n  }\n\n  get size(): number {\n    return this.items.length - this.head;\n  }\n}\n\n// L1 and L2: a FIFO queue built from two stacks (plain arrays used only with push, pop,\n// reading the last element, and length). pop and peek throw RangeError when empty.\nexport class MyQueue<T> {\n  push(x: T): void {\n    throw new Error('TODO');\n  }\n\n  pop(): T {\n    throw new Error('TODO');\n  }\n\n  peek(): T {\n    throw new Error('TODO');\n  }\n\n  empty(): boolean {\n    throw new Error('TODO');\n  }\n\n  get size(): number {\n    throw new Error('TODO');\n  }\n}\n\n// L3: a LIFO stack built from SimpleQueue. pop and top throw RangeError when empty.\nexport class MyStack<T> {\n  push(x: T): void {\n    throw new Error('TODO');\n  }\n\n  pop(): T {\n    throw new Error('TODO');\n  }\n\n  top(): T {\n    throw new Error('TODO');\n  }\n\n  empty(): boolean {\n    throw new Error('TODO');\n  }\n\n  get size(): number {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

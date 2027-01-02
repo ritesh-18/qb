@@ -8,7 +8,7 @@ export default {
   cacheDir: '/tmp/.vite',
   test: {
     include: withChecks ? ['tests/**/*.test.ts', 'checks/**/*.test.ts'] : ['tests/**/*.test.ts'],
-    testTimeout: 10_000,
+    testTimeout: Number(process.env.QB_TEST_TIMEOUT ?? 10_000),
     hookTimeout: 10_000,
     pool: 'threads',
     maxWorkers: 1,

@@ -1,0 +1,351 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "042-semantic-cache",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "normalizePrompt": [
+   "L1"
+  ],
+  "SemanticCache": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "cosineSimilarity": [
+   "L2"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "normalizePrompt",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "prompt",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "cosineSimilarity",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "class",
+   "name": "SemanticCache",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "SemanticCacheOptions"
+      },
+      "default": "{}"
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "size",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "get",
+     "mutates": true,
+     "params": [
+      {
+       "name": "prompt",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "model",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "nullable",
+      "of": {
+       "t": "string"
+      },
+      "undef": true
+     }
+    },
+    {
+     "name": "set",
+     "mutates": true,
+     "params": [
+      {
+       "name": "prompt",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "model",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "response",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "meta",
+       "type": {
+        "t": "ref",
+        "name": "SetMeta"
+       },
+       "default": "{}"
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "lookup",
+     "mutates": true,
+     "params": [
+      {
+       "name": "prompt",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "model",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "LookupResult"
+      },
+      "undef": true
+     }
+    },
+    {
+     "name": "stats",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "ref",
+      "name": "CacheStats"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "SemanticCacheOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "embed",
+     "type": {
+      "t": "ref",
+      "name": "Embedder"
+     },
+     "optional": true
+    },
+    {
+     "name": "threshold",
+     "type": {
+      "t": "double"
+     },
+     "optional": true
+    },
+    {
+     "name": "ttlMs",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "now",
+     "type": {
+      "t": "fn",
+      "params": [],
+      "ret": {
+       "t": "int"
+      }
+     },
+     "optional": true
+    }
+   ]
+  },
+  "SetMeta": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "error",
+     "type": {
+      "t": "bool"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "LookupResult": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "response",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "kind",
+     "type": {
+      "t": "literal",
+      "values": [
+       "exact",
+       "semantic"
+      ]
+     }
+    },
+    {
+     "name": "similarity",
+     "type": {
+      "t": "double"
+     }
+    }
+   ]
+  },
+  "CacheStats": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "hits",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "exactHits",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "semanticHits",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "misses",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "rejected",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "hitRate",
+     "type": {
+      "t": "double"
+     }
+    }
+   ]
+  },
+  "Embedder": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     }
+    ],
+    "ret": {
+     "t": "array",
+     "of": {
+      "t": "int"
+     }
+    }
+   }
+  }
+ },
+ "throws": [
+  "cosineSimilarity"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Embedder = (text: string) => number[];\n\nexport interface SemanticCacheOptions {\n  /** L2: turns a normalized prompt into a vector. Without it the cache is exact-only. */\n  embed?: Embedder;\n  /** L2: minimum cosine similarity for a semantic hit (inclusive). Default 0.9. */\n  threshold?: number;\n  /** L3: entries live for this many ms. Default: forever. */\n  ttlMs?: number;\n  /** L3: injected clock. Default Date.now. */\n  now?: () => number;\n}\n\nexport interface LookupResult {\n  response: string;\n  kind: 'exact' | 'semantic';\n  similarity: number;\n}\n\nexport interface SetMeta {\n  error?: boolean;\n}\n\nexport interface CacheStats {\n  hits: number;\n  exactHits: number;\n  semanticHits: number;\n  misses: number;\n  rejected: number;\n  hitRate: number;\n}\n\n// L1\nexport function normalizePrompt(prompt: string): string {\n  throw new Error('TODO');\n}\n\n// L2\nexport function cosineSimilarity(a: number[], b: number[]): number {\n  throw new Error('TODO');\n}\n\nexport class SemanticCache {\n  constructor(opts: SemanticCacheOptions = {}) {\n    throw new Error('TODO: implement SemanticCache');\n  }\n\n  // L1\n  get size(): number {\n    throw new Error('TODO');\n  }\n\n  get(prompt: string, model: string): string | undefined {\n    throw new Error('TODO');\n  }\n\n  /** Returns true if stored. L3 adds the rules for refusing to store. */\n  set(prompt: string, model: string, response: string, meta: SetMeta = {}): boolean {\n    throw new Error('TODO');\n  }\n\n  // L2\n  lookup(prompt: string, model: string): LookupResult | undefined {\n    throw new Error('TODO');\n  }\n\n  // L3\n  stats(): CacheStats {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

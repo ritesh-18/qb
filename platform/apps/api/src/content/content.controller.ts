@@ -1,6 +1,6 @@
 import { Body, Controller, Get, HttpCode, Param, Patch, Put, Query } from '@nestjs/common';
 import { z } from 'zod';
-import { SaveDraftSchema, UpdateProgressSchema } from '@qbank/shared';
+import { LANGUAGES, SaveDraftSchema, UpdateProgressSchema } from '@qbank/shared';
 import { CurrentUser, type UserRow, Zod } from '../common/http.js';
 import { ContentService } from './content.service.js';
 
@@ -12,6 +12,8 @@ const ListQuery = z.object({
   section: z.string().max(100).optional(),
   limit: z.coerce.number().int().min(1).max(1000).optional(),
 });
+
+const SolutionQuery = z.object({ language: z.enum(LANGUAGES).default('ts') });
 
 @Controller()
 export class ContentController {
@@ -40,14 +42,14 @@ export class ContentController {
   }
 
   @Get('questions/:track/:slug/solution')
-  solution(@CurrentUser() user: UserRow, @Param('track') track: string, @Param('slug') slug: string) {
-    return this.content.solution(user, `${track}/${slug}`);
+  solution(@CurrentUser() user: UserRow, @Param('track') track: string, @Param('slug') slug: string, @Query(new Zod(SolutionQuery)) q: z.infer<typeof SolutionQuery>) {
+    return this.content.solution(user, `${track}/${slug}`, q.language);
   }
 
   @Put('questions/:track/:slug/draft')
   @HttpCode(200)
   async draft(@CurrentUser() user: UserRow, @Param('track') track: string, @Param('slug') slug: string, @Body(new Zod(SaveDraftSchema)) body: z.infer<typeof SaveDraftSchema>) {
-    await this.content.saveDraft(user, `${track}/${slug}`, body.files);
+    await this.content.saveDraft(user, `${track}/${slug}`, body.files, body.language);
     return { ok: true };
   }
 

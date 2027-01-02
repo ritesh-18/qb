@@ -1,0 +1,351 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "003-text-chunker-fixed",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "chunkByChars": [
+   "L1"
+  ],
+  "chunkByTokens": [
+   "L2"
+  ],
+  "chunkSpans": [
+   "L3"
+  ],
+  "chunkId": [
+   "L3"
+  ],
+  "chunkDocument": [
+   "L3"
+  ],
+  "chunksForRange": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "chunkByChars",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "size",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "overlap",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "chunkSpans",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "TokenChunkOptions"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "Span"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "chunkByTokens",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "TokenChunkOptions"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "chunkId",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "docId",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "occurrence",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "chunkDocument",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "docId",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "TokenChunkOptions"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "Chunk"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "chunksForRange",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "chunks",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Chunk"
+      }
+     }
+    },
+    {
+     "name": "start",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "end",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  }
+ ],
+ "types": {
+  "TokenChunkOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "maxTokens",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "overlapTokens",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "countTokens",
+      "type": {
+       "t": "fn",
+       "params": [
+        {
+         "name": "text",
+         "type": {
+          "t": "string"
+         }
+        }
+       ],
+       "ret": {
+        "t": "int"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "Span": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "start",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "end",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  },
+  "Chunk": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "docId",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "index",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "start",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "end",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "tokenCount",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "chunkByChars",
+  "chunkByTokens",
+  "chunksForRange"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type TokenChunkOptions = {\n  maxTokens: number;\n  overlapTokens: number;\n  countTokens: (text: string) => number;\n};\n\nexport type Span = { text: string; start: number; end: number };\n\nexport type Chunk = {\n  id: string;\n  docId: string;\n  index: number;\n  text: string;\n  start: number; // UTF-16 offset into the original text, inclusive\n  end: number; // exclusive: original.slice(start, end) === text\n  tokenCount: number;\n};\n\n// L1\nexport function chunkByChars(text: string, size: number, overlap: number): string[] {\n  throw new Error('TODO');\n}\n\n// L2\nexport function chunkSpans(text: string, opts: TokenChunkOptions): Span[] {\n  throw new Error('TODO');\n}\n\nexport function chunkByTokens(text: string, opts: TokenChunkOptions): string[] {\n  throw new Error('TODO');\n}\n\n// L3\nexport function chunkId(docId: string, text: string, occurrence: number): string {\n  throw new Error('TODO');\n}\n\nexport function chunkDocument(docId: string, text: string, opts: TokenChunkOptions): Chunk[] {\n  throw new Error('TODO');\n}\n\nexport function chunksForRange(chunks: Chunk[], start: number, end: number): string[] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

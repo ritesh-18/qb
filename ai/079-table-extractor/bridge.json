@@ -1,0 +1,313 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "079-table-extractor",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "splitRow": [
+   "L1"
+  ],
+  "parseMarkdownTable": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "extractTables": [
+   "L1"
+  ],
+  "uniqueHeaders": [
+   "L2"
+  ],
+  "serializeRows": [
+   "L2"
+  ],
+  "toMarkdown": [
+   "L3"
+  ],
+  "chunkTable": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "splitRow",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "line",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "parseMarkdownTable",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "md",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "Table"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "extractTables",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "markdown",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "Table"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "uniqueHeaders",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "headers",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "serializeRows",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "table",
+     "type": {
+      "t": "ref",
+      "name": "Table"
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "tableName",
+        "type": {
+         "t": "string"
+        },
+        "optional": true
+       }
+      ]
+     },
+     "default": "{}"
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "toMarkdown",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "headers",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "rows",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "chunkTable",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "table",
+     "type": {
+      "t": "ref",
+      "name": "Table"
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "ChunkOptions"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "TableChunk"
+    }
+   }
+  }
+ ],
+ "types": {
+  "Table": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "headers",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "rows",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "ChunkOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "maxTokens",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "countTokens",
+     "type": {
+      "t": "fn",
+      "params": [
+       {
+        "name": "text",
+        "type": {
+         "t": "string"
+        }
+       }
+      ],
+      "ret": {
+       "t": "int"
+      }
+     }
+    }
+   ]
+  },
+  "TableChunk": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "rowStart",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "rowEnd",
+     "type": {
+      "t": "int"
+     }
+    }
+   ]
+  }
+ },
+ "throws": [
+  "chunkTable",
+  "parseMarkdownTable"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport interface Table {\n  headers: string[];\n  rows: string[][];\n}\n\nexport interface TableChunk {\n  text: string;\n  /** Index of the first row in this chunk (inclusive). */\n  rowStart: number;\n  /** Index after the last row in this chunk (exclusive). */\n  rowEnd: number;\n}\n\nexport interface ChunkOptions {\n  maxTokens: number;\n  countTokens: (text: string) => number;\n}\n\n// ---------- L1 ----------\n\nexport function splitRow(line: string): string[] {\n  throw new Error('TODO');\n}\n\nexport function parseMarkdownTable(md: string): Table {\n  throw new Error('TODO');\n}\n\nexport function extractTables(markdown: string): Table[] {\n  throw new Error('TODO');\n}\n\n// ---------- L2 ----------\n\nexport function uniqueHeaders(headers: string[]): string[] {\n  throw new Error('TODO');\n}\n\nexport function serializeRows(table: Table, opts: { tableName?: string } = {}): string[] {\n  throw new Error('TODO');\n}\n\n// ---------- L3 ----------\n\nexport function toMarkdown(headers: string[], rows: string[][]): string {\n  throw new Error('TODO');\n}\n\nexport function chunkTable(table: Table, opts: ChunkOptions): TableChunk[] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

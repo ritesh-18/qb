@@ -1,0 +1,289 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "082-intent-classifier",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "cosine": [
+   "L1",
+   "L2"
+  ],
+  "IntentClassifier": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "UNKNOWN": [
+   "L2"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "const",
+   "name": "UNKNOWN",
+   "user": false
+  },
+  {
+   "kind": "function",
+   "name": "cosine",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "class",
+   "name": "IntentClassifier",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "embed",
+         "type": {
+          "t": "ref",
+          "name": "Embedder"
+         }
+        },
+        {
+         "name": "threshold",
+         "type": {
+          "t": "double"
+         },
+         "optional": true
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "addExample",
+     "mutates": true,
+     "params": [
+      {
+       "name": "intent",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "intents",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "centroid",
+     "mutates": true,
+     "params": [
+      {
+       "name": "intent",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "nullable",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "double"
+       }
+      },
+      "undef": true
+     }
+    },
+    {
+     "name": "classify",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Prediction"
+     }
+    },
+    {
+     "name": "scores",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Prediction"
+      }
+     }
+    },
+    {
+     "name": "margin",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "pickUncertain",
+     "mutates": false,
+     "params": [
+      {
+       "name": "texts",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "string"
+        }
+       }
+      },
+      {
+       "name": "k",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "Embedder": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     }
+    ],
+    "ret": {
+     "t": "array",
+     "of": {
+      "t": "int"
+     }
+    }
+   }
+  },
+  "Prediction": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "intent",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "score",
+      "type": {
+       "t": "double"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "addExample",
+  "classify",
+  "cosine",
+  "margin",
+  "pickUncertain",
+  "scores"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Embedder = (text: string) => number[];\nexport type Prediction = { intent: string; score: number };\n\n/** The intent name returned when nothing is close enough (L2). */\nexport const UNKNOWN = 'unknown';\n\n// L1\nexport function cosine(a: number[], b: number[]): number {\n  throw new Error('TODO');\n}\n\nexport class IntentClassifier {\n  constructor(opts: { embed: Embedder; threshold?: number }) {\n    throw new Error('TODO: implement IntentClassifier');\n  }\n\n  // L1\n  addExample(intent: string, text: string): void {\n    throw new Error('TODO');\n  }\n\n  intents(): string[] {\n    throw new Error('TODO');\n  }\n\n  centroid(intent: string): number[] | undefined {\n    throw new Error('TODO');\n  }\n\n  classify(text: string): Prediction {\n    throw new Error('TODO');\n  }\n\n  // L2\n  scores(text: string): Prediction[] {\n    throw new Error('TODO');\n  }\n\n  // L3\n  margin(text: string): number {\n    throw new Error('TODO');\n  }\n\n  pickUncertain(texts: string[], k: number): string[] {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

@@ -1,0 +1,410 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "075-observability-metrics",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "percentile": [
+   "L1"
+  ],
+  "MetricsAggregator": [
+   "L1",
+   "L2",
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "percentile",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "values",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "p",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "class",
+   "name": "MetricsAggregator",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": []
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "record",
+     "mutates": true,
+     "params": [
+      {
+       "name": "e",
+       "type": {
+        "t": "ref",
+        "name": "CallEvent"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "models",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "latencyPercentile",
+     "mutates": true,
+     "params": [
+      {
+       "name": "model",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "p",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "nullable",
+      "of": {
+       "t": "int"
+      },
+      "undef": true
+     }
+    },
+    {
+     "name": "summary",
+     "mutates": true,
+     "params": [
+      {
+       "name": "model",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "LatencySummary"
+      },
+      "undef": true
+     }
+    },
+    {
+     "name": "ttftPercentile",
+     "mutates": true,
+     "params": [
+      {
+       "name": "model",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "p",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "nullable",
+      "of": {
+       "t": "int"
+      },
+      "undef": true
+     }
+    },
+    {
+     "name": "tokensPerSecond",
+     "mutates": true,
+     "params": [
+      {
+       "name": "model",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "nullable",
+      "of": {
+       "t": "double"
+      },
+      "undef": true
+     }
+    },
+    {
+     "name": "errorRate",
+     "mutates": true,
+     "params": [
+      {
+       "name": "model",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "windowMs",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "nowMs",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "burnRate",
+     "mutates": true,
+     "params": [
+      {
+       "name": "model",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "windowMs",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "nowMs",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "slo",
+       "type": {
+        "t": "double"
+       }
+      }
+     ],
+     "ret": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "checkAlert",
+     "mutates": true,
+     "params": [
+      {
+       "name": "model",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "nowMs",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "cfg",
+       "type": {
+        "t": "ref",
+        "name": "AlertConfig"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "AlertResult"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "CallEvent": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "model",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "startMs",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "endMs",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "firstTokenMs",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "outputTokens",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "error",
+     "type": {
+      "t": "bool"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "LatencySummary": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "count",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "p50",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "p95",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "p99",
+     "type": {
+      "t": "int"
+     }
+    }
+   ]
+  },
+  "AlertConfig": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "slo",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "longWindowMs",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "shortWindowMs",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "burnThreshold",
+     "type": {
+      "t": "double"
+     }
+    }
+   ]
+  },
+  "AlertResult": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "firing",
+     "type": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "longBurn",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "shortBurn",
+     "type": {
+      "t": "double"
+     }
+    }
+   ]
+  }
+ },
+ "throws": [
+  "burnRate",
+  "percentile",
+  "record"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport interface CallEvent {\n  model: string;\n  startMs: number;\n  endMs: number;\n  /** L2: when the first token arrived. */\n  firstTokenMs?: number;\n  /** L2: number of generated tokens. */\n  outputTokens?: number;\n  error?: boolean;\n}\n\nexport interface LatencySummary {\n  count: number;\n  p50: number;\n  p95: number;\n  p99: number;\n}\n\nexport interface AlertConfig {\n  /** Target success ratio, for example 0.99. */\n  slo: number;\n  longWindowMs: number;\n  shortWindowMs: number;\n  burnThreshold: number;\n}\n\nexport interface AlertResult {\n  firing: boolean;\n  longBurn: number;\n  shortBurn: number;\n}\n\n// L1\nexport function percentile(values: number[], p: number): number {\n  throw new Error('TODO');\n}\n\nexport class MetricsAggregator {\n  // L1\n  record(e: CallEvent): void {\n    throw new Error('TODO');\n  }\n\n  models(): string[] {\n    throw new Error('TODO');\n  }\n\n  latencyPercentile(model: string, p: number): number | undefined {\n    throw new Error('TODO');\n  }\n\n  summary(model: string): LatencySummary | undefined {\n    throw new Error('TODO');\n  }\n\n  // L2\n  ttftPercentile(model: string, p: number): number | undefined {\n    throw new Error('TODO');\n  }\n\n  tokensPerSecond(model: string): number | undefined {\n    throw new Error('TODO');\n  }\n\n  // L3\n  errorRate(model: string, windowMs: number, nowMs: number): number {\n    throw new Error('TODO');\n  }\n\n  burnRate(model: string, windowMs: number, nowMs: number, slo: number): number {\n    throw new Error('TODO');\n  }\n\n  checkAlert(model: string, nowMs: number, cfg: AlertConfig): AlertResult {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

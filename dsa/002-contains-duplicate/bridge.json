@@ -1,0 +1,157 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "002-contains-duplicate",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "containsDuplicate": [
+   "L1",
+   "L2"
+  ],
+  "firstRepeated": [
+   "L2"
+  ],
+  "containsNearbyDuplicate": [
+   "L3"
+  ],
+  "containsNearbyAlmostDuplicate": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "containsDuplicate",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "bool"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "firstRepeated",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "nullable",
+    "of": {
+     "t": "int"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "containsNearbyDuplicate",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "bool"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "containsNearbyAlmostDuplicate",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "indexDiff",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "valueDiff",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "bool"
+   }
+  }
+ ],
+ "types": {},
+ "throws": [],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n/** L1 (L2: must be O(n)). Must not modify nums. */\nexport function containsDuplicate(nums: number[]): boolean {\n  throw new Error('TODO');\n}\n\n/** L2: the first value seen for the second time, reading left to right. */\nexport function firstRepeated(nums: number[]): number | null {\n  throw new Error('TODO');\n}\n\n/** L3: equal values at most k positions apart. */\nexport function containsNearbyDuplicate(nums: number[], k: number): boolean {\n  throw new Error('TODO');\n}\n\n/** L3: values within valueDiff, at most indexDiff positions apart. */\nexport function containsNearbyAlmostDuplicate(nums: number[], indexDiff: number, valueDiff: number): boolean {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

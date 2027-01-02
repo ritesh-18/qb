@@ -1,0 +1,302 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "047-eval-exact-f1",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "normalizeAnswer": [
+   "L1"
+  ],
+  "exactMatch": [
+   "L1",
+   "L3"
+  ],
+  "f1Score": [
+   "L2"
+  ],
+  "evaluate": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "normalizeAnswer",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "s",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "exactMatch",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "prediction",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "gold",
+     "type": {
+      "t": "union",
+      "of": [
+       {
+        "t": "string"
+       },
+       {
+        "t": "array",
+        "of": {
+         "t": "string"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "ret": {
+    "t": "literal",
+    "values": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "kind": "function",
+   "name": "f1Score",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "prediction",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "gold",
+     "type": {
+      "t": "union",
+      "of": [
+       {
+        "t": "string"
+       },
+       {
+        "t": "array",
+        "of": {
+         "t": "string"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "evaluate",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "examples",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Example"
+      }
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "EvalOptions"
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "EvalReport"
+   }
+  }
+ ],
+ "types": {
+  "Example": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "id",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "category",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "prediction",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "answers",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ]
+  },
+  "EvalOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "rng",
+     "type": {
+      "t": "fn",
+      "params": [],
+      "ret": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "resamples",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "confidence",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "EvalReport": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "overall",
+     "type": {
+      "t": "ref",
+      "name": "Summary"
+     }
+    },
+    {
+     "name": "byCategory",
+     "type": {
+      "t": "record",
+      "k": {
+       "t": "string"
+      },
+      "v": {
+       "t": "ref",
+       "name": "Summary"
+      }
+     }
+    }
+   ]
+  },
+  "Summary": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "n",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "exactMatch",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "f1",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "exactMatchCI",
+     "type": {
+      "t": "tuple",
+      "items": [
+       {
+        "t": "double"
+       },
+       {
+        "t": "double"
+       }
+      ]
+     }
+    },
+    {
+     "name": "f1CI",
+     "type": {
+      "t": "tuple",
+      "items": [
+       {
+        "t": "double"
+       },
+       {
+        "t": "double"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "throws": [
+  "evaluate",
+  "exactMatch",
+  "mulberry32"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport interface Example {\n  id: string;\n  category: string;\n  prediction: string;\n  answers: string[];\n}\n\nexport interface Summary {\n  n: number;\n  exactMatch: number;\n  f1: number;\n  exactMatchCI: [number, number];\n  f1CI: [number, number];\n}\n\nexport interface EvalReport {\n  overall: Summary;\n  byCategory: Record<string, Summary>;\n}\n\nexport interface EvalOptions {\n  rng: () => number;\n  resamples?: number;\n  confidence?: number;\n}\n\n// L1\nexport function normalizeAnswer(s: string): string {\n  throw new Error('TODO');\n}\n\nexport function exactMatch(prediction: string, gold: string | string[]): 0 | 1 {\n  throw new Error('TODO');\n}\n\n// L2\nexport function f1Score(prediction: string, gold: string | string[]): number {\n  throw new Error('TODO');\n}\n\n// L3\nexport function evaluate(examples: Example[], opts: EvalOptions): EvalReport {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

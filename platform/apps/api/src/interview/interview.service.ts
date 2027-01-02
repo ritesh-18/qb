@@ -6,7 +6,9 @@ import type { z } from 'zod';
 import {
   INTERVIEW_TRACKS,
   INTERVIEW_VERDICTS,
+  isLanguage,
   type FileMap,
+  type Language,
   type InterviewKind,
   type InterviewReport,
   type InterviewBrief,
@@ -23,7 +25,7 @@ import { createProvider, AiProviderError, type AiProvider, type ChatTurn } from 
 import type { UserRow } from '../common/http.js';
 import { TooManyRequests } from '../common/http.js';
 import { localDate } from '../common/time.js';
-import { ContentService, visibleTo } from '../content/content.service.js';
+import { ContentService, questionLanguages, visibleTo } from '../content/content.service.js';
 import { DB, type Db, interviews, interviewTurns, questions } from '../db/db.js';
 import { rateLimit, REDIS } from '../redis/redis.module.js';
 import { DocsService } from './docs.service.js';
@@ -170,7 +172,7 @@ export class InterviewService {
       const [q] = await this.db.select({ slug: questions.slug }).from(questions).where(eq(questions.id, iv.questionId)).limit(1);
       questionSlug = q?.slug ?? null;
     }
-    return { ...this.summary(iv), questionSlug, brief: publicBrief(iv.brief as StoredBrief | null), turns: turns.map(toTurn), report: iv.report ?? null, maxTurns: s.maxTurns };
+    return { ...this.summary(iv), language: isLanguage(iv.language) ? iv.language : 'ts', questionSlug, brief: publicBrief(iv.brief as StoredBrief | null), turns: turns.map(toTurn), report: iv.report ?? null, maxTurns: s.maxTurns };
   }
 
   async start(user: UserRow, input: StartInput): Promise<InterviewSession> {
@@ -223,6 +225,8 @@ export class InterviewService {
         questionId: q?.id ?? null,
         questionTitle: title.slice(0, 200),
         track: q?.track ?? null,
+        // A random question may not support the language asked for: fall back to TypeScript.
+        language: q && questionLanguages(q).includes(input.language) ? input.language : 'ts',
         brief,
         durationMin: input.durationMin,
         voice: input.voice && s.voiceEnabled,
@@ -258,6 +262,7 @@ export class InterviewService {
     }
 
     const q = iv.questionId ? await this.content.get(user, iv.questionId).catch(() => null) : null;
+    const language = await this.switchLanguage(iv, q, input.language);
     let candidate: TurnRow | null = null;
     if (input.message) {
       const [row] = await this.db.insert(interviewTurns).values({ interviewId: id, role: 'candidate', content: input.message, files: input.files }).returning();
@@ -278,6 +283,7 @@ export class InterviewService {
       durationMin: iv.durationMin,
       files: input.files,
       run: input.run,
+      language: iv.kind === 'coding' ? language : null,
       name: s.interviewerNames[iv.kind],
       extraInstructions: s.extraInstructions,
       brief: publicBrief(iv.brief as StoredBrief | null),
@@ -329,7 +335,16 @@ export class InterviewService {
   }
 
   /** Ends the interview and writes the scorecard (needs at least two answers to judge). */
-  async end(user: UserRow, id: string, finalFiles: FileMap | null): Promise<InterviewSession> {
+  /** Coding rounds: stores the language the candidate switched to (if the question supports it). */
+  private async switchLanguage(iv: IvRow, q: { languages: Language[] } | null, next: Language | null | undefined): Promise<Language> {
+    const current: Language = isLanguage(iv.language) ? iv.language : 'ts';
+    if (iv.kind !== 'coding' || !next || next === current || !q || !questionLanguages(q).includes(next)) return current;
+    await this.db.update(interviews).set({ language: next }).where(eq(interviews.id, iv.id));
+    iv.language = next;
+    return next;
+  }
+
+  async end(user: UserRow, id: string, finalFiles: FileMap | null, finalLanguage: Language | null = null): Promise<InterviewSession> {
     const iv = await this.own(user, id);
     if (iv.status !== 'active') return this.get(user, id);
     const turns = await this.db.select().from(interviewTurns).where(eq(interviewTurns.interviewId, id)).orderBy(asc(interviewTurns.createdAt));
@@ -340,9 +355,10 @@ export class InterviewService {
     }
     const s = await this.settings.get();
     const q = iv.questionId ? await this.content.get(user, iv.questionId).catch(() => null) : null;
+    const language = await this.switchLanguage(iv, q, finalLanguage);
     const transcript = turns.map((t) => `${t.role === 'candidate' ? 'CANDIDATE' : 'INTERVIEWER'}: ${t.content}`).join('\n\n');
     const lastFiles = finalFiles ?? [...turns].reverse().find((t) => t.files && Object.keys(t.files).length)?.files ?? null;
-    const system = reportPrompt(iv.kind, iv.questionTitle, q?.readme ?? null, transcript, lastFiles, publicBrief(iv.brief as StoredBrief | null));
+    const system = reportPrompt(iv.kind, iv.questionTitle, q?.readme ?? null, transcript, lastFiles, publicBrief(iv.brief as StoredBrief | null), iv.kind === 'coding' ? language : null);
 
     let report: InterviewReport | null = null;
     for (let attempt = 0; attempt < 2 && !report; attempt++) {

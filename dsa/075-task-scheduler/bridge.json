@@ -1,0 +1,112 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "075-task-scheduler",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "leastInterval": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "schedule": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "leastInterval",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "tasks",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "n",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "long"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "schedule",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "tasks",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "n",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "string"
+     }
+    }
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "leastInterval",
+  "schedule"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1 and L2 (L2 = the same function, O(T) even when n is 1e9)\nexport function leastInterval(tasks: string[], n: number): number {\n  throw new Error('TODO');\n}\n\n// L3\nexport function schedule(tasks: string[], n: number): (string | null)[] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

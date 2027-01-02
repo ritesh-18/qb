@@ -1,0 +1,131 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "007-longest-consecutive",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "longestConsecutive": [
+   "L1",
+   "L2"
+  ],
+  "longestConsecutiveRun": [
+   "L3"
+  ],
+  "ConsecutiveTracker": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "longestConsecutive",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "longestConsecutiveRun",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "int"
+    }
+   }
+  },
+  {
+   "kind": "class",
+   "name": "ConsecutiveTracker",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": []
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "add",
+     "mutates": true,
+     "params": [
+      {
+       "name": "x",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "longest",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {},
+ "throws": [],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n/** L1 (L2: O(n), even with many duplicates). */\nexport function longestConsecutive(nums: number[]): number {\n  throw new Error('TODO');\n}\n\n/** L3: the longest run's values ascending; ties -> smallest start. */\nexport function longestConsecutiveRun(nums: number[]): number[] {\n  throw new Error('TODO');\n}\n\n/** L3: numbers arrive one at a time. */\nexport class ConsecutiveTracker {\n  add(x: number): void {\n    throw new Error('TODO');\n  }\n\n  longest(): number {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

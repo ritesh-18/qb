@@ -1,0 +1,659 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "089-multi-tenant-isolation",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "InMemoryIndex": [
+   "L1",
+   "L3"
+  ],
+  "TenantStore": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "QuotaError": [
+   "L2",
+   "L3"
+  ],
+  "IsolationError": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "QuotaError",
+   "user": false,
+   "role": "object",
+   "extends": "Error",
+   "ctor": {
+    "params": [
+     {
+      "name": "tenantId",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "kind",
+      "type": {
+       "t": "literal",
+       "values": [
+        "docs",
+        "queries"
+       ]
+      }
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "tenantId",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "kind",
+     "type": {
+      "t": "literal",
+      "values": [
+       "docs",
+       "queries"
+      ]
+     }
+    }
+   ],
+   "methods": []
+  },
+  {
+   "kind": "class",
+   "name": "IsolationError",
+   "user": false,
+   "role": "object",
+   "extends": "Error",
+   "ctor": {
+    "params": [
+     {
+      "name": "message",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": []
+  },
+  {
+   "kind": "class",
+   "name": "InMemoryIndex",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": []
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "upsert",
+     "mutates": false,
+     "params": [
+      {
+       "name": "key",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "tenantId",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "vector",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "int"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "remove",
+     "mutates": true,
+     "params": [
+      {
+       "name": "key",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "query",
+     "mutates": false,
+     "params": [
+      {
+       "name": "vector",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "int"
+        }
+       }
+      },
+      {
+       "name": "k",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "filter",
+       "type": {
+        "t": "obj",
+        "fields": [
+         {
+          "name": "tenantId",
+          "type": {
+           "t": "string"
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "IndexHit"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "class",
+   "name": "TenantStore",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "embed",
+         "type": {
+          "t": "fn",
+          "params": [
+           {
+            "name": "text",
+            "type": {
+             "t": "string"
+            }
+           }
+          ],
+          "ret": {
+           "t": "array",
+           "of": {
+            "t": "int"
+           }
+          }
+         }
+        },
+        {
+         "name": "now",
+         "type": {
+          "t": "fn",
+          "params": [],
+          "ret": {
+           "t": "int"
+          }
+         },
+         "optional": true
+        },
+        {
+         "name": "index",
+         "type": {
+          "t": "ref",
+          "name": "VectorIndex"
+         },
+         "optional": true
+        },
+        {
+         "name": "defaultQuota",
+         "type": {
+          "t": "ref",
+          "name": "Partial"
+         },
+         "optional": true
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "forTenant",
+     "mutates": true,
+     "params": [
+      {
+       "name": "tenantId",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "TenantHandle"
+     }
+    },
+    {
+     "name": "setQuota",
+     "mutates": true,
+     "params": [
+      {
+       "name": "tenantId",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "quota",
+       "type": {
+        "t": "ref",
+        "name": "Partial"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "auditLog",
+     "mutates": true,
+     "params": [
+      {
+       "name": "tenantId",
+       "type": {
+        "t": "string"
+       },
+       "optional": true
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "AuditEvent"
+      }
+     }
+    },
+    {
+     "name": "purgeTenant",
+     "mutates": true,
+     "params": [
+      {
+       "name": "tenantId",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "IndexHit": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "key",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "tenantId",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "score",
+      "type": {
+       "t": "double"
+      }
+     }
+    ]
+   }
+  },
+  "VectorIndex": {
+   "kind": "interface",
+   "fields": [],
+   "methods": [
+    {
+     "name": "upsert",
+     "params": [
+      {
+       "name": "key",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "tenantId",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "vector",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "int"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "remove",
+     "params": [
+      {
+       "name": "key",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "query",
+     "params": [
+      {
+       "name": "vector",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "int"
+        }
+       }
+      },
+      {
+       "name": "k",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "filter",
+       "type": {
+        "t": "obj",
+        "fields": [
+         {
+          "name": "tenantId",
+          "type": {
+           "t": "string"
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "IndexHit"
+      }
+     }
+    }
+   ]
+  },
+  "Partial": {
+   "kind": "external"
+  },
+  "TenantHandle": {
+   "kind": "interface",
+   "fields": [
+    {
+     "name": "tenantId",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "methods": [
+    {
+     "name": "upsert",
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "get",
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "nullable",
+      "of": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "id",
+         "type": {
+          "t": "string"
+         }
+        },
+        {
+         "name": "text",
+         "type": {
+          "t": "string"
+         }
+        }
+       ]
+      },
+      "undef": true
+     }
+    },
+    {
+     "name": "delete",
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "search",
+     "params": [
+      {
+       "name": "query",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "k",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "SearchHit"
+      }
+     }
+    },
+    {
+     "name": "count",
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    }
+   ]
+  },
+  "AuditEvent": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "at",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "tenantId",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "action",
+      "type": {
+       "t": "ref",
+       "name": "AuditAction"
+      }
+     },
+     {
+      "name": "detail",
+      "type": {
+       "t": "string"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "SearchHit": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "score",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  },
+  "AuditAction": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "upsert",
+     "delete",
+     "search",
+     "purge",
+     "quota_denied",
+     "leak_blocked"
+    ]
+   }
+  }
+ },
+ "throws": [
+  "checkTenant",
+  "forTenant",
+  "search",
+  "upsert"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type SearchHit = { id: string; text: string; score: number };\nexport type IndexHit = { key: string; tenantId: string; score: number };\n\n/** The vector index behind the store. Tests may inject a buggy one (L3). */\nexport interface VectorIndex {\n  upsert(key: string, tenantId: string, vector: number[]): void;\n  remove(key: string): void;\n  query(vector: number[], k: number, filter: { tenantId: string }): IndexHit[];\n}\n\nexport type Quota = { maxDocs: number; maxQueriesPerMinute: number };\n\nexport type AuditAction = 'upsert' | 'delete' | 'search' | 'purge' | 'quota_denied' | 'leak_blocked';\nexport type AuditEvent = { at: number; tenantId: string; action: AuditAction; detail?: string };\n\n// L2\nexport class QuotaError extends Error {\n  constructor(readonly tenantId: string, readonly kind: 'docs' | 'queries') {\n    super(`tenant ${tenantId} exceeded its ${kind} quota`);\n    this.name = 'QuotaError';\n  }\n}\n\n// L3\nexport class IsolationError extends Error {\n  constructor(message: string) {\n    super(message);\n    this.name = 'IsolationError';\n  }\n}\n\nexport interface TenantHandle {\n  readonly tenantId: string;\n  upsert(id: string, text: string): void;\n  get(id: string): { id: string; text: string } | undefined;\n  delete(id: string): boolean;\n  search(query: string, k: number): SearchHit[];\n  count(): number;\n}\n\n// L1\nexport class InMemoryIndex implements VectorIndex {\n  upsert(key: string, tenantId: string, vector: number[]): void {\n    throw new Error('TODO');\n  }\n\n  remove(key: string): void {\n    throw new Error('TODO');\n  }\n\n  query(vector: number[], k: number, filter: { tenantId: string }): IndexHit[] {\n    throw new Error('TODO');\n  }\n}\n\nexport class TenantStore {\n  constructor(opts: {\n    embed: (text: string) => number[];\n    now?: () => number;\n    index?: VectorIndex;\n    defaultQuota?: Partial<Quota>; // L2\n  }) {\n    throw new Error('TODO: implement TenantStore');\n  }\n\n  // L1\n  forTenant(tenantId: string): TenantHandle {\n    throw new Error('TODO');\n  }\n\n  // L2\n  setQuota(tenantId: string, quota: Partial<Quota>): void {\n    throw new Error('TODO');\n  }\n\n  // L3\n  auditLog(tenantId?: string): AuditEvent[] {\n    throw new Error('TODO');\n  }\n\n  purgeTenant(tenantId: string): number {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

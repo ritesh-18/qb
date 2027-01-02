@@ -1,0 +1,375 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "037-agent-memory",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "cosine": [
+   "L1"
+  ],
+  "AgentMemory": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "redactPII": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "cosine",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "redactPII",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "class",
+   "name": "AgentMemory",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "MemoryOptions"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "remember",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "opts",
+       "type": {
+        "t": "obj",
+        "fields": [
+         {
+          "name": "ttlMs",
+          "type": {
+           "t": "int"
+          },
+          "optional": true
+         }
+        ]
+       },
+       "default": "{}"
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "id",
+         "type": {
+          "t": "string"
+         }
+        },
+        {
+         "name": "merged",
+         "type": {
+          "t": "bool"
+         }
+        }
+       ]
+      }
+     },
+     "async": true
+    },
+    {
+     "name": "recall",
+     "mutates": true,
+     "params": [
+      {
+       "name": "query",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "k",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "RecallResult"
+       }
+      }
+     },
+     "async": true
+    },
+    {
+     "name": "get",
+     "mutates": true,
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "Fact"
+      },
+      "undef": true
+     }
+    },
+    {
+     "name": "size",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "forget",
+     "mutates": true,
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "sweep",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "MemoryOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "embed",
+     "type": {
+      "t": "ref",
+      "name": "Embedder"
+     }
+    },
+    {
+     "name": "now",
+     "type": {
+      "t": "fn",
+      "params": [],
+      "ret": {
+       "t": "int"
+      }
+     },
+     "optional": true
+    },
+    {
+     "name": "dedupeThreshold",
+     "type": {
+      "t": "double"
+     },
+     "optional": true
+    },
+    {
+     "name": "halfLifeMs",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "redact",
+     "type": {
+      "t": "fn",
+      "params": [
+       {
+        "name": "text",
+        "type": {
+         "t": "string"
+        }
+       }
+      ],
+      "ret": {
+       "t": "string"
+      }
+     },
+     "optional": true
+    }
+   ]
+  },
+  "RecallResult": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "id",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "score",
+     "type": {
+      "t": "double"
+     }
+    }
+   ]
+  },
+  "Fact": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "id",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "createdAt",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "updatedAt",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "expiresAt",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "Embedder": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   }
+  }
+ },
+ "throws": [
+  "cosine"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Embedder = (text: string) => Promise<number[]>;\n\nexport interface MemoryOptions {\n  embed: Embedder;\n  now?: () => number;\n  /** L2: cosine similarity at or above this merges into the existing fact. Default 0.9. */\n  dedupeThreshold?: number;\n  /** L2: if set, scores are multiplied by 0.5 ^ (age / halfLifeMs). */\n  halfLifeMs?: number;\n  /** L3: replaces the default PII redactor. */\n  redact?: (text: string) => string;\n}\n\nexport interface Fact {\n  id: string;\n  text: string;\n  createdAt: number;\n  updatedAt: number;\n  expiresAt?: number;\n}\n\nexport interface RecallResult {\n  id: string;\n  text: string;\n  score: number;\n}\n\n// L1\nexport function cosine(a: number[], b: number[]): number {\n  throw new Error('TODO');\n}\n\n// L3\nexport function redactPII(text: string): string {\n  throw new Error('TODO');\n}\n\nexport class AgentMemory {\n  constructor(opts: MemoryOptions) {\n    throw new Error('TODO: implement AgentMemory');\n  }\n\n  // L1 (L2 adds merging; L3 adds ttlMs and redaction)\n  async remember(text: string, opts: { ttlMs?: number } = {}): Promise<{ id: string; merged: boolean }> {\n    throw new Error('TODO');\n  }\n\n  // L1 (L2 adds recency decay; L3 skips expired facts)\n  async recall(query: string, k: number): Promise<RecallResult[]> {\n    throw new Error('TODO');\n  }\n\n  get(id: string): Fact | undefined {\n    throw new Error('TODO');\n  }\n\n  size(): number {\n    throw new Error('TODO');\n  }\n\n  // L3\n  forget(id: string): boolean {\n    throw new Error('TODO');\n  }\n\n  sweep(): number {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

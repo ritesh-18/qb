@@ -1,0 +1,230 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "100-graph-valid-tree",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "validTree": [
+   "L1",
+   "L2"
+  ],
+  "UnionFind": [
+   "L2"
+  ],
+  "findRedundantConnection": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "validTree",
+   "user": true,
+   "mutates": false,
+   "volatile": true,
+   "params": [
+    {
+     "name": "n",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "edges",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "tuple",
+       "items": [
+        {
+         "t": "int"
+        },
+        {
+         "t": "int"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "bool"
+   }
+  },
+  {
+   "kind": "class",
+   "name": "UnionFind",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "n",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "find",
+     "mutates": true,
+     "params": [
+      {
+       "name": "x",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "union",
+     "mutates": true,
+     "params": [
+      {
+       "name": "a",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "b",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "connected",
+     "mutates": true,
+     "params": [
+      {
+       "name": "a",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "b",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "components",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "componentSize",
+     "mutates": true,
+     "params": [
+      {
+       "name": "x",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "function",
+   "name": "findRedundantConnection",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "edges",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "tuple",
+       "items": [
+        {
+         "t": "int"
+        },
+        {
+         "t": "int"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "tuple",
+    "items": [
+     {
+      "t": "int"
+     },
+     {
+      "t": "int"
+     }
+    ]
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "check",
+  "connected",
+  "find",
+  "findRedundantConnection",
+  "union",
+  "validTree"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1: do these undirected edges on nodes 0..n-1 form exactly one tree?\n// Throws RangeError if n < 1 or an edge uses a node outside 0..n-1.\nexport function validTree(n: number, edges: [number, number][]): boolean {\n  throw new Error('TODO');\n}\n\n// L2: a disjoint-set (union-find) structure with near-O(1) operations.\n// Every method throws RangeError for an element outside 0..n-1.\nexport class UnionFind {\n  constructor(n: number) {\n    throw new Error('TODO');\n  }\n\n  /** The representative (root) of x's set. */\n  find(x: number): number {\n    throw new Error('TODO');\n  }\n\n  /** Merge the sets of a and b. Returns false if they were already in the same set. */\n  union(a: number, b: number): boolean {\n    throw new Error('TODO');\n  }\n\n  connected(a: number, b: number): boolean {\n    throw new Error('TODO');\n  }\n\n  /** Number of separate sets. */\n  get components(): number {\n    throw new Error('TODO');\n  }\n\n  /** Number of elements in x's set. */\n  componentSize(x: number): number {\n    throw new Error('TODO');\n  }\n}\n\n// L3: nodes are 1..n and edges.length === n: a tree plus one extra edge.\n// Return the edge to remove so a tree remains; if several work, the one that appears last.\nexport function findRedundantConnection(edges: [number, number][]): [number, number] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

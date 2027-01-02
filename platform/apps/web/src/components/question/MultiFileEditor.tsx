@@ -3,6 +3,13 @@ import Editor, { type OnMount } from '@monaco-editor/react';
 import { Loader2 } from 'lucide-react';
 import { configureMonaco, monaco } from '@/lib/monaco';
 import { useTheme } from '@/hooks/useTheme';
+import { LANGUAGE_MONACO_IDS, languageOfPath } from '@qbank/shared';
+
+/** Monaco language id for a file, by extension. */
+const monacoLang = (path: string) => {
+  const l = languageOfPath(path);
+  return l ? LANGUAGE_MONACO_IDS[l] : 'plaintext';
+};
 
 configureMonaco();
 
@@ -47,8 +54,11 @@ export function MultiFileEditor({
       const uri = monaco.Uri.parse(root + f.path);
       wanted.add(uri.toString());
       const model = monaco.editor.getModel(uri);
-      if (!model) monaco.editor.createModel(f.value, 'typescript', uri);
-      else if (model.getValue() !== f.value) {
+      const lang = monacoLang(f.path);
+      if (!model) monaco.editor.createModel(f.value, lang, uri);
+      else {
+        if (model.getLanguageId() !== lang) monaco.editor.setModelLanguage(model, lang);
+        if (model.getValue() === f.value) continue;
         suppress.current = true;
         model.pushEditOperations([], [{ range: model.getFullModelRange(), text: f.value }], () => null);
         suppress.current = false;
@@ -75,7 +85,7 @@ export function MultiFileEditor({
   return (
     <Editor
       path={root + active}
-      defaultLanguage="typescript"
+      language={monacoLang(active)}
       defaultValue={activeFile?.value ?? ''}
       theme={theme === 'dark' ? 'qbank-dark' : 'qbank-light'}
       onMount={onMount}
@@ -98,7 +108,7 @@ export function MultiFileEditor({
         minimap: { enabled: false },
         scrollBeyondLastLine: false,
         automaticLayout: true,
-        tabSize: 2,
+        tabSize: /\.(py|java|cpp|h|hpp)$/.test(active) ? 4 : 2,
         padding: { top: 12, bottom: 12 },
         renderLineHighlight: 'all',
         smoothScrolling: true,

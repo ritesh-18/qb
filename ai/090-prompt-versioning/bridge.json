@@ -1,0 +1,512 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "090-prompt-versioning",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "NotFoundError": [
+   "L1",
+   "L2",
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "NotFoundError",
+   "user": false,
+   "role": "object",
+   "extends": "Error",
+   "ctor": {
+    "params": [
+     {
+      "name": "message",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": []
+  },
+  {
+   "kind": "class",
+   "name": "PromptRegistry",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "now",
+         "type": {
+          "t": "fn",
+          "params": [],
+          "ret": {
+           "t": "int"
+          }
+         },
+         "optional": true
+        }
+       ]
+      },
+      "optional": true
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "register",
+     "mutates": true,
+     "params": [
+      {
+       "name": "name",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "template",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "note",
+       "type": {
+        "t": "string"
+       },
+       "optional": true
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "PromptVersion"
+     }
+    },
+    {
+     "name": "get",
+     "mutates": true,
+     "params": [
+      {
+       "name": "name",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "ref",
+       "type": {
+        "t": "ref",
+        "name": "VersionRef"
+       },
+       "optional": true
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "PromptVersion"
+     }
+    },
+    {
+     "name": "list",
+     "mutates": true,
+     "params": [
+      {
+       "name": "name",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "PromptVersion"
+      }
+     }
+    },
+    {
+     "name": "render",
+     "mutates": true,
+     "params": [
+      {
+       "name": "name",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "vars",
+       "type": {
+        "t": "record",
+        "k": {
+         "t": "string"
+        },
+        "v": {
+         "t": "union",
+         "of": [
+          {
+           "t": "string"
+          },
+          {
+           "t": "int"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "name": "ref",
+       "type": {
+        "t": "ref",
+        "name": "VersionRef"
+       },
+       "optional": true
+      }
+     ],
+     "ret": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "setLabel",
+     "mutates": true,
+     "params": [
+      {
+       "name": "name",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "label",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "version",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "labels",
+     "mutates": true,
+     "params": [
+      {
+       "name": "name",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "record",
+      "k": {
+       "t": "string"
+      },
+      "v": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "diff",
+     "mutates": true,
+     "params": [
+      {
+       "name": "name",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "from",
+       "type": {
+        "t": "ref",
+        "name": "VersionRef"
+       }
+      },
+      {
+       "name": "to",
+       "type": {
+        "t": "ref",
+        "name": "VersionRef"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "DiffLine"
+      }
+     }
+    },
+    {
+     "name": "rollback",
+     "mutates": true,
+     "params": [
+      {
+       "name": "name",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "label",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "PromptVersion"
+     }
+    },
+    {
+     "name": "recordUsage",
+     "mutates": true,
+     "params": [
+      {
+       "name": "name",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "version",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "usage",
+       "type": {
+        "t": "ref",
+        "name": "Usage"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "stats",
+     "mutates": true,
+     "params": [
+      {
+       "name": "name",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "VersionStats"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "PromptVersion": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "name",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "version",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "template",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "variables",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "createdAt",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "note",
+      "type": {
+       "t": "string"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "VersionRef": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "int"
+     },
+     {
+      "t": "string"
+     }
+    ]
+   }
+  },
+  "DiffLine": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "op",
+      "type": {
+       "t": "literal",
+       "values": [
+        " ",
+        "+",
+        "-"
+       ]
+      }
+     },
+     {
+      "name": "line",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  },
+  "Usage": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "latencyMs",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "tokens",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "success",
+      "type": {
+       "t": "bool"
+      }
+     }
+    ]
+   }
+  },
+  "VersionStats": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "version",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "calls",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "successRate",
+      "type": {
+       "t": "double"
+      }
+     },
+     {
+      "name": "avgLatencyMs",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "avgTokens",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "entry",
+  "get",
+  "recordUsage",
+  "register",
+  "render",
+  "resolve",
+  "rollback",
+  "setLabel"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type PromptVersion = {\n  name: string;\n  version: number;\n  template: string;\n  variables: string[];\n  createdAt: number;\n  note?: string;\n};\n\n/** A version number, 'latest', or (L2) a label such as 'prod'. */\nexport type VersionRef = number | string;\n\nexport type DiffLine = { op: ' ' | '+' | '-'; line: string };\n\nexport type Usage = { latencyMs: number; tokens: number; success: boolean };\n\nexport type VersionStats = {\n  version: number;\n  calls: number;\n  successRate: number;\n  avgLatencyMs: number;\n  avgTokens: number;\n};\n\nexport class NotFoundError extends Error {\n  constructor(message: string) {\n    super(message);\n    this.name = 'NotFoundError';\n  }\n}\n\nexport class PromptRegistry {\n  constructor(opts?: { now?: () => number }) {\n    throw new Error('TODO: implement PromptRegistry');\n  }\n\n  // L1\n  register(name: string, template: string, note?: string): PromptVersion {\n    throw new Error('TODO');\n  }\n\n  get(name: string, ref?: VersionRef): PromptVersion {\n    throw new Error('TODO');\n  }\n\n  list(name: string): PromptVersion[] {\n    throw new Error('TODO');\n  }\n\n  render(name: string, vars: Record<string, string | number>, ref?: VersionRef): string {\n    throw new Error('TODO');\n  }\n\n  // L2\n  setLabel(name: string, label: string, version: number): void {\n    throw new Error('TODO');\n  }\n\n  labels(name: string): Record<string, number> {\n    throw new Error('TODO');\n  }\n\n  diff(name: string, from: VersionRef, to: VersionRef): DiffLine[] {\n    throw new Error('TODO');\n  }\n\n  // L3\n  rollback(name: string, label: string): PromptVersion {\n    throw new Error('TODO');\n  }\n\n  recordUsage(name: string, version: number, usage: Usage): void {\n    throw new Error('TODO');\n  }\n\n  stats(name: string): VersionStats[] {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

@@ -1,0 +1,135 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "013-container-most-water",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "maxArea": [
+   "L1",
+   "L2"
+  ],
+  "maxAreaPair": [
+   "L3"
+  ],
+  "maxAreaPositioned": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "maxArea",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "heights",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "long"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "maxAreaPair",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "heights",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "nullable",
+    "of": {
+     "t": "tuple",
+     "items": [
+      {
+       "t": "int"
+      },
+      {
+       "t": "int"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "maxAreaPositioned",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "xs",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "heights",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "maxAreaPositioned"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1 (must be O(n) time and O(1) space for L2)\nexport function maxArea(heights: number[]): number {\n  throw new Error('TODO');\n}\n\n// L3\nexport function maxAreaPair(heights: number[]): [number, number] | null {\n  throw new Error('TODO');\n}\n\n// L3\nexport function maxAreaPositioned(xs: number[], heights: number[]): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

@@ -1,0 +1,322 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "093-conversation-summarizer",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1"
+   ],
+   "note": "L2 is TypeScript/JavaScript-only in Python for now: its tests depend on JavaScript timers, promise timing, cancellation or concurrent calls, which don't cross the language bridge yet."
+  }
+ },
+ "levels": {
+  "RollingMemory": [
+   "L1",
+   "L2"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "RollingMemory",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "MemoryOptions"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "add",
+     "mutates": true,
+     "params": [
+      {
+       "name": "turn",
+       "type": {
+        "t": "ref",
+        "name": "Turn"
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "void"
+      }
+     }
+    },
+    {
+     "name": "context",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "ref",
+      "name": "ContextView"
+     }
+    },
+    {
+     "name": "tokens",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "pin",
+     "mutates": true,
+     "params": [
+      {
+       "name": "fact",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "unpin",
+     "mutates": true,
+     "params": [
+      {
+       "name": "fact",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "MemoryOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "countTokens",
+     "type": {
+      "t": "fn",
+      "params": [
+       {
+        "name": "text",
+        "type": {
+         "t": "string"
+        }
+       }
+      ],
+      "ret": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "summarize",
+     "type": {
+      "t": "ref",
+      "name": "SummarizeFn"
+     }
+    },
+    {
+     "name": "maxTokens",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "keepRecent",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "fanout",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "maxPinnedTokens",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "Turn": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "role",
+      "type": {
+       "t": "literal",
+       "values": [
+        "user",
+        "assistant"
+       ]
+      }
+     },
+     {
+      "name": "content",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "pinned",
+      "type": {
+       "t": "bool"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "ContextView": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "pinned",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "summaries",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Summary"
+      }
+     }
+    },
+    {
+     "name": "recent",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Turn"
+      }
+     }
+    }
+   ]
+  },
+  "SummarizeFn": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "input",
+      "type": {
+       "t": "ref",
+       "name": "SummarizeInput"
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "string"
+     }
+    }
+   }
+  },
+  "Summary": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "level",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "turns",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  },
+  "SummarizeInput": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "texts",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "level",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "pinned",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "RollingMemory",
+  "constructor",
+  "make",
+  "pin"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Turn = { role: 'user' | 'assistant'; content: string; pinned?: boolean };\nexport type Summary = { level: number; text: string; turns: number };\nexport type SummarizeInput = { texts: string[]; level: number; pinned: string[] };\nexport type SummarizeFn = (input: SummarizeInput) => Promise<string>;\n\nexport interface MemoryOptions {\n  countTokens: (text: string) => number;\n  summarize: SummarizeFn;\n  maxTokens: number;\n  keepRecent: number;\n  fanout?: number; // L2, default Infinity\n  maxPinnedTokens?: number; // L3, default Infinity\n}\n\nexport interface ContextView {\n  pinned: string[];\n  summaries: Summary[];\n  recent: Turn[];\n}\n\nexport class RollingMemory {\n  constructor(opts: MemoryOptions) {\n    throw new Error('TODO: implement RollingMemory');\n  }\n\n  // L1 (L2: concurrent calls must be serialized)\n  add(turn: Turn): Promise<void> {\n    throw new Error('TODO');\n  }\n\n  context(): ContextView {\n    throw new Error('TODO');\n  }\n\n  tokens(): number {\n    throw new Error('TODO');\n  }\n\n  // L3\n  pin(fact: string): void {\n    throw new Error('TODO');\n  }\n\n  unpin(fact: string): boolean {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

@@ -1,0 +1,774 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "010-hnsw-lite",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "l2sq": [
+   "L1",
+   "L3"
+  ],
+  "NSW": [
+   "L1"
+  ],
+  "recallAt": [
+   "L1",
+   "L2"
+  ],
+  "HNSW": [
+   "L2",
+   "L3"
+  ],
+  "bruteForce": [
+   "L3"
+  ],
+  "sweepEf": [
+   "L3"
+  ],
+  "tuneEf": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "l2sq",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "class",
+   "name": "NSW",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "M",
+         "type": {
+          "t": "int"
+         },
+         "optional": true
+        },
+        {
+         "name": "efConstruction",
+         "type": {
+          "t": "int"
+         },
+         "optional": true
+        }
+       ]
+      },
+      "default": "{}"
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "size",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "add",
+     "mutates": false,
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "vector",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "double"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "greedySearch",
+     "mutates": false,
+     "params": [
+      {
+       "name": "query",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "double"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "Neighbor"
+      },
+      "undef": true
+     }
+    },
+    {
+     "name": "search",
+     "mutates": false,
+     "params": [
+      {
+       "name": "query",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "double"
+        }
+       }
+      },
+      {
+       "name": "k",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "ef",
+       "type": {
+        "t": "int"
+       },
+       "default": "Math.max(k, 16)"
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Neighbor"
+      }
+     }
+    },
+    {
+     "name": "neighbors",
+     "mutates": true,
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "level",
+       "type": {
+        "t": "int"
+       },
+       "default": "0"
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "stats",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "distanceComputations",
+        "type": {
+         "t": "int"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "resetStats",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "void"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "class",
+   "name": "HNSW",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "M",
+         "type": {
+          "t": "int"
+         },
+         "optional": true
+        },
+        {
+         "name": "efConstruction",
+         "type": {
+          "t": "int"
+         },
+         "optional": true
+        },
+        {
+         "name": "rng",
+         "type": {
+          "t": "fn",
+          "params": [],
+          "ret": {
+           "t": "int"
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "size",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "maxLevel",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "levelOf",
+     "mutates": true,
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "add",
+     "mutates": false,
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "vector",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "double"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "search",
+     "mutates": false,
+     "params": [
+      {
+       "name": "query",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "double"
+        }
+       }
+      },
+      {
+       "name": "k",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "efSearch",
+       "type": {
+        "t": "int"
+       },
+       "default": "Math.max(k, 16)"
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Neighbor"
+      }
+     }
+    },
+    {
+     "name": "neighbors",
+     "mutates": true,
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "level",
+       "type": {
+        "t": "int"
+       },
+       "default": "0"
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "stats",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "distanceComputations",
+        "type": {
+         "t": "int"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "resetStats",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "void"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "function",
+   "name": "bruteForce",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "data",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "LabeledVector"
+      }
+     }
+    },
+    {
+     "name": "query",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "Neighbor"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "recallAt",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "index",
+     "type": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "search",
+        "type": {
+         "t": "fn",
+         "params": [
+          {
+           "name": "q",
+           "type": {
+            "t": "array",
+            "of": {
+             "t": "int"
+            }
+           }
+          },
+          {
+           "name": "k",
+           "type": {
+            "t": "int"
+           }
+          },
+          {
+           "name": "ef",
+           "type": {
+            "t": "int"
+           }
+          }
+         ],
+         "ret": {
+          "t": "array",
+          "of": {
+           "t": "ref",
+           "name": "Neighbor"
+          }
+         }
+        },
+        "method": true
+       }
+      ]
+     }
+    },
+    {
+     "name": "data",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "LabeledVector"
+      }
+     }
+    },
+    {
+     "name": "queries",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "double"
+       }
+      }
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "ef",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "sweepEf",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "index",
+     "type": {
+      "t": "ref",
+      "name": "HNSW"
+     }
+    },
+    {
+     "name": "data",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "LabeledVector"
+      }
+     }
+    },
+    {
+     "name": "queries",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "double"
+       }
+      }
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "efValues",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "SweepRow"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "tuneEf",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "index",
+     "type": {
+      "t": "ref",
+      "name": "HNSW"
+     }
+    },
+    {
+     "name": "data",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "LabeledVector"
+      }
+     }
+    },
+    {
+     "name": "queries",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "double"
+       }
+      }
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "targetRecall",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "efValues",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "nullable",
+    "of": {
+     "t": "ref",
+     "name": "SweepRow"
+    }
+   }
+  }
+ ],
+ "types": {
+  "Neighbor": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "distance",
+      "type": {
+       "t": "double"
+      }
+     }
+    ]
+   }
+  },
+  "LabeledVector": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "vector",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "double"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "HNSW": {
+   "kind": "class"
+  },
+  "SweepRow": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "ef",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "recall",
+      "type": {
+       "t": "double"
+      }
+     },
+     {
+      "name": "avgDistanceComputations",
+      "type": {
+       "t": "double"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "NSW",
+  "add",
+  "constructor",
+  "neighbors",
+  "search"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Neighbor = { id: string; distance: number };\nexport type LabeledVector = { id: string; vector: number[] };\nexport type SweepRow = { ef: number; recall: number; avgDistanceComputations: number };\n\n// L1\nexport function l2sq(a: ArrayLike<number>, b: ArrayLike<number>): number {\n  throw new Error('TODO');\n}\n\nexport class NSW {\n  constructor(opts: { M?: number; efConstruction?: number } = {}) {\n    throw new Error('TODO');\n  }\n\n  get size(): number {\n    throw new Error('TODO');\n  }\n\n  add(id: string, vector: number[]): void {\n    throw new Error('TODO');\n  }\n\n  greedySearch(query: number[]): Neighbor | undefined {\n    throw new Error('TODO');\n  }\n\n  search(query: number[], k: number, ef = Math.max(k, 16)): Neighbor[] {\n    throw new Error('TODO');\n  }\n\n  neighbors(id: string, level = 0): string[] {\n    throw new Error('TODO');\n  }\n\n  stats(): { distanceComputations: number } {\n    throw new Error('TODO');\n  }\n\n  resetStats(): void {\n    throw new Error('TODO');\n  }\n}\n\n// L2\nexport class HNSW {\n  constructor(opts: { M?: number; efConstruction?: number; rng: () => number }) {\n    throw new Error('TODO');\n  }\n\n  get size(): number {\n    throw new Error('TODO');\n  }\n\n  get maxLevel(): number {\n    throw new Error('TODO');\n  }\n\n  levelOf(id: string): number {\n    throw new Error('TODO');\n  }\n\n  add(id: string, vector: number[]): void {\n    throw new Error('TODO');\n  }\n\n  search(query: number[], k: number, efSearch = Math.max(k, 16)): Neighbor[] {\n    throw new Error('TODO');\n  }\n\n  neighbors(id: string, level = 0): string[] {\n    throw new Error('TODO');\n  }\n\n  stats(): { distanceComputations: number } {\n    throw new Error('TODO');\n  }\n\n  resetStats(): void {\n    throw new Error('TODO');\n  }\n}\n\n// L3\nexport function bruteForce(data: LabeledVector[], query: number[], k: number): Neighbor[] {\n  throw new Error('TODO');\n}\n\nexport function recallAt(\n  index: { search(q: number[], k: number, ef?: number): Neighbor[] },\n  data: LabeledVector[],\n  queries: number[][],\n  k: number,\n  ef: number,\n): number {\n  throw new Error('TODO');\n}\n\nexport function sweepEf(index: HNSW, data: LabeledVector[], queries: number[][], k: number, efValues: number[]): SweepRow[] {\n  throw new Error('TODO');\n}\n\nexport function tuneEf(\n  index: HNSW, data: LabeledVector[], queries: number[][], k: number, targetRecall: number, efValues: number[],\n): SweepRow | null {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

@@ -1,0 +1,323 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "012-bm25-search",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "tokenize": [
+   "L1",
+   "L3"
+  ],
+  "BM25Index": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "simpleStem": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "simpleStem",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "word",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "tokenize",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "TokenizeOptions"
+     },
+     "default": "{}"
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "class",
+   "name": "BM25Index",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "BM25Options"
+      },
+      "default": "{}"
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "size",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "add",
+     "mutates": true,
+     "params": [
+      {
+       "name": "doc",
+       "type": {
+        "t": "ref",
+        "name": "Doc"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "search",
+     "mutates": true,
+     "params": [
+      {
+       "name": "query",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "k",
+       "type": {
+        "t": "int"
+       },
+       "default": "10"
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "SearchHit"
+      }
+     }
+    },
+    {
+     "name": "remove",
+     "mutates": true,
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "update",
+     "mutates": true,
+     "params": [
+      {
+       "name": "doc",
+       "type": {
+        "t": "ref",
+        "name": "Doc"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "TokenizeOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "stopwords",
+      "type": {
+       "t": "set",
+       "of": {
+        "t": "string"
+       }
+      },
+      "optional": true
+     },
+     {
+      "name": "stem",
+      "type": {
+       "t": "bool"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "BM25Options": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "k1",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     },
+     {
+      "name": "b",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     },
+     {
+      "name": "fieldWeights",
+      "type": {
+       "t": "ref",
+       "name": "Partial"
+      },
+      "optional": true
+     },
+     {
+      "name": "phraseBoost",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     },
+     {
+      "name": "stopwords",
+      "type": {
+       "t": "iter",
+       "of": {
+        "t": "string"
+       }
+      },
+      "optional": true
+     },
+     {
+      "name": "stem",
+      "type": {
+       "t": "bool"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "Doc": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "title",
+      "type": {
+       "t": "string"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "SearchHit": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "score",
+      "type": {
+       "t": "double"
+      }
+     }
+    ]
+   }
+  },
+  "Partial": {
+   "kind": "external"
+  }
+ },
+ "throws": [
+  "BM25Index",
+  "add",
+  "constructor",
+  "search"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Field = 'title' | 'text';\nexport type Doc = { id: string; text: string; title?: string };\nexport type SearchHit = { id: string; score: number };\n\nexport type TokenizeOptions = { stopwords?: ReadonlySet<string>; stem?: boolean };\n\nexport type BM25Options = {\n  k1?: number; // default 1.2\n  b?: number; // default 0.75\n  // L2\n  fieldWeights?: Partial<Record<Field, number>>; // default { title: 1, text: 1 }\n  phraseBoost?: number; // default 0\n  // L3\n  stopwords?: Iterable<string>;\n  stem?: boolean;\n};\n\n// L3\nexport function simpleStem(word: string): string {\n  throw new Error('TODO');\n}\n\n// L1 (the options are L3)\nexport function tokenize(text: string, opts: TokenizeOptions = {}): string[] {\n  throw new Error('TODO');\n}\n\nexport class BM25Index {\n  constructor(opts: BM25Options = {}) {\n    throw new Error('TODO: implement BM25Index');\n  }\n\n  // L1\n  get size(): number {\n    throw new Error('TODO');\n  }\n\n  add(doc: Doc): void {\n    throw new Error('TODO');\n  }\n\n  search(query: string, k = 10): SearchHit[] {\n    throw new Error('TODO');\n  }\n\n  // L3\n  remove(id: string): boolean {\n    throw new Error('TODO');\n  }\n\n  update(doc: Doc): void {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

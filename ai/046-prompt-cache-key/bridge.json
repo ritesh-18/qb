@@ -1,0 +1,401 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "046-prompt-cache-key",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "commonPrefixLength": [
+   "L1"
+  ],
+  "commonPrefix": [
+   "L1"
+  ],
+  "cacheableLength": [
+   "L1"
+  ],
+  "orderSections": [
+   "L2"
+  ],
+  "buildPrompt": [
+   "L2",
+   "L3"
+  ],
+  "findCacheBusters": [
+   "L2"
+  ],
+  "lintSections": [
+   "L2"
+  ],
+  "estimateSavings": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "commonPrefixLength",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "commonPrefix",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "prompts",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "cacheableLength",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "prefixTokens",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "rules",
+     "type": {
+      "t": "ref",
+      "name": "CacheRules"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "orderSections",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "sections",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Section"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "Section"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "buildPrompt",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "sections",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Section"
+      }
+     }
+    },
+    {
+     "name": "separator",
+     "type": {
+      "t": "string"
+     },
+     "default": "'\\n\\n'"
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "findCacheBusters",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "lintSections",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "sections",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Section"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "BusterWarning"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "estimateSavings",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "prompts",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "SavingsOptions"
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "SavingsReport"
+   }
+  }
+ ],
+ "types": {
+  "CacheRules": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "minTokens",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "increment",
+     "type": {
+      "t": "int"
+     }
+    }
+   ]
+  },
+  "Section": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "name",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "volatility",
+     "type": {
+      "t": "ref",
+      "name": "Volatility"
+     }
+    }
+   ]
+  },
+  "BusterWarning": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "section",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "match",
+     "type": {
+      "t": "string"
+     }
+    }
+   ]
+  },
+  "SavingsOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "countTokens",
+     "type": {
+      "t": "fn",
+      "params": [
+       {
+        "name": "text",
+        "type": {
+         "t": "string"
+        }
+       }
+      ],
+      "ret": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "inputPerMillion",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "cachedPerMillion",
+     "type": {
+      "t": "int"
+     }
+    }
+   ]
+  },
+  "SavingsReport": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "requests",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "totalTokens",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "cachedTokens",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "costWithoutCache",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "costWithCache",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "savings",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "savingsPct",
+     "type": {
+      "t": "double"
+     }
+    }
+   ]
+  },
+  "Volatility": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "static",
+     "daily",
+     "session",
+     "request"
+    ]
+   }
+  }
+ },
+ "throws": [
+  "cacheableLength"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Volatility = 'static' | 'daily' | 'session' | 'request';\n\nexport interface Section {\n  name: string;\n  text: string;\n  volatility: Volatility;\n}\n\nexport interface CacheRules {\n  /** Prefixes shorter than this are never cached. */\n  minTokens: number;\n  /** Above the minimum, the cached length grows in steps of this size. */\n  increment: number;\n}\n\nexport interface SavingsOptions extends CacheRules {\n  countTokens: (text: string) => number;\n  inputPerMillion: number;\n  cachedPerMillion: number;\n}\n\nexport interface SavingsReport {\n  requests: number;\n  totalTokens: number;\n  cachedTokens: number;\n  costWithoutCache: number;\n  costWithCache: number;\n  savings: number;\n  savingsPct: number;\n}\n\nexport interface BusterWarning {\n  section: string;\n  match: string;\n}\n\n// L1\nexport function commonPrefixLength(a: string, b: string): number {\n  throw new Error('TODO');\n}\n\nexport function commonPrefix(prompts: string[]): string {\n  throw new Error('TODO');\n}\n\nexport function cacheableLength(prefixTokens: number, rules: CacheRules): number {\n  throw new Error('TODO');\n}\n\n// L2\nexport function orderSections(sections: Section[]): Section[] {\n  throw new Error('TODO');\n}\n\nexport function buildPrompt(sections: Section[], separator = '\\n\\n'): string {\n  throw new Error('TODO');\n}\n\nexport function findCacheBusters(text: string): string[] {\n  throw new Error('TODO');\n}\n\nexport function lintSections(sections: Section[]): BusterWarning[] {\n  throw new Error('TODO');\n}\n\n// L3\nexport function estimateSavings(prompts: string[], opts: SavingsOptions): SavingsReport {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

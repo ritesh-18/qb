@@ -1,0 +1,217 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "101-connected-components",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "countComponents": [
+   "L1",
+   "L2"
+  ],
+  "UnionFind": [
+   "L2"
+  ],
+  "componentsAfterEach": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "countComponents",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "n",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "edges",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Edge"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "class",
+   "name": "UnionFind",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "n",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "find",
+     "mutates": true,
+     "params": [
+      {
+       "name": "x",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "union",
+     "mutates": true,
+     "params": [
+      {
+       "name": "a",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "b",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "connected",
+     "mutates": true,
+     "params": [
+      {
+       "name": "a",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "b",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "count",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "function",
+   "name": "componentsAfterEach",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "n",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "edges",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Edge"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "int"
+    }
+   }
+  }
+ ],
+ "types": {
+  "Edge": {
+   "kind": "alias",
+   "type": {
+    "t": "tuple",
+    "items": [
+     {
+      "t": "int"
+     },
+     {
+      "t": "int"
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "UnionFind",
+  "check",
+  "componentsAfterEach",
+  "constructor",
+  "countComponents",
+  "find",
+  "union"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\nexport type Edge = [number, number];\n\n/** L1 (and L2: must handle n = 200,000 without recursion). */\nexport function countComponents(n: number, edges: Edge[]): number {\n  throw new Error('TODO');\n}\n\n// L2\nexport class UnionFind {\n  constructor(n: number) {\n    throw new Error('TODO');\n  }\n\n  find(x: number): number {\n    throw new Error('TODO');\n  }\n\n  union(a: number, b: number): boolean {\n    throw new Error('TODO');\n  }\n\n  connected(a: number, b: number): boolean {\n    throw new Error('TODO');\n  }\n\n  get count(): number {\n    throw new Error('TODO');\n  }\n}\n\n// L3\nexport function componentsAfterEach(n: number, edges: Edge[]): number[] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

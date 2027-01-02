@@ -1,0 +1,341 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "025-sse-stream-parser",
+ "languages": {
+  "js": {
+   "levels": [
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "SSEClient": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "SSEParser",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "onEvent",
+      "type": {
+       "t": "fn",
+       "params": [
+        {
+         "name": "e",
+         "type": {
+          "t": "ref",
+          "name": "SSEEvent"
+         }
+        }
+       ],
+       "ret": {
+        "t": "void"
+       }
+      }
+     },
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "ParserOptions"
+      },
+      "default": "{}"
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "lastEventId",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "nullable",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "retry",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "nullable",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "done",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "push",
+     "mutates": true,
+     "params": [
+      {
+       "name": "chunk",
+       "type": {
+        "t": "union",
+        "of": [
+         {
+          "t": "string"
+         },
+         {
+          "t": "ref",
+          "name": "Uint8Array"
+         }
+        ]
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "end",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "resetConnection",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "void"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "class",
+   "name": "SSEClient",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "ClientOptions"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "run",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "ref",
+       "name": "RunResult"
+      }
+     },
+     "async": true
+    }
+   ]
+  }
+ ],
+ "types": {
+  "SSEEvent": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "type",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "data",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "id",
+      "type": {
+       "t": "nullable",
+       "of": {
+        "t": "string"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "ParserOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "onDone",
+      "type": {
+       "t": "fn",
+       "params": [],
+       "ret": {
+        "t": "void"
+       }
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "Uint8Array": {
+   "kind": "external"
+  },
+  "ClientOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "connect",
+      "type": {
+       "t": "ref",
+       "name": "Connect"
+      }
+     },
+     {
+      "name": "onEvent",
+      "type": {
+       "t": "fn",
+       "params": [
+        {
+         "name": "e",
+         "type": {
+          "t": "ref",
+          "name": "SSEEvent"
+         }
+        }
+       ],
+       "ret": {
+        "t": "void"
+       }
+      }
+     },
+     {
+      "name": "sleep",
+      "type": {
+       "t": "fn",
+       "params": [
+        {
+         "name": "ms",
+         "type": {
+          "t": "int"
+         }
+        }
+       ],
+       "ret": {
+        "t": "promise",
+        "of": {
+         "t": "void"
+        }
+       }
+      }
+     },
+     {
+      "name": "maxRetries",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     },
+     {
+      "name": "defaultRetryMs",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "RunResult": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "events",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "reconnects",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  },
+  "Connect": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "lastEventId",
+      "type": {
+       "t": "nullable",
+       "of": {
+        "t": "string"
+       }
+      }
+     }
+    ],
+    "ret": {
+     "t": "iter",
+     "of": {
+      "t": "union",
+      "of": [
+       {
+        "t": "string"
+       },
+       {
+        "t": "ref",
+        "name": "Uint8Array"
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "throws": [],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type SSEEvent = { type: string; data: string; id: string | null };\nexport type ParserOptions = { onDone?: () => void }; // L2\n\nexport class SSEParser {\n  constructor(onEvent: (e: SSEEvent) => void, opts: ParserOptions = {}) {\n    throw new Error('TODO: implement SSEParser');\n  }\n\n  // L3\n  get lastEventId(): string | null {\n    throw new Error('TODO');\n  }\n\n  // L3\n  get retry(): number | null {\n    throw new Error('TODO');\n  }\n\n  // L2\n  get done(): boolean {\n    throw new Error('TODO');\n  }\n\n  // L1 (strings); L2 (Uint8Array, any chunk boundary)\n  push(chunk: string | Uint8Array): void {\n    throw new Error('TODO');\n  }\n\n  end(): void {\n    throw new Error('TODO');\n  }\n\n  // L3\n  resetConnection(): void {\n    throw new Error('TODO');\n  }\n}\n\n// ---------- L3 ----------\n\nexport type Connect = (lastEventId: string | null) => AsyncIterable<string | Uint8Array>;\nexport type ClientOptions = {\n  connect: Connect;\n  onEvent: (e: SSEEvent) => void;\n  sleep: (ms: number) => Promise<void>;\n  maxRetries?: number; // default 3\n  defaultRetryMs?: number; // default 1000\n};\nexport type RunResult = { events: number; reconnects: number };\n\nexport class SSEClient {\n  constructor(opts: ClientOptions) {\n    throw new Error('TODO: implement SSEClient');\n  }\n\n  async run(): Promise<RunResult> {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

@@ -1,0 +1,321 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "065-ngram-lm",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "BOS": [
+   "L1",
+   "L3"
+  ],
+  "EOS": [
+   "L1",
+   "L2"
+  ],
+  "NGramModel": [
+   "L1",
+   "L2",
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "const",
+   "name": "BOS",
+   "user": false
+  },
+  {
+   "kind": "const",
+   "name": "EOS",
+   "user": false
+  },
+  {
+   "kind": "class",
+   "name": "NGramModel",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "order",
+      "type": {
+       "t": "int"
+      },
+      "default": "2"
+     },
+     {
+      "name": "opts",
+      "type": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "k",
+         "type": {
+          "t": "double"
+         },
+         "optional": true
+        }
+       ]
+      },
+      "default": "{}"
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "order",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "double"
+     }
+    }
+   ],
+   "methods": [
+    {
+     "name": "train",
+     "mutates": false,
+     "params": [
+      {
+       "name": "sentences",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "array",
+         "of": {
+          "t": "string"
+         }
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "count",
+     "mutates": false,
+     "params": [
+      {
+       "name": "context",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "string"
+        }
+       }
+      },
+      {
+       "name": "word",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "contextCount",
+     "mutates": false,
+     "params": [
+      {
+       "name": "context",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "string"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "prob",
+     "mutates": false,
+     "params": [
+      {
+       "name": "context",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "string"
+        }
+       }
+      },
+      {
+       "name": "word",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "vocabSize",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "perplexity",
+     "mutates": false,
+     "params": [
+      {
+       "name": "sentences",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "array",
+         "of": {
+          "t": "string"
+         }
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "nextCounts",
+     "mutates": false,
+     "params": [
+      {
+       "name": "context",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "string"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "contextUsed",
+        "type": {
+         "t": "array",
+         "of": {
+          "t": "string"
+         }
+        }
+       },
+       {
+        "name": "counts",
+        "type": {
+         "t": "map",
+         "k": {
+          "t": "string"
+         },
+         "v": {
+          "t": "int"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "generate",
+     "mutates": true,
+     "params": [
+      {
+       "name": "opts",
+       "type": {
+        "t": "ref",
+        "name": "GenerateOptions"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "GenerateOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "rng",
+      "type": {
+       "t": "fn",
+       "params": [],
+       "ret": {
+        "t": "int"
+       }
+      }
+     },
+     {
+      "name": "maxTokens",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     },
+     {
+      "name": "prefix",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      },
+      "optional": true
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "NGramModel",
+  "checkContext",
+  "constructor",
+  "count",
+  "generate",
+  "perplexity",
+  "prob"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport const BOS = '<s>';\nexport const EOS = '</s>';\n\nexport type GenerateOptions = { rng: () => number; maxTokens?: number; prefix?: string[] };\n\nexport class NGramModel {\n  readonly order: number = 0;\n  readonly k: number = 0;\n\n  constructor(order = 2, opts: { k?: number } = {}) {\n    throw new Error('TODO');\n  }\n\n  // ---------- L1 ----------\n\n  train(sentences: string[][]): void {\n    throw new Error('TODO');\n  }\n\n  count(context: string[], word: string): number {\n    throw new Error('TODO');\n  }\n\n  contextCount(context: string[]): number {\n    throw new Error('TODO');\n  }\n\n  // L1 (k = 0) and L2 (k > 0)\n  prob(context: string[], word: string): number {\n    throw new Error('TODO');\n  }\n\n  // ---------- L2 ----------\n\n  get vocabSize(): number {\n    throw new Error('TODO');\n  }\n\n  perplexity(sentences: string[][]): number {\n    throw new Error('TODO');\n  }\n\n  // ---------- L3 ----------\n\n  nextCounts(context: string[]): { contextUsed: string[]; counts: Map<string, number> } {\n    throw new Error('TODO');\n  }\n\n  generate(opts: GenerateOptions): string[] {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

@@ -1,0 +1,574 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "029-tool-registry",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2"
+   ],
+   "note": "L3 is TypeScript/JavaScript-only in Python for now: its tests depend on JavaScript timers, promise timing, cancellation or concurrent calls, which don't cross the language bridge yet."
+  }
+ },
+ "levels": {
+  "ToolRegistry": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "validateArgs": [
+   "L2"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "validateArgs",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "args",
+     "type": {
+      "t": "unknown",
+      "runtime": [
+       "arr",
+       "obj"
+      ]
+     }
+    },
+    {
+     "name": "schema",
+     "type": {
+      "t": "ref",
+      "name": "ParametersSchema"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "class",
+   "name": "ToolRegistry",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "RegistryOptions"
+      },
+      "default": "{}"
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "register",
+     "mutates": true,
+     "params": [
+      {
+       "name": "def",
+       "type": {
+        "t": "ref",
+        "name": "ToolDefinition"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "unregister",
+     "mutates": true,
+     "params": [
+      {
+       "name": "name",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "has",
+     "mutates": true,
+     "params": [
+      {
+       "name": "name",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "list",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "ToolSpec"
+      }
+     }
+    },
+    {
+     "name": "call",
+     "mutates": true,
+     "params": [
+      {
+       "name": "name",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "args",
+       "type": {
+        "t": "unknown",
+        "runtime": [
+         "str",
+         "obj"
+        ]
+       }
+      },
+      {
+       "name": "ctx",
+       "type": {
+        "t": "ref",
+        "name": "CallContext"
+       },
+       "default": "{}"
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "ref",
+       "name": "ToolResult"
+      }
+     },
+     "async": true
+    },
+    {
+     "name": "auditLog",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "AuditEntry"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "ParametersSchema": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "type",
+      "type": {
+       "t": "literal",
+       "values": [
+        "object"
+       ]
+      }
+     },
+     {
+      "name": "properties",
+      "type": {
+       "t": "record",
+       "k": {
+        "t": "string"
+       },
+       "v": {
+        "t": "ref",
+        "name": "PropSchema"
+       }
+      }
+     },
+     {
+      "name": "required",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      },
+      "optional": true
+     },
+     {
+      "name": "additionalProperties",
+      "type": {
+       "t": "bool"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "RegistryOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "now",
+      "type": {
+       "t": "fn",
+       "params": [],
+       "ret": {
+        "t": "int"
+       }
+      },
+      "optional": true
+     },
+     {
+      "name": "defaultTimeoutMs",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "ToolDefinition": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "name",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "description",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "parameters",
+      "type": {
+       "t": "ref",
+       "name": "ParametersSchema"
+      }
+     },
+     {
+      "name": "handler",
+      "type": {
+       "t": "ref",
+       "name": "ToolHandler"
+      }
+     },
+     {
+      "name": "timeoutMs",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     },
+     {
+      "name": "permission",
+      "type": {
+       "t": "string"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "ToolSpec": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "name",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "description",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "parameters",
+      "type": {
+       "t": "ref",
+       "name": "ParametersSchema"
+      }
+     }
+    ]
+   }
+  },
+  "CallContext": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "caller",
+      "type": {
+       "t": "string"
+      },
+      "optional": true
+     },
+     {
+      "name": "permissions",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "ToolResult": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "ok",
+        "type": {
+         "t": "bool"
+        }
+       },
+       {
+        "name": "content",
+        "type": {
+         "t": "string"
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "ok",
+        "type": {
+         "t": "bool"
+        }
+       },
+       {
+        "name": "error",
+        "type": {
+         "t": "string"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "AuditEntry": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "tool",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "caller",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "ok",
+      "type": {
+       "t": "bool"
+      }
+     },
+     {
+      "name": "error",
+      "type": {
+       "t": "string"
+      },
+      "optional": true
+     },
+     {
+      "name": "startedAt",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "durationMs",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  },
+  "PropSchema": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "type",
+      "type": {
+       "t": "literal",
+       "values": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "array",
+        "object"
+       ]
+      }
+     },
+     {
+      "name": "description",
+      "type": {
+       "t": "string"
+      },
+      "optional": true
+     },
+     {
+      "name": "enum",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "unknown"
+       }
+      },
+      "optional": true
+     },
+     {
+      "name": "items",
+      "type": {
+       "t": "ref",
+       "name": "PropSchema"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "ToolHandler": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "args",
+      "type": {
+       "t": "record",
+       "k": {
+        "t": "string"
+       },
+       "v": {
+        "t": "unknown"
+       }
+      }
+     },
+     {
+      "name": "ctx",
+      "type": {
+       "t": "ref",
+       "name": "ToolContext"
+      }
+     }
+    ],
+    "ret": {
+     "t": "union",
+     "of": [
+      {
+       "t": "unknown"
+      },
+      {
+       "t": "promise",
+       "of": {
+        "t": "unknown"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "ToolContext": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "signal",
+      "type": {
+       "t": "ref",
+       "name": "AbortSignal"
+      }
+     },
+     {
+      "name": "caller",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  },
+  "AbortSignal": {
+   "kind": "external"
+  }
+ },
+ "throws": [
+  "register",
+  "repeat",
+  "weather"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type PropSchema = {\n  type: 'string' | 'number' | 'integer' | 'boolean' | 'array' | 'object';\n  description?: string;\n  enum?: unknown[];\n  items?: PropSchema;\n};\nexport type ParametersSchema = {\n  type: 'object';\n  properties: Record<string, PropSchema>;\n  required?: string[];\n  additionalProperties?: boolean;\n};\nexport type ToolContext = { signal: AbortSignal; caller: string };\nexport type ToolHandler = (args: Record<string, unknown>, ctx: ToolContext) => unknown | Promise<unknown>;\nexport type ToolDefinition = {\n  name: string;\n  description: string;\n  parameters: ParametersSchema;\n  handler: ToolHandler;\n  timeoutMs?: number;\n  permission?: string;\n};\nexport type ToolSpec = { name: string; description: string; parameters: ParametersSchema };\nexport type ToolResult = { ok: true; content: string } | { ok: false; error: string };\nexport type CallContext = { caller?: string; permissions?: string[] };\nexport type AuditEntry = {\n  tool: string;\n  caller: string;\n  ok: boolean;\n  error?: string;\n  startedAt: number;\n  durationMs: number;\n};\nexport type RegistryOptions = { now?: () => number; defaultTimeoutMs?: number };\n\n// ---------- L2 ----------\n\nexport function validateArgs(args: unknown, schema: ParametersSchema): string[] {\n  throw new Error('TODO');\n}\n\nexport class ToolRegistry {\n  constructor(opts: RegistryOptions = {}) {\n    throw new Error('TODO: implement ToolRegistry');\n  }\n\n  // ---------- L1 ----------\n\n  register(def: ToolDefinition): void {\n    throw new Error('TODO');\n  }\n\n  unregister(name: string): boolean {\n    throw new Error('TODO');\n  }\n\n  has(name: string): boolean {\n    throw new Error('TODO');\n  }\n\n  list(): ToolSpec[] {\n    throw new Error('TODO');\n  }\n\n  // ---------- L2 (L3 adds permissions, timeouts, audit) ----------\n\n  async call(name: string, args: unknown, ctx: CallContext = {}): Promise<ToolResult> {\n    throw new Error('TODO');\n  }\n\n  // ---------- L3 ----------\n\n  auditLog(): AuditEntry[] {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

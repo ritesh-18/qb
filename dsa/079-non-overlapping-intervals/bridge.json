@@ -1,0 +1,138 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "079-non-overlapping-intervals",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "eraseOverlapIntervals": [
+   "L1",
+   "L2"
+  ],
+  "maxNonOverlappingSet": [
+   "L3"
+  ],
+  "findMinArrowShots": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "eraseOverlapIntervals",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "intervals",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Interval"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "maxNonOverlappingSet",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "intervals",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Interval"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "int"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "findMinArrowShots",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "points",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Interval"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  }
+ ],
+ "types": {
+  "Interval": {
+   "kind": "alias",
+   "type": {
+    "t": "tuple",
+    "items": [
+     {
+      "t": "int"
+     },
+     {
+      "t": "int"
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "eraseOverlapIntervals",
+  "findMinArrowShots",
+  "maxNonOverlappingSet"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// Given\nexport type Interval = [number, number];\n\n// L1 and L2 (L2 = the same function, O(n log n))\nexport function eraseOverlapIntervals(intervals: Interval[]): number {\n  throw new Error('TODO');\n}\n\n// L3\nexport function maxNonOverlappingSet(intervals: Interval[]): number[] {\n  throw new Error('TODO');\n}\n\n// L3\nexport function findMinArrowShots(points: Interval[]): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

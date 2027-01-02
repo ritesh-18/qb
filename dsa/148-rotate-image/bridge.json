@@ -1,0 +1,147 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "148-rotate-image",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L3"
+   ],
+   "unsupported": {
+    "rotate": "a value whose type is only known at runtime"
+   },
+   "note": "L1, L2 are TypeScript/JavaScript-only in Java for now (rotate: a value whose type is only known at runtime)."
+  },
+  "cpp": {
+   "levels": [
+    "L3"
+   ],
+   "unsupported": {
+    "rotate": "a value whose type is only known at runtime"
+   },
+   "note": "L1, L2 are TypeScript/JavaScript-only in C++ for now (rotate: a value whose type is only known at runtime)."
+  }
+ },
+ "levels": {
+  "rotate": [
+   "L1",
+   "L2"
+  ],
+  "rotateTimes": [
+   "L2"
+  ],
+  "rotateRect": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "rotate",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "matrix",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "unknown",
+        "runtime": [
+         "int",
+         "str"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "void"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "rotateTimes",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "matrix",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "void"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "rotateRect",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "matrix",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "array",
+     "of": {
+      "t": "int"
+     }
+    }
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "copy",
+  "rotate",
+  "rotateRect",
+  "rotateTimes"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\nexport function rotate<T>(matrix: T[][]): void {\n  throw new Error('TODO');\n}\n\n// L2\nexport function rotateTimes<T>(matrix: T[][], k: number): void {\n  throw new Error('TODO');\n}\n\n// L3\nexport function rotateRect<T>(matrix: T[][]): T[][] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

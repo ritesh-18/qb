@@ -30,10 +30,10 @@ export function PendingView({ status, queuePosition }: { status: 'queued' | 'run
       )}
       {status === 'running' && (
         <>
-          <p className="animate-line-in text-ink-2">› sandbox up: no network · 512 MB · 20 s limit ✓</p>
+          <p className="animate-line-in text-ink-2">› sandbox up: no network · memory and time limits ✓</p>
           <p className="animate-line-in text-foreground">
             <Spinner className="mr-2 text-brand" />
-            running vitest… <span className="num text-muted-foreground">{(elapsed / 1000).toFixed(1)}s</span>
+            running tests… <span className="num text-muted-foreground">{(elapsed / 1000).toFixed(1)}s</span>
           </p>
         </>
       )}

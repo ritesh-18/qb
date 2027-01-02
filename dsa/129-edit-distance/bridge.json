@@ -1,0 +1,236 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "129-edit-distance",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2"
+   ],
+   "unsupported": {
+    "editScript": "union"
+   },
+   "note": "L3 is TypeScript/JavaScript-only in Java for now (editScript: union)."
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2"
+   ],
+   "unsupported": {
+    "editScript": "union"
+   },
+   "note": "L3 is TypeScript/JavaScript-only in C++ for now (editScript: union)."
+  }
+ },
+ "levels": {
+  "minDistance": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "withinDistance": [
+   "L2"
+  ],
+  "editScript": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "minDistance",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "withinDistance",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "bool"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "editScript",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "EditOp"
+    }
+   }
+  }
+ ],
+ "types": {
+  "EditOp": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "type",
+        "type": {
+         "t": "literal",
+         "values": [
+          "keep"
+         ]
+        }
+       },
+       {
+        "name": "char",
+        "type": {
+         "t": "string"
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "type",
+        "type": {
+         "t": "literal",
+         "values": [
+          "replace"
+         ]
+        }
+       },
+       {
+        "name": "from",
+        "type": {
+         "t": "string"
+        }
+       },
+       {
+        "name": "to",
+        "type": {
+         "t": "string"
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "type",
+        "type": {
+         "t": "literal",
+         "values": [
+          "delete"
+         ]
+        }
+       },
+       {
+        "name": "char",
+        "type": {
+         "t": "string"
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "type",
+        "type": {
+         "t": "literal",
+         "values": [
+          "insert"
+         ]
+        }
+       },
+       {
+        "name": "char",
+        "type": {
+         "t": "string"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "withinDistance"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\nexport type EditOp =\n  | { type: 'keep'; char: string }\n  | { type: 'replace'; from: string; to: string }\n  | { type: 'delete'; char: string }\n  | { type: 'insert'; char: string };\n\n// L1 (and L2: 5000-character strings, O(min(m, n)) extra memory)\nexport function minDistance(a: string, b: string): number {\n  throw new Error('TODO');\n}\n\n// L2: is the edit distance at most k? Must be O((m + n) * k), for 100,000-character strings.\nexport function withinDistance(a: string, b: string, k: number): boolean {\n  throw new Error('TODO');\n}\n\n// L3: a minimum-cost list of operations that turns a into b.\nexport function editScript(a: string, b: string): EditOp[] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

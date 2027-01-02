@@ -1,0 +1,182 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "124-coin-change-ii",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "change": [
+   "L1",
+   "L2"
+  ],
+  "MOD": [
+   "L2",
+   "L3"
+  ],
+  "changeMod": [
+   "L2",
+   "L3"
+  ],
+  "changeBounded": [
+   "L3"
+  ],
+  "countOrdered": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "const",
+   "name": "MOD",
+   "user": false
+  },
+  {
+   "kind": "function",
+   "name": "change",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "amount",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "coins",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "changeMod",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "amount",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "coins",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "changeBounded",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "amount",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "coins",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "counts",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "countOrdered",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "amount",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "coins",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "change",
+  "changeBounded"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\nexport const MOD = 1_000_000_007;\n\n// L1: number of combinations (order doesn't matter), exact.\nexport function change(amount: number, coins: number[]): number {\n  throw new Error('TODO');\n}\n\n// L2: same count modulo MOD, amount up to 100,000, O(amount) memory.\nexport function changeMod(amount: number, coins: number[]): number {\n  throw new Error('TODO');\n}\n\n// L3: each coin type i may be used at most counts[i] times. Modulo MOD.\nexport function changeBounded(amount: number, coins: number[], counts: number[]): number {\n  throw new Error('TODO');\n}\n\n// L3: order matters (1+2 and 2+1 are different). Modulo MOD.\nexport function countOrdered(amount: number, coins: number[]): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

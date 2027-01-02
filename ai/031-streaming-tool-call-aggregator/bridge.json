@@ -1,0 +1,475 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "031-streaming-tool-call-aggregator",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1"
+   ]
+  }
+ },
+ "levels": {
+  "MessageAggregator": [
+   "L1"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "MessageAggregator",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "onEvent",
+         "type": {
+          "t": "fn",
+          "params": [
+           {
+            "name": "e",
+            "type": {
+             "t": "ref",
+             "name": "AggregatorEvent"
+            }
+           }
+          ],
+          "ret": {
+           "t": "void"
+          }
+         },
+         "optional": true
+        }
+       ]
+      },
+      "default": "{}"
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "push",
+     "mutates": true,
+     "params": [
+      {
+       "name": "chunk",
+       "type": {
+        "t": "ref",
+        "name": "StreamChunk"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "text",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "toolCalls",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "AssembledToolCall"
+      }
+     }
+    },
+    {
+     "name": "parsedToolCalls",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "id",
+         "type": {
+          "t": "string"
+         }
+        },
+        {
+         "name": "name",
+         "type": {
+          "t": "string"
+         }
+        },
+        {
+         "name": "args",
+         "type": {
+          "t": "unknown",
+          "runtime": [
+           "obj"
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "finishReason",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "FinishReason"
+      }
+     }
+    },
+    {
+     "name": "result",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "ref",
+      "name": "FinalMessage"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "AggregatorEvent": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "type",
+        "type": {
+         "t": "literal",
+         "values": [
+          "text"
+         ]
+        }
+       },
+       {
+        "name": "delta",
+        "type": {
+         "t": "string"
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "type",
+        "type": {
+         "t": "literal",
+         "values": [
+          "tool_call_start"
+         ]
+        }
+       },
+       {
+        "name": "index",
+        "type": {
+         "t": "int"
+        }
+       },
+       {
+        "name": "id",
+        "type": {
+         "t": "string"
+        }
+       },
+       {
+        "name": "name",
+        "type": {
+         "t": "string"
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "type",
+        "type": {
+         "t": "literal",
+         "values": [
+          "tool_call_delta"
+         ]
+        }
+       },
+       {
+        "name": "index",
+        "type": {
+         "t": "int"
+        }
+       },
+       {
+        "name": "delta",
+        "type": {
+         "t": "string"
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "type",
+        "type": {
+         "t": "literal",
+         "values": [
+          "tool_call_end"
+         ]
+        }
+       },
+       {
+        "name": "index",
+        "type": {
+         "t": "int"
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "type",
+        "type": {
+         "t": "literal",
+         "values": [
+          "finish"
+         ]
+        }
+       },
+       {
+        "name": "reason",
+        "type": {
+         "t": "ref",
+         "name": "FinishReason"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "StreamChunk": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "role",
+      "type": {
+       "t": "literal",
+       "values": [
+        "assistant"
+       ]
+      },
+      "optional": true
+     },
+     {
+      "name": "content",
+      "type": {
+       "t": "nullable",
+       "of": {
+        "t": "string"
+       }
+      },
+      "optional": true
+     },
+     {
+      "name": "toolCalls",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "ToolCallDelta"
+       }
+      },
+      "optional": true
+     },
+     {
+      "name": "finishReason",
+      "type": {
+       "t": "nullable",
+       "of": {
+        "t": "ref",
+        "name": "FinishReason"
+       }
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "AssembledToolCall": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "index",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "name",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "arguments",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  },
+  "FinishReason": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "stop",
+     "tool_calls",
+     "length",
+     "content_filter"
+    ]
+   }
+  },
+  "FinalMessage": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "role",
+      "type": {
+       "t": "literal",
+       "values": [
+        "assistant"
+       ]
+      }
+     },
+     {
+      "name": "content",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "toolCalls",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "FinalToolCall"
+       }
+      }
+     },
+     {
+      "name": "finishReason",
+      "type": {
+       "t": "ref",
+       "name": "FinishReason"
+      }
+     },
+     {
+      "name": "complete",
+      "type": {
+       "t": "bool"
+      }
+     }
+    ]
+   }
+  },
+  "ToolCallDelta": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "index",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      },
+      "optional": true
+     },
+     {
+      "name": "name",
+      "type": {
+       "t": "string"
+      },
+      "optional": true
+     },
+     {
+      "name": "arguments",
+      "type": {
+       "t": "string"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "FinalToolCall": {
+   "kind": "alias",
+   "type": {
+    "t": "unknown",
+    "ts": "AssembledToolCall & { args?: unknown; error?: string }"
+   }
+  }
+ },
+ "throws": [
+  "applyToolDelta",
+  "parsedToolCalls",
+  "push",
+  "result"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type FinishReason = 'stop' | 'tool_calls' | 'length' | 'content_filter';\nexport type ToolCallDelta = { index: number; id?: string; name?: string; arguments?: string };\nexport type StreamChunk = {\n  role?: 'assistant';\n  content?: string | null;\n  toolCalls?: ToolCallDelta[];\n  finishReason?: FinishReason | null;\n};\nexport type AssembledToolCall = { index: number; id: string; name: string; arguments: string };\nexport type FinalToolCall = AssembledToolCall & { args?: unknown; error?: string };\nexport type FinalMessage = {\n  role: 'assistant';\n  content: string;\n  toolCalls: FinalToolCall[];\n  finishReason: FinishReason;\n  complete: boolean;\n};\nexport type AggregatorEvent =\n  | { type: 'text'; delta: string }\n  | { type: 'tool_call_start'; index: number; id: string; name: string }\n  | { type: 'tool_call_delta'; index: number; delta: string }\n  | { type: 'tool_call_end'; index: number }\n  | { type: 'finish'; reason: FinishReason };\n\nexport class MessageAggregator {\n  constructor(opts: { onEvent?: (e: AggregatorEvent) => void } = {}) {\n    throw new Error('TODO: implement MessageAggregator');\n  }\n\n  // ---------- L1 ----------\n\n  push(chunk: StreamChunk): void {\n    throw new Error('TODO');\n  }\n\n  get text(): string {\n    throw new Error('TODO');\n  }\n\n  // ---------- L2 ----------\n\n  toolCalls(): AssembledToolCall[] {\n    throw new Error('TODO');\n  }\n\n  parsedToolCalls(): Array<{ id: string; name: string; args: unknown }> {\n    throw new Error('TODO');\n  }\n\n  // ---------- L3 ----------\n\n  get finishReason(): FinishReason | null {\n    throw new Error('TODO');\n  }\n\n  result(): FinalMessage {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

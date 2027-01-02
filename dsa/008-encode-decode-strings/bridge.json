@@ -1,0 +1,138 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "008-encode-decode-strings",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2"
+   ],
+   "note": "L3 is TypeScript/JavaScript-only in C++ for now: its tests split text in the middle of an emoji (a lone UTF-16 surrogate), which a C++ std::string cannot hold."
+  }
+ },
+ "levels": {
+  "encode": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "decode": [
+   "L1",
+   "L2"
+  ],
+  "StreamDecoder": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "encode",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "strs",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "decode",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "encoded",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "class",
+   "name": "StreamDecoder",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": []
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "push",
+     "mutates": true,
+     "params": [
+      {
+       "name": "chunk",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "end",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "void"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {},
+ "throws": [
+  "StreamDecoder",
+  "decode",
+  "end",
+  "push"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n/** L1: '<length>#<string>' for each string, concatenated. */\nexport function encode(strs: string[]): string {\n  throw new Error('TODO');\n}\n\n/** L1 (L2: O(n), throws SyntaxError on malformed input). */\nexport function decode(encoded: string): string[] {\n  throw new Error('TODO');\n}\n\n/** L3: decodes data that arrives in arbitrary chunks. */\nexport class StreamDecoder {\n  push(chunk: string): string[] {\n    throw new Error('TODO');\n  }\n\n  end(): void {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

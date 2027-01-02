@@ -1,0 +1,181 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "071-kth-largest-stream",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "KthLargest": [
+   "L1",
+   "L2"
+  ],
+  "KthLargestWithRemove": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "KthLargest",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "k",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "nums",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "long"
+       }
+      },
+      "default": "[]"
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "add",
+     "mutates": true,
+     "params": [
+      {
+       "name": "val",
+       "type": {
+        "t": "long"
+       }
+      }
+     ],
+     "ret": {
+      "t": "nullable",
+      "of": {
+       "t": "long"
+      },
+      "undef": true
+     }
+    }
+   ]
+  },
+  {
+   "kind": "class",
+   "name": "KthLargestWithRemove",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "k",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "nums",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      },
+      "default": "[]"
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "size",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "add",
+     "mutates": true,
+     "params": [
+      {
+       "name": "val",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "remove",
+     "mutates": true,
+     "params": [
+      {
+       "name": "val",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "kth",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "nullable",
+      "of": {
+       "t": "int"
+      },
+      "undef": true
+     }
+    }
+   ]
+  }
+ ],
+ "types": {},
+ "throws": [
+  "KthLargest",
+  "KthLargestWithRemove",
+  "constructor"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1 and L2 (L2 = the same class, but add() must be O(log k))\nexport class KthLargest {\n  constructor(k: number, nums: number[] = []) {\n    throw new Error('TODO: implement KthLargest');\n  }\n\n  add(val: number): number | undefined {\n    throw new Error('TODO');\n  }\n}\n\n// L3\nexport class KthLargestWithRemove {\n  constructor(k: number, nums: number[] = []) {\n    throw new Error('TODO: implement KthLargestWithRemove');\n  }\n\n  get size(): number {\n    throw new Error('TODO');\n  }\n\n  add(val: number): void {\n    throw new Error('TODO');\n  }\n\n  remove(val: number): boolean {\n    throw new Error('TODO');\n  }\n\n  kth(): number | undefined {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

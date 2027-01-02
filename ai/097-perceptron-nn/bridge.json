@@ -1,0 +1,526 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "097-perceptron-nn",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "Perceptron": [
+   "L1"
+  ],
+  "MLP": [
+   "L2",
+   "L3"
+  ],
+  "createRng": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "createRng",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "seed",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "fn",
+    "params": [],
+    "ret": {
+     "t": "int"
+    }
+   }
+  },
+  {
+   "kind": "class",
+   "name": "Perceptron",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "inputs",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "weights",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "bias",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "predict",
+     "mutates": false,
+     "params": [
+      {
+       "name": "x",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "int"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "literal",
+      "values": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "name": "train",
+     "mutates": false,
+     "params": [
+      {
+       "name": "X",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "array",
+         "of": {
+          "t": "int"
+         }
+        }
+       }
+      },
+      {
+       "name": "y",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "int"
+        }
+       }
+      },
+      {
+       "name": "opts",
+       "type": {
+        "t": "obj",
+        "fields": [
+         {
+          "name": "epochs",
+          "type": {
+           "t": "int"
+          },
+          "optional": true
+         },
+         {
+          "name": "lr",
+          "type": {
+           "t": "int"
+          },
+          "optional": true
+         }
+        ]
+       },
+       "default": "{}"
+      }
+     ],
+     "ret": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "converged",
+        "type": {
+         "t": "bool"
+        }
+       },
+       {
+        "name": "epochs",
+        "type": {
+         "t": "int"
+        }
+       },
+       {
+        "name": "errors",
+        "type": {
+         "t": "array",
+         "of": {
+          "t": "int"
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "kind": "class",
+   "name": "MLP",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "inputs",
+         "type": {
+          "t": "int"
+         }
+        },
+        {
+         "name": "hidden",
+         "type": {
+          "t": "int"
+         }
+        },
+        {
+         "name": "seed",
+         "type": {
+          "t": "int"
+         },
+         "optional": true
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "inputs",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "hidden",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "methods": [
+    {
+     "name": "getParams",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "ref",
+      "name": "MLPParams"
+     }
+    },
+    {
+     "name": "setParams",
+     "mutates": true,
+     "params": [
+      {
+       "name": "p",
+       "type": {
+        "t": "ref",
+        "name": "MLPParams"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "forward",
+     "mutates": false,
+     "params": [
+      {
+       "name": "x",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "double"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "predict",
+     "mutates": false,
+     "params": [
+      {
+       "name": "x",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "int"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "literal",
+      "values": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "name": "loss",
+     "mutates": false,
+     "params": [
+      {
+       "name": "X",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "array",
+         "of": {
+          "t": "double"
+         }
+        }
+       }
+      },
+      {
+       "name": "y",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "int"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "gradients",
+     "mutates": false,
+     "params": [
+      {
+       "name": "X",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "array",
+         "of": {
+          "t": "int"
+         }
+        }
+       }
+      },
+      {
+       "name": "y",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "int"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "MLPParams"
+     }
+    },
+    {
+     "name": "step",
+     "mutates": false,
+     "params": [
+      {
+       "name": "X",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "array",
+         "of": {
+          "t": "int"
+         }
+        }
+       }
+      },
+      {
+       "name": "y",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "int"
+        }
+       }
+      },
+      {
+       "name": "lr",
+       "type": {
+        "t": "double"
+       }
+      }
+     ],
+     "ret": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "train",
+     "mutates": false,
+     "params": [
+      {
+       "name": "X",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "array",
+         "of": {
+          "t": "int"
+         }
+        }
+       }
+      },
+      {
+       "name": "y",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "int"
+        }
+       }
+      },
+      {
+       "name": "opts",
+       "type": {
+        "t": "obj",
+        "fields": [
+         {
+          "name": "epochs",
+          "type": {
+           "t": "int"
+          }
+         },
+         {
+          "name": "lr",
+          "type": {
+           "t": "double"
+          }
+         },
+         {
+          "name": "batchSize",
+          "type": {
+           "t": "int"
+          },
+          "optional": true
+         },
+         {
+          "name": "shuffle",
+          "type": {
+           "t": "bool"
+          },
+          "optional": true
+         }
+        ]
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "MLPParams": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "W1",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "double"
+       }
+      }
+     }
+    },
+    {
+     "name": "b1",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    },
+    {
+     "name": "W2",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    },
+    {
+     "name": "b2",
+     "type": {
+      "t": "double"
+     }
+    }
+   ]
+  }
+ },
+ "throws": [
+  "MLP",
+  "Perceptron",
+  "constructor",
+  "predict",
+  "train"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\n/** Seeded PRNG returning floats in [0, 1). (L3, but the MLP uses it from L2.) */\nexport function createRng(seed: number): () => number {\n  throw new Error('TODO');\n}\n\n// L1\nexport class Perceptron {\n  constructor(inputs: number) {\n    throw new Error('TODO: implement Perceptron');\n  }\n\n  get weights(): number[] {\n    throw new Error('TODO');\n  }\n\n  get bias(): number {\n    throw new Error('TODO');\n  }\n\n  predict(x: number[]): 0 | 1 {\n    throw new Error('TODO');\n  }\n\n  train(X: number[][], y: number[], opts: { epochs?: number; lr?: number } = {}): { converged: boolean; epochs: number; errors: number[] } {\n    throw new Error('TODO');\n  }\n}\n\nexport interface MLPParams {\n  W1: number[][]; // hidden × inputs\n  b1: number[]; // hidden\n  W2: number[]; // hidden (one output)\n  b2: number;\n}\n\n// L2\nexport class MLP {\n  readonly inputs: number = 0;\n  readonly hidden: number = 0;\n\n  constructor(opts: { inputs: number; hidden: number; seed?: number }) {\n    throw new Error('TODO: implement MLP');\n  }\n\n  getParams(): MLPParams {\n    throw new Error('TODO');\n  }\n\n  setParams(p: MLPParams): void {\n    throw new Error('TODO');\n  }\n\n  forward(x: number[]): number {\n    throw new Error('TODO');\n  }\n\n  predict(x: number[]): 0 | 1 {\n    throw new Error('TODO');\n  }\n\n  loss(X: number[][], y: number[]): number {\n    throw new Error('TODO');\n  }\n\n  gradients(X: number[][], y: number[]): MLPParams {\n    throw new Error('TODO');\n  }\n\n  step(X: number[][], y: number[], lr: number): number {\n    throw new Error('TODO');\n  }\n\n  // L2 (full batch) and L3 (mini-batch with seeded shuffling)\n  train(X: number[][], y: number[], opts: { epochs: number; lr: number; batchSize?: number; shuffle?: boolean }): number[] {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

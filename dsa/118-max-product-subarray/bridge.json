@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "118-max-product-subarray",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "maxProduct": [
+   "L1",
+   "L2"
+  ],
+  "maxProductSubarray": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "maxProduct",
+   "user": true,
+   "mutates": false,
+   "volatile": true,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "maxProductSubarray",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "product",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "start",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "end",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "maxProduct"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1 (and L2: O(n) time, O(1) extra space)\nexport function maxProduct(nums: number[]): number {\n  throw new Error('TODO');\n}\n\n// L3\nexport function maxProductSubarray(nums: number[]): { product: number; start: number; end: number } {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

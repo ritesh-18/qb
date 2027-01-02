@@ -1,0 +1,642 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "050-llm-judge-harness",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "buildJudgePrompt": [
+   "L1"
+  ],
+  "parseScore": [
+   "L1"
+  ],
+  "runJudge": [
+   "L1"
+  ],
+  "buildPairwisePrompt": [
+   "L2"
+  ],
+  "parseVerdict": [
+   "L2"
+  ],
+  "comparePair": [
+   "L2"
+  ],
+  "summarizePairs": [
+   "L2"
+  ],
+  "cohensKappa": [
+   "L3"
+  ],
+  "agreement": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "buildJudgePrompt",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "rubric",
+     "type": {
+      "t": "ref",
+      "name": "Rubric"
+     }
+    },
+    {
+     "name": "c",
+     "type": {
+      "t": "ref",
+      "name": "JudgeCase"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "parseScore",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "scale",
+     "type": {
+      "t": "ref",
+      "name": "Scale"
+     }
+    }
+   ],
+   "ret": {
+    "t": "nullable",
+    "of": {
+     "t": "double"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "runJudge",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "llm",
+     "type": {
+      "t": "ref",
+      "name": "LLM"
+     }
+    },
+    {
+     "name": "rubric",
+     "type": {
+      "t": "ref",
+      "name": "Rubric"
+     }
+    },
+    {
+     "name": "cases",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "JudgeCase"
+      }
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "maxRetries",
+        "type": {
+         "t": "int"
+        },
+        "optional": true
+       }
+      ]
+     },
+     "default": "{}"
+    }
+   ],
+   "ret": {
+    "t": "promise",
+    "of": {
+     "t": "array",
+     "of": {
+      "t": "ref",
+      "name": "JudgeResult"
+     }
+    }
+   },
+   "async": true
+  },
+  {
+   "kind": "function",
+   "name": "buildPairwisePrompt",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "input",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "first",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "second",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "parseVerdict",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "nullable",
+    "of": {
+     "t": "ref",
+     "name": "Verdict"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "comparePair",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "llm",
+     "type": {
+      "t": "ref",
+      "name": "LLM"
+     }
+    },
+    {
+     "name": "c",
+     "type": {
+      "t": "ref",
+      "name": "PairCase"
+     }
+    }
+   ],
+   "ret": {
+    "t": "promise",
+    "of": {
+     "t": "ref",
+     "name": "PairResult"
+    }
+   },
+   "async": true
+  },
+  {
+   "kind": "function",
+   "name": "summarizePairs",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "results",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "PairResult"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "PairSummary"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "cohensKappa",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Label"
+      }
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Label"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "agreement",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "judge",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "nullable",
+       "of": {
+        "t": "ref",
+        "name": "Label"
+       }
+      }
+     }
+    },
+    {
+     "name": "human",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Label"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "Agreement"
+   }
+  }
+ ],
+ "types": {
+  "Rubric": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "name",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "criteria",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "scale",
+     "type": {
+      "t": "ref",
+      "name": "Scale"
+     }
+    }
+   ]
+  },
+  "JudgeCase": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "id",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "input",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "output",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "reference",
+     "type": {
+      "t": "string"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "Scale": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "min",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "max",
+     "type": {
+      "t": "int"
+     }
+    }
+   ]
+  },
+  "LLM": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "prompt",
+      "type": {
+       "t": "string"
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "string"
+     }
+    }
+   }
+  },
+  "JudgeResult": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "id",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "score",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "raw",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "attempts",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "error",
+     "type": {
+      "t": "string"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "Verdict": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "A",
+     "B",
+     "tie"
+    ]
+   }
+  },
+  "PairCase": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "id",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "input",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "outputA",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "outputB",
+     "type": {
+      "t": "string"
+     }
+    }
+   ]
+  },
+  "PairResult": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "id",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "winner",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "Verdict"
+      }
+     }
+    },
+    {
+     "name": "consistent",
+     "type": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "verdicts",
+     "type": {
+      "t": "tuple",
+      "items": [
+       {
+        "t": "nullable",
+        "of": {
+         "t": "ref",
+         "name": "Verdict"
+        }
+       },
+       {
+        "t": "nullable",
+        "of": {
+         "t": "ref",
+         "name": "Verdict"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "PairSummary": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "aWins",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "bWins",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "ties",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "inconsistent",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "invalid",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "winRateB",
+     "type": {
+      "t": "double"
+     }
+    }
+   ]
+  },
+  "Label": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "string"
+     },
+     {
+      "t": "int"
+     }
+    ]
+   }
+  },
+  "Agreement": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "n",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "skipped",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "accuracy",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "kappa",
+     "type": {
+      "t": "double"
+     }
+    }
+   ]
+  }
+ },
+ "throws": [
+  "agreement",
+  "cohensKappa"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type LLM = (prompt: string) => Promise<string>;\n\nexport interface Scale {\n  min: number;\n  max: number;\n}\n\nexport interface Rubric {\n  name: string;\n  criteria: string;\n  scale: Scale;\n}\n\nexport interface JudgeCase {\n  id: string;\n  input: string;\n  output: string;\n  reference?: string;\n}\n\nexport interface JudgeResult {\n  id: string;\n  score: number | null;\n  raw: string;\n  attempts: number;\n  error?: string;\n}\n\nexport type Verdict = 'A' | 'B' | 'tie';\n\nexport interface PairCase {\n  id: string;\n  input: string;\n  outputA: string;\n  outputB: string;\n}\n\nexport interface PairResult {\n  id: string;\n  winner: Verdict | null;\n  consistent: boolean;\n  /** [verdict with A shown first, verdict with B shown first mapped back to the original labels] */\n  verdicts: [Verdict | null, Verdict | null];\n}\n\nexport interface PairSummary {\n  aWins: number;\n  bWins: number;\n  ties: number;\n  inconsistent: number;\n  invalid: number;\n  winRateB: number;\n}\n\nexport type Label = string | number;\n\nexport interface Agreement {\n  n: number;\n  skipped: number;\n  accuracy: number;\n  kappa: number;\n}\n\n// L1\nexport function buildJudgePrompt(rubric: Rubric, c: JudgeCase): string {\n  throw new Error('TODO');\n}\n\nexport function parseScore(text: string, scale: Scale): number | null {\n  throw new Error('TODO');\n}\n\nexport async function runJudge(\n  llm: LLM,\n  rubric: Rubric,\n  cases: JudgeCase[],\n  opts: { maxRetries?: number } = {},\n): Promise<JudgeResult[]> {\n  throw new Error('TODO');\n}\n\n// L2\nexport function buildPairwisePrompt(input: string, first: string, second: string): string {\n  throw new Error('TODO');\n}\n\nexport function parseVerdict(text: string): Verdict | null {\n  throw new Error('TODO');\n}\n\nexport async function comparePair(llm: LLM, c: PairCase): Promise<PairResult> {\n  throw new Error('TODO');\n}\n\nexport function summarizePairs(results: PairResult[]): PairSummary {\n  throw new Error('TODO');\n}\n\n// L3\nexport function cohensKappa(a: Label[], b: Label[]): number {\n  throw new Error('TODO');\n}\n\nexport function agreement(judge: Array<Label | null>, human: Label[]): Agreement {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

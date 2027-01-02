@@ -4,7 +4,7 @@ import { Inject } from '@nestjs/common';
 import { Redis } from 'ioredis';
 import type { Response } from 'express';
 import { z } from 'zod';
-import { CreateDocSchema, InterviewSettingsSchema, InterviewTurnSchema, SpeechTtsSchema, StartInterviewSchema, type InterviewSettings } from '@qbank/shared';
+import { CreateDocSchema, LANGUAGES, InterviewSettingsSchema, InterviewTurnSchema, SpeechTtsSchema, StartInterviewSchema, type InterviewSettings } from '@qbank/shared';
 import { DocsService } from './docs.service.js';
 import { AdminOnly } from '../auth/decorators.js';
 import { CurrentUser, TooManyRequests, type UserRow, Zod } from '../common/http.js';
@@ -19,6 +19,7 @@ const EndSchema = z.object({
     .refine((f) => Object.keys(f).length <= 10)
     .nullable()
     .default(null),
+  language: z.enum(LANGUAGES).nullable().default(null),
 });
 
 @Controller('interviews')
@@ -165,7 +166,7 @@ export class InterviewController {
 
   @Post(':id/end')
   end(@CurrentUser() user: UserRow, @Param('id', ParseUUIDPipe) id: string, @Body(new Zod(EndSchema)) body: z.infer<typeof EndSchema>) {
-    return this.iv.end(user, id, body.files);
+    return this.iv.end(user, id, body.files, body.language);
   }
 
   @Delete(':id')

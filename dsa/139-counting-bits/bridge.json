@@ -1,0 +1,112 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "139-counting-bits",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "countBits": [
+   "L1"
+  ],
+  "totalSetBits": [
+   "L2"
+  ],
+  "totalHammingDistance": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "countBits",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "n",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "int"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "totalSetBits",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "n",
+     "type": {
+      "t": "long"
+     }
+    }
+   ],
+   "ret": {
+    "t": "long"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "totalHammingDistance",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "long"
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "countBits",
+  "totalSetBits"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1\nexport function countBits(n: number): number[] {\n  throw new Error('TODO');\n}\n\n// L2: sum of popcounts of 0..n, n up to 2^40, O(log n)\nexport function totalSetBits(n: number): number {\n  throw new Error('TODO');\n}\n\n// L3: sum of Hamming distances over all pairs, O(32 · n)\nexport function totalHammingDistance(nums: number[]): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

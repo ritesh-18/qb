@@ -1,0 +1,161 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "031-binary-search",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2"
+   ],
+   "unsupported": {
+    "searchUnknownSize": "an interface with methods (a callback object)"
+   },
+   "note": "L3 is TypeScript/JavaScript-only in Java for now (searchUnknownSize: an interface with methods (a callback object))."
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2"
+   ],
+   "unsupported": {
+    "searchUnknownSize": "an interface with methods (a callback object)"
+   },
+   "note": "L3 is TypeScript/JavaScript-only in C++ for now (searchUnknownSize: an interface with methods (a callback object))."
+  }
+ },
+ "levels": {
+  "binarySearch": [
+   "L1",
+   "L2"
+  ],
+  "searchInsert": [
+   "L2"
+  ],
+  "searchUnknownSize": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "binarySearch",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "target",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "searchInsert",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "target",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "const",
+   "name": "OUT_OF_BOUNDS",
+   "user": false
+  },
+  {
+   "kind": "function",
+   "name": "searchUnknownSize",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "reader",
+     "type": {
+      "t": "ref",
+      "name": "ArrayReader"
+     }
+    },
+    {
+     "name": "target",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  }
+ ],
+ "types": {
+  "ArrayReader": {
+   "kind": "interface",
+   "fields": [],
+   "methods": [
+    {
+     "name": "get",
+     "params": [
+      {
+       "name": "index",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    }
+   ]
+  }
+ },
+ "throws": [],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n/** L1 (and L2: must be O(log n)). Index of target in a sorted, duplicate-free array, or -1. */\nexport function binarySearch(nums: number[], target: number): number {\n  throw new Error('TODO');\n}\n\n/** L2. First index i with nums[i] >= target (nums.length if none). nums may contain duplicates. */\nexport function searchInsert(nums: number[], target: number): number {\n  throw new Error('TODO');\n}\n\n// ---- L3 ----\n\n/** Given. The reader returns this for any index past the end of the hidden array. */\nexport const OUT_OF_BOUNDS = Number.MAX_SAFE_INTEGER;\n\n/** Given. Read-only access to a hidden sorted array. */\nexport interface ArrayReader {\n  get(index: number): number;\n}\n\n/** L3. Index of target in the hidden array, or -1, using O(log k) reads. */\nexport function searchUnknownSize(reader: ArrayReader, target: number): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

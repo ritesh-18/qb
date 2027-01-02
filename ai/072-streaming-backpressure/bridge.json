@@ -1,0 +1,333 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "072-streaming-backpressure",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "StreamBuffer": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "CancelledError": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "CancelledError",
+   "user": false,
+   "role": "object",
+   "extends": "Error",
+   "ctor": {
+    "params": [
+     {
+      "name": "reason",
+      "type": {
+       "t": "unknown"
+      },
+      "optional": true
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "reason",
+     "type": {
+      "t": "unknown"
+     }
+    }
+   ],
+   "methods": []
+  },
+  {
+   "kind": "class",
+   "name": "StreamBuffer",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "StreamOptions"
+      },
+      "default": "{}"
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "fromProducer",
+     "mutates": true,
+     "params": [
+      {
+       "name": "produce",
+       "type": {
+        "t": "ref",
+        "name": "Producer"
+       }
+      },
+      {
+       "name": "opts",
+       "type": {
+        "t": "ref",
+        "name": "StreamOptions"
+       },
+       "default": "{}"
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "StreamBuffer"
+     },
+     "static": true
+    },
+    {
+     "name": "state",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "literal",
+      "values": [
+       "open",
+       "ended",
+       "failed",
+       "cancelled"
+      ]
+     }
+    },
+    {
+     "name": "push",
+     "mutates": true,
+     "params": [
+      {
+       "name": "item",
+       "type": {
+        "t": "unknown",
+        "runtime": [
+         "int",
+         "str"
+        ]
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "void"
+      }
+     }
+    },
+    {
+     "name": "end",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "[Symbol.asyncIterator]",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "ref",
+      "name": "AsyncIterator"
+     }
+    },
+    {
+     "name": "paused",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "stats",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "ref",
+      "name": "StreamStats"
+     }
+    },
+    {
+     "name": "signal",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "ref",
+      "name": "AbortSignal"
+     }
+    },
+    {
+     "name": "fail",
+     "mutates": true,
+     "params": [
+      {
+       "name": "err",
+       "type": {
+        "t": "unknown",
+        "runtime": [
+         "obj"
+        ]
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "cancel",
+     "mutates": true,
+     "params": [
+      {
+       "name": "reason",
+       "type": {
+        "t": "string"
+       },
+       "default": "'cancelled'"
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    }
+   ],
+   "generic": [
+    "T"
+   ]
+  }
+ ],
+ "types": {
+  "StreamOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "highWaterMark",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "onCancel",
+     "type": {
+      "t": "fn",
+      "params": [
+       {
+        "name": "reason",
+        "type": {
+         "t": "unknown"
+        }
+       }
+      ],
+      "ret": {
+       "t": "void"
+      }
+     },
+     "optional": true
+    }
+   ]
+  },
+  "Producer": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "push",
+      "type": {
+       "t": "fn",
+       "params": [
+        {
+         "name": "item",
+         "type": {
+          "t": "unknown"
+         }
+        }
+       ],
+       "ret": {
+        "t": "promise",
+        "of": {
+         "t": "void"
+        }
+       }
+      }
+     },
+     {
+      "name": "signal",
+      "type": {
+       "t": "ref",
+       "name": "AbortSignal"
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "void"
+     }
+    }
+   }
+  },
+  "StreamBuffer": {
+   "kind": "class"
+  },
+  "AsyncIterator": {
+   "kind": "external"
+  },
+  "StreamStats": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "pushed",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "pulled",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "pauses",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "buffered",
+     "type": {
+      "t": "int"
+     }
+    }
+   ]
+  },
+  "AbortSignal": {
+   "kind": "external"
+  }
+ },
+ "throws": [
+  "StreamBuffer",
+  "constructor"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport class CancelledError extends Error {\n  constructor(public readonly reason?: unknown) {\n    super('stream cancelled');\n    this.name = 'CancelledError';\n  }\n}\n\nexport interface StreamOptions {\n  /** L2: max items held in the buffer before push() waits. Default: Infinity. */\n  highWaterMark?: number;\n  /** L3: called once when the consumer cancels an open stream. */\n  onCancel?: (reason: unknown) => void;\n}\n\nexport interface StreamStats {\n  pushed: number;\n  pulled: number;\n  pauses: number;\n  buffered: number;\n}\n\nexport type Producer<T> = (push: (item: T) => Promise<void>, signal: AbortSignal) => Promise<void>;\n\nexport class StreamBuffer<T> implements AsyncIterable<T> {\n  constructor(opts: StreamOptions = {}) {\n    throw new Error('TODO: implement StreamBuffer');\n  }\n\n  // L1\n  static fromProducer<T>(produce: Producer<T>, opts: StreamOptions = {}): StreamBuffer<T> {\n    throw new Error('TODO');\n  }\n\n  get state(): 'open' | 'ended' | 'failed' | 'cancelled' {\n    throw new Error('TODO');\n  }\n\n  push(item: T): Promise<void> {\n    throw new Error('TODO');\n  }\n\n  end(): void {\n    throw new Error('TODO');\n  }\n\n  [Symbol.asyncIterator](): AsyncIterator<T> {\n    throw new Error('TODO');\n  }\n\n  // L2\n  get paused(): boolean {\n    throw new Error('TODO');\n  }\n\n  stats(): StreamStats {\n    throw new Error('TODO');\n  }\n\n  // L3\n  get signal(): AbortSignal {\n    throw new Error('TODO');\n  }\n\n  fail(err: unknown): void {\n    throw new Error('TODO');\n  }\n\n  cancel(reason: unknown = 'cancelled'): void {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

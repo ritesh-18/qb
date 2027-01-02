@@ -1,0 +1,310 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "086-answer-grounding",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "splitSentences": [
+   "L1"
+  ],
+  "contentWords": [
+   "L1"
+  ],
+  "sentenceSupport": [
+   "L1"
+  ],
+  "checkGrounding": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "extractNumbers": [
+   "L2"
+  ],
+  "extractEntities": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "const",
+   "name": "STOPWORDS",
+   "user": false
+  },
+  {
+   "kind": "function",
+   "name": "splitSentences",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "contentWords",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "sentenceSupport",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "sentence",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "sources",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "checkGrounding",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "answer",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "sources",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "threshold",
+        "type": {
+         "t": "double"
+        },
+        "optional": true
+       }
+      ]
+     },
+     "optional": true
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "GroundingReport"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "extractNumbers",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "obj",
+     "fields": [
+      {
+       "name": "raw",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "value",
+       "type": {
+        "t": "double"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "extractEntities",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  }
+ ],
+ "types": {
+  "GroundingReport": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "sentences",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "SentenceReport"
+       }
+      }
+     },
+     {
+      "name": "score",
+      "type": {
+       "t": "double"
+      }
+     },
+     {
+      "name": "grounded",
+      "type": {
+       "t": "bool"
+      }
+     },
+     {
+      "name": "unsupportedNumbers",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "unsupportedEntities",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "SentenceReport": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "score",
+      "type": {
+       "t": "double"
+      }
+     },
+     {
+      "name": "supported",
+      "type": {
+       "t": "bool"
+      }
+     },
+     {
+      "name": "unsupportedNumbers",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "unsupportedEntities",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport const STOPWORDS: ReadonlySet<string> = new Set([\n  'a', 'an', 'the', 'and', 'or', 'but', 'of', 'to', 'in', 'on', 'at', 'for', 'with', 'by', 'from', 'is', 'are',\n  'was', 'were', 'be', 'been', 'it', 'its', 'this', 'that', 'these', 'those', 'as', 'i', 'you', 'we', 'they',\n  'he', 'she', 'our', 'your', 'their', 'not', 'no', 'do', 'does', 'did', 'has', 'have', 'had', 'will', 'can',\n  'may', 'if', 'then', 'so', 'than', 'also',\n]);\n\nexport type SentenceReport = {\n  text: string;\n  score: number;\n  supported: boolean;\n  unsupportedNumbers: string[]; // L2\n  unsupportedEntities: string[]; // L3\n};\n\nexport type GroundingReport = {\n  sentences: SentenceReport[];\n  score: number;\n  grounded: boolean;\n  unsupportedNumbers: string[]; // L2\n  unsupportedEntities: string[]; // L3\n};\n\n// L1\nexport function splitSentences(text: string): string[] {\n  throw new Error('TODO');\n}\n\nexport function contentWords(text: string): string[] {\n  throw new Error('TODO');\n}\n\nexport function sentenceSupport(sentence: string, sources: string[]): number {\n  throw new Error('TODO');\n}\n\nexport function checkGrounding(answer: string, sources: string[], opts?: { threshold?: number }): GroundingReport {\n  throw new Error('TODO');\n}\n\n// L2\nexport function extractNumbers(text: string): Array<{ raw: string; value: number }> {\n  throw new Error('TODO');\n}\n\n// L3\nexport function extractEntities(text: string): string[] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

@@ -1,0 +1,601 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "036-multi-agent-supervisor",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "FINISH": [
+   "L1",
+   "L2"
+  ],
+  "MaxTurnsError": [
+   "L1"
+  ],
+  "Supervisor": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "HandoffLimitError": [
+   "L2"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "const",
+   "name": "FINISH",
+   "user": false
+  },
+  {
+   "kind": "class",
+   "name": "MaxTurnsError",
+   "user": false,
+   "role": "object",
+   "extends": "Error",
+   "ctor": {
+    "params": [
+     {
+      "name": "trace",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "trace",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ],
+   "methods": []
+  },
+  {
+   "kind": "class",
+   "name": "HandoffLimitError",
+   "user": false,
+   "role": "object",
+   "extends": "Error",
+   "ctor": {
+    "params": [
+     {
+      "name": "trace",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "trace",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ],
+   "methods": []
+  },
+  {
+   "kind": "class",
+   "name": "Supervisor",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "SupervisorOptions"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "run",
+     "mutates": true,
+     "params": [
+      {
+       "name": "task",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "ref",
+       "name": "RunResult"
+      }
+     },
+     "async": true
+    },
+    {
+     "name": "fanOut",
+     "mutates": false,
+     "params": [
+      {
+       "name": "task",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "workerNames",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "string"
+        }
+       }
+      },
+      {
+       "name": "opts",
+       "type": {
+        "t": "obj",
+        "fields": [
+         {
+          "name": "strategy",
+          "type": {
+           "t": "ref",
+           "name": "Strategy"
+          },
+          "optional": true
+         }
+        ]
+       },
+       "default": "{}"
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "ref",
+       "name": "FanOutResult"
+      }
+     },
+     "async": true
+    }
+   ]
+  }
+ ],
+ "types": {
+  "SupervisorOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "workers",
+      "type": {
+       "t": "record",
+       "k": {
+        "t": "string"
+       },
+       "v": {
+        "t": "ref",
+        "name": "Worker"
+       }
+      }
+     },
+     {
+      "name": "router",
+      "type": {
+       "t": "ref",
+       "name": "Router"
+      }
+     },
+     {
+      "name": "maxTurns",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     },
+     {
+      "name": "maxHandoffs",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "RunResult": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "state",
+      "type": {
+       "t": "ref",
+       "name": "SharedState"
+      }
+     },
+     {
+      "name": "trace",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "handoffs",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  },
+  "Strategy": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "literal",
+      "values": [
+       "highest-confidence"
+      ]
+     },
+     {
+      "t": "literal",
+      "values": [
+       "majority"
+      ]
+     },
+     {
+      "t": "ref",
+      "name": "Resolver"
+     }
+    ]
+   }
+  },
+  "FanOutResult": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "content",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "data",
+      "type": {
+       "t": "record",
+       "k": {
+        "t": "string"
+       },
+       "v": {
+        "t": "unknown",
+        "runtime": [
+         "int",
+         "str",
+         "arr"
+        ]
+       }
+      }
+     },
+     {
+      "name": "conflicts",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Conflict"
+       }
+      }
+     },
+     {
+      "name": "errors",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "obj",
+        "fields": [
+         {
+          "name": "worker",
+          "type": {
+           "t": "string"
+          }
+         },
+         {
+          "name": "error",
+          "type": {
+           "t": "string"
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  "Worker": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "state",
+      "type": {
+       "t": "ref",
+       "name": "SharedState"
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "ref",
+      "name": "WorkerOutput"
+     }
+    }
+   }
+  },
+  "Router": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "state",
+      "type": {
+       "t": "ref",
+       "name": "SharedState"
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "string"
+     }
+    }
+   }
+  },
+  "SharedState": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "task",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "messages",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Message"
+       }
+      }
+     },
+     {
+      "name": "data",
+      "type": {
+       "t": "record",
+       "k": {
+        "t": "string"
+       },
+       "v": {
+        "t": "unknown",
+        "runtime": [
+         "int",
+         "str"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  "Resolver": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "key",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "candidates",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Candidate"
+       }
+      }
+     }
+    ],
+    "ret": {
+     "t": "unknown"
+    }
+   }
+  },
+  "Conflict": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "key",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "candidates",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Candidate"
+       }
+      }
+     },
+     {
+      "name": "chosen",
+      "type": {
+       "t": "unknown",
+       "runtime": [
+        "int",
+        "arr"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "WorkerOutput": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "content",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "data",
+      "type": {
+       "t": "record",
+       "k": {
+        "t": "string"
+       },
+       "v": {
+        "t": "unknown"
+       }
+      },
+      "optional": true
+     },
+     {
+      "name": "handoff",
+      "type": {
+       "t": "string"
+      },
+      "optional": true
+     },
+     {
+      "name": "confidence",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "Message": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "from",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "content",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  },
+  "Candidate": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "worker",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "value",
+      "type": {
+       "t": "unknown",
+       "runtime": [
+        "int",
+        "arr"
+       ]
+      }
+     },
+     {
+      "name": "confidence",
+      "type": {
+       "t": "double"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "Supervisor",
+  "constructor",
+  "echo",
+  "scripted",
+  "worker"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport const FINISH = 'FINISH';\n\nexport type Message = { from: string; content: string };\n\nexport type SharedState = {\n  task: string;\n  messages: Message[];\n  data: Record<string, unknown>;\n};\n\nexport type WorkerOutput = {\n  content: string;\n  data?: Record<string, unknown>;\n  handoff?: string; // L2\n  confidence?: number; // L3, default 0.5\n};\n\nexport type Worker = (state: SharedState) => Promise<WorkerOutput>;\nexport type Router = (state: SharedState) => Promise<string>;\n\nexport type SupervisorOptions = {\n  workers: Record<string, Worker>;\n  router: Router;\n  maxTurns?: number; // default 10\n  maxHandoffs?: number; // L2, default 3\n};\n\n// handoffs: L2\nexport type RunResult = { state: SharedState; trace: string[]; handoffs: number };\n\n// ---------- L3 ----------\n\nexport type Candidate = { worker: string; value: unknown; confidence: number };\nexport type Resolver = (key: string, candidates: Candidate[]) => unknown;\nexport type Strategy = 'highest-confidence' | 'majority' | Resolver;\nexport type Conflict = { key: string; candidates: Candidate[]; chosen: unknown };\n\nexport type FanOutResult = {\n  content: string;\n  data: Record<string, unknown>;\n  conflicts: Conflict[];\n  errors: Array<{ worker: string; error: string }>;\n};\n\nexport class MaxTurnsError extends Error {\n  constructor(public readonly trace: string[]) {\n    super(`Supervisor did not finish within ${trace.length} turns`);\n    this.name = 'MaxTurnsError';\n  }\n}\n\n// L2\nexport class HandoffLimitError extends Error {\n  constructor(public readonly trace: string[]) {\n    super(`Too many handoffs: ${trace.join(' -> ')}`);\n    this.name = 'HandoffLimitError';\n  }\n}\n\nexport class Supervisor {\n  constructor(opts: SupervisorOptions) {\n    throw new Error('TODO');\n  }\n\n  async run(task: string): Promise<RunResult> {\n    throw new Error('TODO');\n  }\n\n  // L3\n  async fanOut(task: string, workerNames: string[], opts: { strategy?: Strategy } = {}): Promise<FanOutResult> {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

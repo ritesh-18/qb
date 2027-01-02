@@ -11,9 +11,10 @@ const connection = new Redis(config.redisUrl, { maxRetriesPerRequest: null });
 
 async function handle(job: Job<RunJobData>): Promise<SubmissionResult> {
   await job.updateProgress({ state: 'running' });
-  const { questionId, mode, files, tests, checks, level } = job.data;
-  const result = await runInSandbox({ questionId, mode, files, tests, checks, level: level ?? null });
-  console.log(`[run] ${job.id} ${questionId} ${mode}${level ? ` ${level}` : ''} -> ${result.status} ${result.passed}/${result.total} in ${result.durationMs} ms`);
+  const { questionId, mode, files, tests, checks, level, bridge } = job.data;
+  const language = job.data.language ?? 'ts'; // jobs queued before the language field existed
+  const result = await runInSandbox({ questionId, mode, language, files, tests, checks, level: level ?? null, bridge: bridge ?? null });
+  console.log(`[run] ${job.id} ${questionId} ${mode} ${language}${level ? ` ${level}` : ''} -> ${result.status} ${result.passed}/${result.total} in ${result.durationMs} ms`);
   return result;
 }
 
@@ -26,7 +27,7 @@ async function main() {
     connection,
     concurrency: config.concurrency,
     name: `worker@${hostname()}`,
-    lockDuration: config.timeoutMs + 30_000,
+    lockDuration: config.timeoutMs * 3 + 30_000,
     removeOnComplete: { age: 3600, count: 1000 },
     removeOnFail: { age: 24 * 3600 },
   });

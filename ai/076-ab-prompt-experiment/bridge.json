@@ -1,0 +1,339 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "076-ab-prompt-experiment",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "fnv1a": [
+   "L1",
+   "L3"
+  ],
+  "Experiment": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "normalCdf": [
+   "L3"
+  ],
+  "twoProportionZTest": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "fnv1a",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "s",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "long"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "normalCdf",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "x",
+     "type": {
+      "t": "double"
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "twoProportionZTest",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "c1",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "n1",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "c2",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "n2",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "alpha",
+     "type": {
+      "t": "double"
+     },
+     "default": "0.05"
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "Significance"
+   }
+  },
+  {
+   "kind": "class",
+   "name": "Experiment",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "variants",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Variant"
+       }
+      }
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "id",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "methods": [
+    {
+     "name": "assign",
+     "mutates": true,
+     "params": [
+      {
+       "name": "userId",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "recordExposure",
+     "mutates": true,
+     "params": [
+      {
+       "name": "userId",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "recordOutcome",
+     "mutates": true,
+     "params": [
+      {
+       "name": "userId",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "success",
+       "type": {
+        "t": "bool"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "results",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "VariantResult"
+      }
+     }
+    },
+    {
+     "name": "analyze",
+     "mutates": true,
+     "params": [
+      {
+       "name": "control",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "alpha",
+       "type": {
+        "t": "int"
+       },
+       "default": "0.05"
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "VariantComparison"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "Significance": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "z",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "pValue",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "significant",
+     "type": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "lift",
+     "type": {
+      "t": "double"
+     }
+    }
+   ]
+  },
+  "Variant": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "name",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "weight",
+     "type": {
+      "t": "int"
+     }
+    }
+   ]
+  },
+  "VariantResult": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "variant",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "exposures",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "conversions",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "rate",
+     "type": {
+      "t": "double"
+     }
+    }
+   ]
+  },
+  "VariantComparison": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "variant",
+     "type": {
+      "t": "string"
+     }
+    }
+   ]
+  }
+ },
+ "throws": [
+  "Experiment",
+  "analyze",
+  "constructor",
+  "recordOutcome",
+  "twoProportionZTest"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport interface Variant {\n  name: string;\n  weight: number;\n}\n\nexport interface VariantResult {\n  variant: string;\n  exposures: number;\n  conversions: number;\n  rate: number;\n}\n\nexport interface Significance {\n  z: number;\n  pValue: number;\n  significant: boolean;\n  /** Relative change of treatment over control: (p2 - p1) / p1. */\n  lift: number;\n}\n\nexport interface VariantComparison extends Significance {\n  variant: string;\n}\n\n// L1\nexport function fnv1a(s: string): number {\n  throw new Error('TODO');\n}\n\n// L3\nexport function normalCdf(x: number): number {\n  throw new Error('TODO');\n}\n\n// L3\nexport function twoProportionZTest(c1: number, n1: number, c2: number, n2: number, alpha = 0.05): Significance {\n  throw new Error('TODO');\n}\n\nexport class Experiment {\n  constructor(\n    readonly id: string,\n    variants: Variant[],\n  ) {\n    throw new Error('TODO: implement Experiment');\n  }\n\n  // L1\n  assign(userId: string): string {\n    throw new Error('TODO');\n  }\n\n  // L2\n  recordExposure(userId: string): string {\n    throw new Error('TODO');\n  }\n\n  recordOutcome(userId: string, success: boolean): void {\n    throw new Error('TODO');\n  }\n\n  results(): VariantResult[] {\n    throw new Error('TODO');\n  }\n\n  // L3\n  analyze(control: string, alpha = 0.05): VariantComparison[] {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

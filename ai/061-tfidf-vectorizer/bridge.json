@@ -1,0 +1,335 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "061-tfidf-vectorizer",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "tokenize": [
+   "L1"
+  ],
+  "termFrequencies": [
+   "L1"
+  ],
+  "TfidfVectorizer": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "cosineSimilarity": [
+   "L2"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "tokenize",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "termFrequencies",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "map",
+    "k": {
+     "t": "string"
+    },
+    "v": {
+     "t": "int"
+    }
+   }
+  },
+  {
+   "kind": "class",
+   "name": "TfidfVectorizer",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "TfidfOptions"
+      },
+      "default": "{}"
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "fit",
+     "mutates": false,
+     "params": [
+      {
+       "name": "docs",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "string"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "this"
+     }
+    },
+    {
+     "name": "vocabulary",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "indexOf",
+     "mutates": true,
+     "params": [
+      {
+       "name": "term",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "transformCounts",
+     "mutates": true,
+     "params": [
+      {
+       "name": "doc",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "SparseVector"
+     }
+    },
+    {
+     "name": "idf",
+     "mutates": true,
+     "params": [
+      {
+       "name": "term",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "transform",
+     "mutates": true,
+     "params": [
+      {
+       "name": "doc",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "SparseVector"
+     }
+    },
+    {
+     "name": "fitTransform",
+     "mutates": false,
+     "params": [
+      {
+       "name": "docs",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "string"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "SparseVector"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "function",
+   "name": "cosineSimilarity",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "ref",
+      "name": "SparseVector"
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "ref",
+      "name": "SparseVector"
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  }
+ ],
+ "types": {
+  "TfidfOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "norm",
+     "type": {
+      "t": "literal",
+      "values": [
+       "l2",
+       "none"
+      ]
+     },
+     "optional": true
+    },
+    {
+     "name": "sublinearTf",
+     "type": {
+      "t": "bool"
+     },
+     "optional": true
+    },
+    {
+     "name": "ngramRange",
+     "type": {
+      "t": "tuple",
+      "items": [
+       {
+        "t": "int"
+       },
+       {
+        "t": "int"
+       }
+      ]
+     },
+     "optional": true
+    },
+    {
+     "name": "minDf",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "maxDf",
+     "type": {
+      "t": "double"
+     },
+     "optional": true
+    },
+    {
+     "name": "maxFeatures",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "SparseVector": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "indices",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "values",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "throws": [
+  "TfidfVectorizer",
+  "constructor",
+  "ensureFitted",
+  "fit",
+  "idf",
+  "transformCounts"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport interface SparseVector {\n  /** Vocabulary indices, strictly increasing. */\n  indices: number[];\n  values: number[];\n}\n\nexport interface TfidfOptions {\n  /** L2: 'l2' (default) scales each vector to length 1; 'none' leaves raw tf-idf. */\n  norm?: 'l2' | 'none';\n  /** L2: use 1 + ln(tf) instead of tf. Default false. */\n  sublinearTf?: boolean;\n  /** L3: smallest and largest n-gram size. Default [1, 1]. */\n  ngramRange?: [number, number];\n  /** L3: keep terms that appear in at least this many documents. Default 1. */\n  minDf?: number;\n  /** L3: keep terms that appear in at most this FRACTION of documents, in (0, 1]. Default 1. */\n  maxDf?: number;\n  /** L3: keep only the most frequent terms across the corpus. Default: no limit. */\n  maxFeatures?: number;\n}\n\n// L1\nexport function tokenize(text: string): string[] {\n  throw new Error('TODO');\n}\n\n// L1\nexport function termFrequencies(text: string): Map<string, number> {\n  throw new Error('TODO');\n}\n\nexport class TfidfVectorizer {\n  constructor(opts: TfidfOptions = {}) {\n    throw new Error('TODO');\n  }\n\n  // L1\n  fit(docs: string[]): this {\n    throw new Error('TODO');\n  }\n\n  get vocabulary(): string[] {\n    throw new Error('TODO');\n  }\n\n  indexOf(term: string): number {\n    throw new Error('TODO');\n  }\n\n  transformCounts(doc: string): SparseVector {\n    throw new Error('TODO');\n  }\n\n  // L2\n  idf(term: string): number {\n    throw new Error('TODO');\n  }\n\n  transform(doc: string): SparseVector {\n    throw new Error('TODO');\n  }\n\n  fitTransform(docs: string[]): SparseVector[] {\n    throw new Error('TODO');\n  }\n}\n\n// L2\nexport function cosineSimilarity(a: SparseVector, b: SparseVector): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

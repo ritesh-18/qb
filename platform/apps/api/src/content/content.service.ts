@@ -1,10 +1,14 @@
-import { ForbiddenException, Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { and, asc, eq, gt, ilike, inArray, isNotNull, lt, or, sql, type SQL } from 'drizzle-orm';
 import { Redis } from 'ioredis';
 import {
   TRACK_INFO,
   TRACKS,
+  LANGUAGE_LABELS,
+  checkLanguageFiles,
+  isLanguage,
   type FileMap,
+  type Language,
   type QuestionDetail,
   type QuestionProgress,
   type QuestionSummary,
@@ -22,6 +26,26 @@ type PRow = typeof progress.$inferSelect;
 
 export const CONTENT_CACHE_PREFIX = 'content:';
 
+/** Languages a question can be solved in (always includes "ts"). */
+export const questionLanguages = (q: Pick<QRow, 'languages'>): Language[] => (q.languages?.length ? q.languages.filter(isLanguage) : ['ts']);
+
+/** Throws a 400 unless the question supports the language. */
+export function assertLanguage(q: Pick<QRow, 'languages'>, language: Language) {
+  const langs = questionLanguages(q);
+  if (!langs.includes(language)) {
+    throw new BadRequestException({
+      statusCode: 400,
+      message: `This question can't be solved in ${LANGUAGE_LABELS[language]}. Available: ${langs.map((l) => LANGUAGE_LABELS[l]).join(', ')}.`,
+    });
+  }
+}
+
+/** Throws a 400 when a file name doesn't fit the language. */
+export function assertLanguageFiles(language: Language, files: FileMap) {
+  const problem = checkLanguageFiles(language, files);
+  if (problem) throw new BadRequestException({ statusCode: 400, message: problem });
+}
+
 /** A question is visible to everyone when published and not archived; drafts only to their author and admins. */
 export function visibleTo(user: UserRow): SQL {
   const base = and(eq(questions.published, true), eq(questions.archived, false))!;
@@ -30,7 +54,7 @@ export function visibleTo(user: UserRow): SQL {
 }
 
 export function emptyProgress(): QuestionProgress {
-  return { status: null, bookmarked: false, notes: '', bestPassed: 0, bestTotal: 0, levels: [], draftFiles: null, revealedAt: null, solvedAt: null, hintsUsed: 0 };
+  return { status: null, bookmarked: false, notes: '', bestPassed: 0, bestTotal: 0, levels: [], draftFiles: null, langDrafts: {}, revealedAt: null, solvedAt: null, hintsUsed: 0 };
 }
 
 export function toProgress(p: PRow | null | undefined): QuestionProgress {
@@ -43,6 +67,7 @@ export function toProgress(p: PRow | null | undefined): QuestionProgress {
     bestTotal: p.bestTotal,
     levels: p.levels,
     draftFiles: p.draftFiles ?? null,
+    langDrafts: p.langDrafts ?? {},
     revealedAt: p.revealedAt?.toISOString() ?? null,
     solvedAt: p.solvedAt?.toISOString() ?? null,
     hintsUsed: p.hintsUsed,
@@ -176,31 +201,65 @@ export class ContentService {
       return n ?? null;
     };
     const [prev, next] = await Promise.all([neighbour('prev'), neighbour('next')]);
+    const languages = questionLanguages(q);
+    const notes: Partial<Record<Language, string>> = {};
+    for (const l of languages) {
+      const note = q.bridge?.languages?.[l]?.note;
+      if (l !== 'ts' && typeof note === 'string' && note) notes[l] = note;
+    }
+    const pick = <T>(m: Partial<Record<Language, T>>) => Object.fromEntries(Object.entries(m).filter(([l]) => l !== 'ts' && languages.includes(l as Language))) as Partial<Record<Language, T>>;
+    const preferred = user.preferredLanguage && isLanguage(user.preferredLanguage) ? user.preferredLanguage : null;
     return {
       ...toSummary(q, p ?? null, author),
       readme: q.readme,
       starterFiles: q.starterFiles,
       testFiles: q.testFiles,
       hasChecks: q.hasChecks,
-      hasSolution: Boolean(q.solutionMd || Object.keys(q.solutionFiles).length),
-      progress: toProgress(p),
+      hasSolution: Boolean(q.solutionMd || Object.keys(q.solutionFiles).length || Object.keys(q.langSolutions ?? {}).length),
+      languages,
+      langLevels: pick(q.langLevels ?? {}),
+      langNotes: notes,
+      langStarters: pick(q.langStarters ?? {}),
+      preferredLanguage: preferred,
+      progress: { ...toProgress(p), langDrafts: pick(p?.langDrafts ?? {}) },
       prev,
       next,
     };
   }
 
-  async solution(user: UserRow, id: string): Promise<SolutionPayload> {
+  /** The reference solution, in `language` when the question has one in it, else the TypeScript one (fallback). */
+  async solution(user: UserRow, id: string, language: Language = 'ts'): Promise<SolutionPayload> {
     const q = await this.get(user, id);
     const [p] = await this.db.select({ revealedAt: progress.revealedAt }).from(progress).where(and(eq(progress.userId, user.id), eq(progress.questionId, id))).limit(1);
     await this.touch(user.id, id, p?.revealedAt ? {} : { revealedAt: new Date() });
     await this.events.record(user.id, 'solution_reveal', id);
-    return { solutionMd: q.solutionMd, solutionFiles: q.solutionFiles };
+    const own = language !== 'ts' ? q.langSolutions?.[language] : undefined;
+    if (own && Object.keys(own).length) return { solutionMd: q.solutionMd, solutionFiles: own, language, fallback: false };
+    return { solutionMd: q.solutionMd, solutionFiles: q.solutionFiles, language: 'ts', fallback: language !== 'ts' };
   }
 
-  async saveDraft(user: UserRow, id: string, files: FileMap | null) {
+  async saveDraft(user: UserRow, id: string, files: FileMap | null, language: Language = 'ts') {
     const q = await this.get(user, id);
     if (q.kind === 'reading') throw new ForbiddenException({ statusCode: 403, message: 'Reading questions have no code.' });
-    await this.touch(user.id, id, { draftFiles: files });
+    assertLanguage(q, language);
+    if (files) assertLanguageFiles(language, files);
+    await this.saveLangDraft(user.id, id, language, files);
+  }
+
+  /** Saves (or clears, with null) one language's draft. TS lives in draft_files, the rest in lang_drafts. */
+  async saveLangDraft(userId: string, questionId: string, language: Language, files: FileMap | null) {
+    if (language === 'ts') {
+      await this.touch(userId, questionId, { draftFiles: files });
+      return;
+    }
+    const now = new Date();
+    const merged = files
+      ? sql`${progress.langDrafts} || jsonb_build_object(${language}::text, ${JSON.stringify(files)}::jsonb)`
+      : sql`${progress.langDrafts} - ${language}::text`;
+    await this.db
+      .insert(progress)
+      .values({ userId, questionId, langDrafts: files ? { [language]: files } : {}, lastActivityAt: now, updatedAt: now })
+      .onConflictDoUpdate({ target: [progress.userId, progress.questionId], set: { langDrafts: merged, lastActivityAt: now, updatedAt: now } });
   }
 
   async updateProgress(user: UserRow, id: string, body: { bookmarked?: boolean; notes?: string; status?: 'attempted' | 'solved' | null }): Promise<QuestionProgress> {

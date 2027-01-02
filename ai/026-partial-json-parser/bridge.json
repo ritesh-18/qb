@@ -1,0 +1,210 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "026-partial-json-parser",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L3"
+   ],
+   "note": "L2 is TypeScript/JavaScript-only in Python for now: its tests tell null and undefined apart, and Python has only None."
+  }
+ },
+ "levels": {
+  "JsonStreamSplitter": [
+   "L1"
+  ],
+  "parsePartialJson": [
+   "L2"
+  ],
+  "PartialJsonStream": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "JsonStreamSplitter",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": []
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "push",
+     "mutates": true,
+     "params": [
+      {
+       "name": "chunk",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "unknown",
+       "runtime": [
+        "arr",
+        "obj"
+       ]
+      }
+     }
+    },
+    {
+     "name": "pending",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "end",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "void"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "function",
+   "name": "parsePartialJson",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "unknown",
+    "runtime": [
+     "arr",
+     "obj"
+    ]
+   }
+  },
+  {
+   "kind": "class",
+   "name": "PartialJsonStream",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "onUpdate",
+      "type": {
+       "t": "fn",
+       "params": [
+        {
+         "name": "u",
+         "type": {
+          "t": "ref",
+          "name": "FieldUpdate"
+         }
+        }
+       ],
+       "ret": {
+        "t": "void"
+       }
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "push",
+     "mutates": true,
+     "params": [
+      {
+       "name": "chunk",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "snapshot",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "unknown",
+      "runtime": [
+       "obj"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "FieldUpdate": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "path",
+      "type": {
+       "t": "ref",
+       "name": "JsonPath"
+      }
+     },
+     {
+      "name": "value",
+      "type": {
+       "t": "unknown"
+      }
+     }
+    ]
+   }
+  },
+  "JsonPath": {
+   "kind": "alias",
+   "type": {
+    "t": "array",
+    "of": {
+     "t": "union",
+     "of": [
+      {
+       "t": "string"
+      },
+      {
+       "t": "int"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "throws": [
+  "end",
+  "parsePartialJson",
+  "push",
+  "slice"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type JsonPath = Array<string | number>;\nexport type FieldUpdate = { path: JsonPath; value: unknown };\n\n// ---------- L1 ----------\n\nexport class JsonStreamSplitter {\n  constructor() {\n    throw new Error('TODO: implement JsonStreamSplitter');\n  }\n\n  push(chunk: string): unknown[] {\n    throw new Error('TODO');\n  }\n\n  get pending(): boolean {\n    throw new Error('TODO');\n  }\n\n  end(): void {\n    throw new Error('TODO');\n  }\n}\n\n// ---------- L2 ----------\n\nexport function parsePartialJson(text: string): unknown {\n  throw new Error('TODO');\n}\n\n// ---------- L3 ----------\n\nexport class PartialJsonStream {\n  constructor(onUpdate: (u: FieldUpdate) => void) {\n    throw new Error('TODO: implement PartialJsonStream');\n  }\n\n  push(chunk: string): void {\n    throw new Error('TODO');\n  }\n\n  snapshot(): unknown {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

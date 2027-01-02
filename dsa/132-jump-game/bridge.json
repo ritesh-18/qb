@@ -1,0 +1,124 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "132-jump-game",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "canJump": [
+   "L1",
+   "L2"
+  ],
+  "furthestReach": [
+   "L2"
+  ],
+  "canReachZero": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "canJump",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "bool"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "furthestReach",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "canReachZero",
+   "user": true,
+   "mutates": false,
+   "volatile": true,
+   "params": [
+    {
+     "name": "arr",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "start",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "bool"
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "canJump",
+  "canReachZero",
+  "furthestReach"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1 (and L2: must be O(n) time, O(1) extra space)\nexport function canJump(nums: number[]): boolean {\n  throw new Error('TODO');\n}\n\n// L2\nexport function furthestReach(nums: number[]): number {\n  throw new Error('TODO');\n}\n\n// L3: Jump Game III\nexport function canReachZero(arr: number[], start: number): boolean {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

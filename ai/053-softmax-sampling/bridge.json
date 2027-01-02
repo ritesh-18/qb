@@ -1,0 +1,291 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "053-softmax-sampling",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "softmax": [
+   "L1",
+   "L2"
+  ],
+  "argmax": [
+   "L1"
+  ],
+  "mulberry32": [
+   "L2"
+  ],
+  "filterLogits": [
+   "L2"
+  ],
+  "sample": [
+   "L2",
+   "L3"
+  ],
+  "applyPenalties": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "softmax",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "logits",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "double"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "argmax",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "xs",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "mulberry32",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "seed",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "fn",
+    "params": [],
+    "ret": {
+     "t": "int"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "filterLogits",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "logits",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "SamplingOptions"
+     },
+     "default": "{}"
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "double"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "sample",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "logits",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "SamplingOptions"
+     }
+    },
+    {
+     "name": "rng",
+     "type": {
+      "t": "fn",
+      "params": [],
+      "ret": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "applyPenalties",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "logits",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "PenaltyOptions"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "double"
+    }
+   }
+  }
+ ],
+ "types": {
+  "SamplingOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "temperature",
+     "type": {
+      "t": "double"
+     },
+     "optional": true
+    },
+    {
+     "name": "topK",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "topP",
+     "type": {
+      "t": "double"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "PenaltyOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "generated",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "repetitionPenalty",
+     "type": {
+      "t": "double"
+     },
+     "optional": true
+    },
+    {
+     "name": "presencePenalty",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "frequencyPenalty",
+     "type": {
+      "t": "double"
+     },
+     "optional": true
+    },
+    {
+     "name": "logitBias",
+     "type": {
+      "t": "record",
+      "k": {
+       "t": "int"
+      },
+      "v": {
+       "t": "int"
+      }
+     },
+     "optional": true
+    }
+   ]
+  }
+ },
+ "throws": [
+  "applyPenalties",
+  "argmax",
+  "filterLogits",
+  "softmax"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport interface SamplingOptions {\n  /** 0 means greedy (argmax). Default 1. */\n  temperature?: number;\n  /** Keep only the k highest logits. */\n  topK?: number;\n  /** Keep the smallest set of top tokens whose probability adds up to at least topP. */\n  topP?: number;\n}\n\nexport interface PenaltyOptions {\n  /** Token ids generated so far. */\n  generated: number[];\n  /** CTRL-style: positive logits are divided by it, negative logits multiplied. Default 1 (off). */\n  repetitionPenalty?: number;\n  /** Subtracted once from every token that appeared at least once. Default 0. */\n  presencePenalty?: number;\n  /** Subtracted once per occurrence. Default 0. */\n  frequencyPenalty?: number;\n  /** Added to the logit of the given token id. A bias of -100 or less bans the token. */\n  logitBias?: Record<number, number>;\n}\n\n// L1\nexport function softmax(logits: number[]): number[] {\n  throw new Error('TODO');\n}\n\n// L1\nexport function argmax(xs: number[]): number {\n  throw new Error('TODO');\n}\n\n// L2: a small seeded random number generator returning values in [0, 1)\nexport function mulberry32(seed: number): () => number {\n  throw new Error('TODO');\n}\n\n// L2\nexport function filterLogits(logits: number[], opts: SamplingOptions = {}): number[] {\n  throw new Error('TODO');\n}\n\n// L2\nexport function sample(logits: number[], opts: SamplingOptions, rng: () => number): number {\n  throw new Error('TODO');\n}\n\n// L3\nexport function applyPenalties(logits: number[], opts: PenaltyOptions): number[] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

@@ -1,0 +1,238 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "066-markov-generator",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "MarkovChain": [
+   "L1",
+   "L2",
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "MarkovChain",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "order",
+      "type": {
+       "t": "int"
+      },
+      "default": "1"
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "order",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "methods": [
+    {
+     "name": "train",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "transitions",
+     "mutates": false,
+     "params": [
+      {
+       "name": "state",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "string"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "map",
+      "k": {
+       "t": "string"
+      },
+      "v": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "startStates",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     }
+    },
+    {
+     "name": "generate",
+     "mutates": true,
+     "params": [
+      {
+       "name": "opts",
+       "type": {
+        "t": "ref",
+        "name": "GenerateOptions"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "GenerateResult"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "GenerateOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "rng",
+      "type": {
+       "t": "fn",
+       "params": [],
+       "ret": {
+        "t": "int"
+       }
+      }
+     },
+     {
+      "name": "maxWords",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     },
+     {
+      "name": "start",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      },
+      "optional": true
+     },
+     {
+      "name": "stopTokens",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      },
+      "optional": true
+     },
+     {
+      "name": "temperature",
+      "type": {
+       "t": "double"
+      },
+      "optional": true
+     },
+     {
+      "name": "maxOverlap",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "GenerateResult": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "words",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "stoppedBy",
+      "type": {
+       "t": "ref",
+       "name": "StopReason"
+      }
+     }
+    ]
+   }
+  },
+  "StopReason": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "stop",
+     "max",
+     "dead-end",
+     "overlap"
+    ]
+   }
+  }
+ },
+ "throws": [
+  "MarkovChain",
+  "constructor",
+  "generate",
+  "transitions"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type StopReason = 'stop' | 'max' | 'dead-end' | 'overlap'; // 'overlap' is L3\nexport type GenerateResult = { text: string; words: string[]; stoppedBy: StopReason };\nexport type GenerateOptions = {\n  rng: () => number;\n  maxWords?: number;\n  start?: string[];\n  stopTokens?: string[];\n  // L3\n  temperature?: number;\n  maxOverlap?: number;\n};\n\nexport class MarkovChain {\n  readonly order: number = 0;\n\n  constructor(order = 1) {\n    throw new Error('TODO');\n  }\n\n  // ---------- L1 ----------\n\n  train(text: string): void {\n    throw new Error('TODO');\n  }\n\n  transitions(state: string[]): Map<string, number> {\n    throw new Error('TODO');\n  }\n\n  get startStates(): string[][] {\n    throw new Error('TODO');\n  }\n\n  // ---------- L2 (+ L3 options) ----------\n\n  generate(opts: GenerateOptions): GenerateResult {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

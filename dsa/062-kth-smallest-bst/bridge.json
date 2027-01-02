@@ -1,0 +1,292 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "062-kth-smallest-bst",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2"
+   ],
+   "unsupported": {
+    "OrderStatisticTree": "its constructor uses a lazy iterator/generator"
+   },
+   "note": "L3 is TypeScript/JavaScript-only in Java for now (OrderStatisticTree: its constructor uses a lazy iterator/generator)."
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2"
+   ],
+   "unsupported": {
+    "OrderStatisticTree": "its constructor uses a lazy iterator/generator"
+   },
+   "note": "L3 is TypeScript/JavaScript-only in C++ for now (OrderStatisticTree: its constructor uses a lazy iterator/generator)."
+  }
+ },
+ "levels": {
+  "fromArray": [
+   "L1"
+  ],
+  "kthSmallest": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "OrderStatisticTree": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "TreeNode",
+   "user": false,
+   "role": "node",
+   "ctor": {
+    "params": [
+     {
+      "name": "val",
+      "type": {
+       "t": "int"
+      },
+      "default": "0"
+     },
+     {
+      "name": "left",
+      "type": {
+       "t": "nullable",
+       "of": {
+        "t": "ref",
+        "name": "TreeNode"
+       }
+      },
+      "default": "null"
+     },
+     {
+      "name": "right",
+      "type": {
+       "t": "nullable",
+       "of": {
+        "t": "ref",
+        "name": "TreeNode"
+       }
+      },
+      "default": "null"
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "val",
+     "type": {
+      "t": "long"
+     }
+    },
+    {
+     "name": "left",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "TreeNode"
+      }
+     }
+    },
+    {
+     "name": "right",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "TreeNode"
+      }
+     }
+    }
+   ],
+   "methods": []
+  },
+  {
+   "kind": "function",
+   "name": "fromArray",
+   "user": false,
+   "mutates": false,
+   "params": [
+    {
+     "name": "values",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "nullable",
+       "of": {
+        "t": "long"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "nullable",
+    "of": {
+     "t": "ref",
+     "name": "TreeNode"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "toArray",
+   "user": false,
+   "mutates": true,
+   "params": [
+    {
+     "name": "root",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "TreeNode"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int"
+     }
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "kthSmallest",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "root",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "TreeNode"
+      }
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "long"
+   }
+  },
+  {
+   "kind": "class",
+   "name": "OrderStatisticTree",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "values",
+      "type": {
+       "t": "iter",
+       "of": {
+        "t": "int"
+       }
+      },
+      "optional": true
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "size",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "insert",
+     "mutates": true,
+     "params": [
+      {
+       "name": "val",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "delete",
+     "mutates": true,
+     "params": [
+      {
+       "name": "val",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "kthSmallest",
+     "mutates": true,
+     "params": [
+      {
+       "name": "k",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "TreeNode": {
+   "kind": "class"
+  }
+ },
+ "throws": [
+  "OrderStatisticTree",
+  "kthSmallest"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// ── Given: tree helpers (finished code, shared by the tests and your solution) ──\n\n/** Given. A binary tree node. */\nexport class TreeNode {\n  val: number;\n  left: TreeNode | null;\n  right: TreeNode | null;\n  constructor(val = 0, left: TreeNode | null = null, right: TreeNode | null = null) {\n    this.val = val;\n    this.left = left;\n    this.right = right;\n  }\n}\n\n/** Given. Builds a tree from level-order values; `null` means \"no node here\" (LeetCode style). */\nexport function fromArray(values: readonly (number | null)[]): TreeNode | null {\n  const first = values[0];\n  if (first === undefined || first === null) return null;\n  const root = new TreeNode(first);\n  const queue: TreeNode[] = [root];\n  let head = 0;\n  let i = 1;\n  while (i < values.length && head < queue.length) {\n    const node = queue[head++]!;\n    const l = values[i++];\n    if (l !== undefined && l !== null) {\n      node.left = new TreeNode(l);\n      queue.push(node.left);\n    }\n    const r = values[i++];\n    if (r !== undefined && r !== null) {\n      node.right = new TreeNode(r);\n      queue.push(node.right);\n    }\n  }\n  return root;\n}\n\n/** Given. Level-order values with `null` for gaps, trailing nulls removed. Inverse of `fromArray`. */\nexport function toArray(root: TreeNode | null): (number | null)[] {\n  const out: (number | null)[] = [];\n  const queue: (TreeNode | null)[] = [root];\n  for (let h = 0; h < queue.length; h++) {\n    const node = queue[h] ?? null;\n    if (node === null) {\n      out.push(null);\n      continue;\n    }\n    out.push(node.val);\n    queue.push(node.left, node.right);\n  }\n  while (out.length > 0 && out[out.length - 1] === null) out.pop();\n  return out;\n}\n\n// ── Your code ──\n\n/** L1 + L2. The k-th smallest value (1-indexed). RangeError if k is not an integer in [1, n]. L2: O(h + k), no recursion. */\nexport function kthSmallest(root: TreeNode | null, k: number): number {\n  throw new Error('TODO');\n}\n\n/** L3. A BST that supports inserts, deletes and fast k-th smallest queries. */\nexport class OrderStatisticTree {\n  constructor(values?: Iterable<number>) {\n    throw new Error('TODO');\n  }\n\n  get size(): number {\n    throw new Error('TODO');\n  }\n\n  /** Adds `val`. Returns false (and changes nothing) if it is already present. */\n  insert(val: number): boolean {\n    throw new Error('TODO');\n  }\n\n  /** Removes `val`. Returns false if it was not present. */\n  delete(val: number): boolean {\n    throw new Error('TODO');\n  }\n\n  /** The k-th smallest value (1-indexed). RangeError if k is not an integer in [1, size]. */\n  kthSmallest(k: number): number {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

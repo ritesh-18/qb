@@ -1,0 +1,445 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "045-cost-tracker",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "computeCost": [
+   "L1"
+  ],
+  "CostTracker": [
+   "L2",
+   "L3"
+  ],
+  "BudgetExceededError": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "BudgetExceededError",
+   "user": false,
+   "role": "object",
+   "extends": "Error",
+   "ctor": {
+    "params": [
+     {
+      "name": "message",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": []
+  },
+  {
+   "kind": "function",
+   "name": "computeCost",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "usage",
+     "type": {
+      "t": "ref",
+      "name": "Usage"
+     }
+    },
+    {
+     "name": "pricing",
+     "type": {
+      "t": "ref",
+      "name": "PricingTable"
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "class",
+   "name": "CostTracker",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "pricing",
+      "type": {
+       "t": "ref",
+       "name": "PricingTable"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "record",
+     "mutates": true,
+     "params": [
+      {
+       "name": "event",
+       "type": {
+        "t": "ref",
+        "name": "UsageEvent"
+       }
+      }
+     ],
+     "ret": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "total",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "byTenant",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "record",
+      "k": {
+       "t": "string"
+      },
+      "v": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "byFeature",
+     "mutates": true,
+     "params": [
+      {
+       "name": "tenant",
+       "type": {
+        "t": "string"
+       },
+       "optional": true
+      }
+     ],
+     "ret": {
+      "t": "record",
+      "k": {
+       "t": "string"
+      },
+      "v": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "report",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "ReportRow"
+      }
+     }
+    },
+    {
+     "name": "setBudget",
+     "mutates": false,
+     "params": [
+      {
+       "name": "tenant",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "limit",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "thresholds",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "double"
+        }
+       },
+       "default": "[0.5, 0.8, 1]"
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "onAlert",
+     "mutates": true,
+     "params": [
+      {
+       "name": "listener",
+       "type": {
+        "t": "fn",
+        "params": [
+         {
+          "name": "a",
+          "type": {
+           "t": "ref",
+           "name": "BudgetAlert"
+          }
+         }
+        ],
+        "ret": {
+         "t": "void"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "remaining",
+     "mutates": true,
+     "params": [
+      {
+       "name": "tenant",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "guard",
+     "mutates": true,
+     "params": [
+      {
+       "name": "tenant",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "estimatedCost",
+       "type": {
+        "t": "int"
+       },
+       "default": "0"
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "resetPeriod",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "void"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "Usage": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "model",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "inputTokens",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "outputTokens",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "cachedInputTokens",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "PricingTable": {
+   "kind": "alias",
+   "type": {
+    "t": "record",
+    "k": {
+     "t": "string"
+    },
+    "v": {
+     "t": "ref",
+     "name": "Price"
+    }
+   }
+  },
+  "UsageEvent": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "tenant",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "feature",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "usage",
+     "type": {
+      "t": "ref",
+      "name": "Usage"
+     }
+    }
+   ]
+  },
+  "ReportRow": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "tenant",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "feature",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "calls",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "inputTokens",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "outputTokens",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "cost",
+     "type": {
+      "t": "int"
+     }
+    }
+   ]
+  },
+  "BudgetAlert": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "tenant",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "threshold",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "spent",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "limit",
+     "type": {
+      "t": "int"
+     }
+    }
+   ]
+  },
+  "Price": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "inputPerMillion",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "outputPerMillion",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "cachedInputPerMillion",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    }
+   ]
+  }
+ },
+ "throws": [
+  "computeCost",
+  "guard",
+  "record",
+  "setBudget"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport interface Usage {\n  model: string;\n  inputTokens: number;\n  outputTokens: number;\n  /** Part of inputTokens that was read from the provider's prompt cache. */\n  cachedInputTokens?: number;\n}\n\nexport interface Price {\n  inputPerMillion: number;\n  outputPerMillion: number;\n  /** Defaults to inputPerMillion. */\n  cachedInputPerMillion?: number;\n}\n\nexport type PricingTable = Record<string, Price>;\n\nexport interface UsageEvent {\n  tenant: string;\n  feature: string;\n  usage: Usage;\n}\n\nexport interface ReportRow {\n  tenant: string;\n  feature: string;\n  calls: number;\n  inputTokens: number;\n  outputTokens: number;\n  cost: number;\n}\n\nexport interface BudgetAlert {\n  tenant: string;\n  threshold: number;\n  spent: number;\n  limit: number;\n}\n\n// L3\nexport class BudgetExceededError extends Error {\n  constructor(message: string) {\n    super(message);\n    this.name = 'BudgetExceededError';\n  }\n}\n\n// L1\nexport function computeCost(usage: Usage, pricing: PricingTable): number {\n  throw new Error('TODO');\n}\n\nexport class CostTracker {\n  constructor(pricing: PricingTable) {\n    throw new Error('TODO: implement CostTracker');\n  }\n\n  // L2\n  record(event: UsageEvent): number {\n    throw new Error('TODO');\n  }\n\n  total(): number {\n    throw new Error('TODO');\n  }\n\n  byTenant(): Record<string, number> {\n    throw new Error('TODO');\n  }\n\n  byFeature(tenant?: string): Record<string, number> {\n    throw new Error('TODO');\n  }\n\n  report(): ReportRow[] {\n    throw new Error('TODO');\n  }\n\n  // L3\n  setBudget(tenant: string, limit: number, thresholds: number[] = [0.5, 0.8, 1]): void {\n    throw new Error('TODO');\n  }\n\n  onAlert(listener: (a: BudgetAlert) => void): void {\n    throw new Error('TODO');\n  }\n\n  remaining(tenant: string): number {\n    throw new Error('TODO');\n  }\n\n  guard(tenant: string, estimatedCost = 0): void {\n    throw new Error('TODO');\n  }\n\n  resetPeriod(): void {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

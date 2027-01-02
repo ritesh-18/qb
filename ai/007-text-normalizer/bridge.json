@@ -1,0 +1,241 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "007-text-normalizer",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "normalizeLine": [
+   "L1"
+  ],
+  "normalizeText": [
+   "L1"
+  ],
+  "stripBoilerplate": [
+   "L2"
+  ],
+  "jaccard": [
+   "L3"
+  ],
+  "dedupeLines": [
+   "L3"
+  ],
+  "normalizeDocument": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "normalizeLine",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "line",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "normalizeText",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "stripBoilerplate",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "pages",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "BoilerplateOptions"
+     },
+     "default": "{}"
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "jaccard",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "set",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "set",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "dedupeLines",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "DedupeOptions"
+     },
+     "default": "{}"
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "normalizeDocument",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "pages",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "unknown",
+      "ts": "BoilerplateOptions & DedupeOptions"
+     },
+     "default": "{}"
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  }
+ ],
+ "types": {
+  "BoilerplateOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "edgeLines",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     },
+     {
+      "name": "minFraction",
+      "type": {
+       "t": "double"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "DedupeOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "threshold",
+      "type": {
+       "t": "double"
+      },
+      "optional": true
+     },
+     {
+      "name": "minLength",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "stripBoilerplate"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type BoilerplateOptions = { edgeLines?: number; minFraction?: number };\nexport type DedupeOptions = { threshold?: number; minLength?: number };\n\n// L1\nexport function normalizeLine(line: string): string {\n  throw new Error('TODO');\n}\n\nexport function normalizeText(text: string): string {\n  throw new Error('TODO');\n}\n\n// L2\nexport function stripBoilerplate(pages: string[], opts: BoilerplateOptions = {}): string[] {\n  throw new Error('TODO');\n}\n\n// L3\nexport function jaccard(a: Set<string>, b: Set<string>): number {\n  throw new Error('TODO');\n}\n\nexport function dedupeLines(text: string, opts: DedupeOptions = {}): string {\n  throw new Error('TODO');\n}\n\nexport function normalizeDocument(pages: string[], opts: BoilerplateOptions & DedupeOptions = {}): string {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

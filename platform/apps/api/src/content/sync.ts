@@ -5,13 +5,27 @@ import { and, eq, notInArray, sql } from 'drizzle-orm';
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { TRACK_INFO, TRACKS, type FileMap, type QuestionKind, type Track } from '@qbank/shared';
+import {
+  LANGUAGE_EXTENSIONS,
+  LANGUAGE_STARTER_FILES,
+  LEVEL_IDS,
+  TRACK_INFO,
+  TRACKS,
+  isLanguage,
+  type BridgeConfig,
+  type FileMap,
+  type Language,
+  type LevelId,
+  type QuestionKind,
+  type Track,
+} from '@qbank/shared';
 import type { Db } from '../db/db.js';
 import { questions } from '../db/schema.js';
 
 type NewQuestion = typeof questions.$inferInsert;
 
-function readTree(dir: string, ext = '.ts'): FileMap {
+function readTree(dir: string, ext: string | readonly string[] = '.ts'): FileMap {
+  const exts = typeof ext === 'string' ? [ext] : ext;
   const out: FileMap = {};
   if (!existsSync(dir)) return out;
   const walk = (d: string) => {
@@ -19,7 +33,7 @@ function readTree(dir: string, ext = '.ts'): FileMap {
       if (name === 'node_modules') continue;
       const p = join(d, name);
       if (statSync(p).isDirectory()) walk(p);
-      else if (name.endsWith(ext)) out[relative(dir, p)] = readFileSync(p, 'utf8');
+      else if (exts.some((e) => name.endsWith(e))) out[relative(dir, p)] = readFileSync(p, 'utf8');
     }
   };
   walk(dir);
@@ -56,9 +70,53 @@ function sectionsOf(trackDir: string): Map<string, string> {
   return map;
 }
 
+export interface LanguageContent {
+  bridge: BridgeConfig | null;
+  languages: Language[];
+  langStarters: Partial<Record<Language, FileMap>>;
+  langSolutions: Partial<Record<Language, FileMap>>;
+  langLevels: Partial<Record<Language, LevelId[]>>;
+}
+
+/**
+ * Reads a question folder's other-language content: bridge.json, starters/ and solutions/<lang>/.
+ * A language is supported when bridge.json lists it AND its starter file exists. TS is always supported.
+ */
+export function readLanguages(qdir: string, warn: (msg: string) => void = () => {}): LanguageContent {
+  const out: LanguageContent = { bridge: null, languages: ['ts'], langStarters: {}, langSolutions: {}, langLevels: {} };
+  const bridgePath = join(qdir, 'bridge.json');
+  if (!existsSync(bridgePath)) return out;
+  let bridge: BridgeConfig;
+  try {
+    const parsed = JSON.parse(readFileSync(bridgePath, 'utf8')) as unknown;
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('not an object');
+    bridge = parsed as BridgeConfig;
+  } catch (e) {
+    warn(`${bridgePath}: invalid JSON (${(e as Error).message}); the question stays TypeScript-only.`);
+    return out;
+  }
+  out.bridge = bridge;
+  const langs = bridge.languages && typeof bridge.languages === 'object' ? bridge.languages : {};
+  for (const [key, info] of Object.entries(langs)) {
+    if (!isLanguage(key) || key === 'ts') continue;
+    const starterName = LANGUAGE_STARTER_FILES[key];
+    const starterPath = join(qdir, 'starters', starterName);
+    if (!existsSync(starterPath)) continue;
+    out.languages.push(key);
+    out.langStarters[key] = { [starterName]: readFileSync(starterPath, 'utf8') };
+    const solution = readTree(join(qdir, 'solutions', key), LANGUAGE_EXTENSIONS[key]);
+    if (Object.keys(solution).length) out.langSolutions[key] = solution;
+    const levels = Array.isArray(info?.levels) ? info.levels : [];
+    out.langLevels[key] = LEVEL_IDS.filter((l) => levels.includes(l));
+  }
+  // Stable order, as in LANGUAGES.
+  out.languages = ['ts', ...(['js', 'python', 'java', 'cpp'] as const).filter((l) => out.languages.includes(l))];
+  return out;
+}
+
 const hashOf = (...parts: unknown[]) => createHash('sha1').update(JSON.stringify(parts)).digest('hex');
 
-export function scanContent(contentDir: string): NewQuestion[] {
+export function scanContent(contentDir: string, warn?: (msg: string) => void): NewQuestion[] {
   const out: NewQuestion[] = [];
   for (const track of TRACKS) {
     const trackDir = join(contentDir, track);
@@ -104,6 +162,7 @@ export function scanContent(contentDir: string): NewQuestion[] {
       const solutionFiles = readTree(isBug ? join(answers, 'solution') : join(qdir, 'solution'));
       const solutionMd = read(isBug ? join(answers, 'SOLUTION.md') : join(qdir, 'SOLUTION.md'));
       const levels = levelsOf(readme);
+      const langs = readLanguages(qdir, warn);
       out.push({
         id: `${track}/${dir}`,
         track,
@@ -117,12 +176,14 @@ export function scanContent(contentDir: string): NewQuestion[] {
         solutionMd,
         starterFiles,
         testFiles,
+        checkFiles: checks,
         solutionFiles,
+        ...langs,
         levels: levels.length ? levels : isBug ? ['Visible tests', 'Hidden checks'] : [],
         hasChecks: Object.keys(checks).length > 0,
-        // Hidden checks are part of the hash (so edits bump the version) but are not stored:
-        // they only exist inside the sandbox image.
-        contentHash: hashOf(readme, starterFiles, testFiles, checks, solutionFiles, solutionMd),
+        // Tests and hidden checks are stored and sent with every run, so editing them needs no sandbox rebuild.
+        // Hidden checks never reach the browser.
+        contentHash: hashOf(readme, starterFiles, testFiles, checks, solutionFiles, solutionMd, langs),
         source: 'git',
         published: true,
       });
@@ -138,8 +199,8 @@ export interface SyncResult {
   total: number;
 }
 
-export async function syncContent(db: Db, contentDir: string): Promise<SyncResult> {
-  const scanned = scanContent(contentDir);
+export async function syncContent(db: Db, contentDir: string, warn: (msg: string) => void = (m) => console.warn(`[sync] ${m}`)): Promise<SyncResult> {
+  const scanned = scanContent(contentDir, warn);
   if (scanned.length === 0) throw new Error(`No questions found in ${contentDir}. Set CONTENT_DIR to the practice/ folder.`);
 
   const existing = await db
@@ -169,6 +230,12 @@ export async function syncContent(db: Db, contentDir: string): Promise<SyncResul
           starterFiles: q.starterFiles ?? {},
           testFiles: q.testFiles ?? {},
           solutionFiles: q.solutionFiles ?? {},
+          checkFiles: q.checkFiles ?? {},
+          langStarters: q.langStarters ?? {},
+          langSolutions: q.langSolutions ?? {},
+          bridge: q.bridge ?? null,
+          languages: q.languages ?? ['ts'],
+          langLevels: q.langLevels ?? {},
           levels: q.levels ?? [],
           hasChecks: q.hasChecks ?? false,
           contentHash: q.contentHash,

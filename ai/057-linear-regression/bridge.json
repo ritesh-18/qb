@@ -1,0 +1,365 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "057-linear-regression",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "fitSimple": [
+   "L1"
+  ],
+  "mse": [
+   "L1",
+   "L3"
+  ],
+  "r2Score": [
+   "L1"
+  ],
+  "LinearRegression": [
+   "L2",
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "fitSimple",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "xs",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "ys",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "SimpleFit"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "mse",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "yTrue",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "yPred",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "r2Score",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "yTrue",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "yPred",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "class",
+   "name": "LinearRegression",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "LinearRegressionOptions"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "fit",
+     "mutates": false,
+     "params": [
+      {
+       "name": "X",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "array",
+         "of": {
+          "t": "int"
+         }
+        }
+       }
+      },
+      {
+       "name": "y",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "int"
+        }
+       }
+      },
+      {
+       "name": "validation",
+       "type": {
+        "t": "ref",
+        "name": "Dataset"
+       },
+       "optional": true
+      }
+     ],
+     "ret": {
+      "t": "this"
+     }
+    },
+    {
+     "name": "predict",
+     "mutates": false,
+     "params": [
+      {
+       "name": "X",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "array",
+         "of": {
+          "t": "int"
+         }
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    },
+    {
+     "name": "weights",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    },
+    {
+     "name": "bias",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "lossHistory",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    },
+    {
+     "name": "valLossHistory",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    },
+    {
+     "name": "bestEpoch",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "epochsRun",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "SimpleFit": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "slope",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "intercept",
+     "type": {
+      "t": "int"
+     }
+    }
+   ]
+  },
+  "LinearRegressionOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "learningRate",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "epochs",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "normalize",
+     "type": {
+      "t": "bool"
+     },
+     "optional": true
+    },
+    {
+     "name": "l2",
+     "type": {
+      "t": "double"
+     },
+     "optional": true
+    },
+    {
+     "name": "patience",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "minDelta",
+     "type": {
+      "t": "double"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "Dataset": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "X",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    },
+    {
+     "name": "y",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "throws": [
+  "LinearRegression",
+  "constructor",
+  "fit",
+  "fitSimple",
+  "predict"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport interface SimpleFit {\n  slope: number;\n  intercept: number;\n}\n\nexport interface LinearRegressionOptions {\n  learningRate: number;\n  epochs: number;\n  /** Standardise each feature to mean 0, std 1 before training. Default true. */\n  normalize?: boolean;\n  /** L3: ridge penalty lambda; loss = MSE + lambda * ||w||² (bias not penalised). Default 0. */\n  l2?: number;\n  /** L3: stop after this many epochs without validation improvement. Default Infinity. */\n  patience?: number;\n  /** L3: an improvement must be larger than this to count. Default 0. */\n  minDelta?: number;\n}\n\nexport interface Dataset {\n  X: number[][];\n  y: number[];\n}\n\n// L1\nexport function fitSimple(xs: number[], ys: number[]): SimpleFit {\n  throw new Error('TODO');\n}\n\n// L1\nexport function mse(yTrue: number[], yPred: number[]): number {\n  throw new Error('TODO');\n}\n\n// L1\nexport function r2Score(yTrue: number[], yPred: number[]): number {\n  throw new Error('TODO');\n}\n\n// L2\nexport class LinearRegression {\n  constructor(opts: LinearRegressionOptions) {\n    throw new Error('TODO');\n  }\n\n  /** `validation` is L3 (early stopping). */\n  fit(X: number[][], y: number[], validation?: Dataset): this {\n    throw new Error('TODO');\n  }\n\n  predict(X: number[][]): number[] {\n    throw new Error('TODO');\n  }\n\n  /** Weights in the ORIGINAL feature scale. */\n  get weights(): number[] {\n    throw new Error('TODO');\n  }\n\n  get bias(): number {\n    throw new Error('TODO');\n  }\n\n  get lossHistory(): number[] {\n    throw new Error('TODO');\n  }\n\n  // L3\n  get valLossHistory(): number[] {\n    throw new Error('TODO');\n  }\n\n  get bestEpoch(): number {\n    throw new Error('TODO');\n  }\n\n  get epochsRun(): number {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

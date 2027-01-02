@@ -1,0 +1,172 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "128-distinct-subsequences",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "numDistinct": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "MOD": [
+   "L2",
+   "L3"
+  ],
+  "numDistinctMod": [
+   "L2",
+   "L3"
+  ],
+  "SubsequenceCounter": [
+   "L3"
+  ],
+  "countDistinctSubsequences": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "const",
+   "name": "MOD",
+   "user": false
+  },
+  {
+   "kind": "function",
+   "name": "numDistinct",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "s",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "t",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "long"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "numDistinctMod",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "s",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "t",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "class",
+   "name": "SubsequenceCounter",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "t",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "push",
+     "mutates": true,
+     "params": [
+      {
+       "name": "chunk",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "count",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "function",
+   "name": "countDistinctSubsequences",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "s",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  }
+ ],
+ "types": {},
+ "throws": [],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\nexport const MOD = 1_000_000_007;\n\n// L1: how many ways t appears as a subsequence of s (exact, small inputs).\nexport function numDistinct(s: string, t: string): number {\n  throw new Error('TODO');\n}\n\n// L2: same count modulo MOD, |s| up to 20,000 and |t| up to 1,000, O(|t|) memory.\nexport function numDistinctMod(s: string, t: string): number {\n  throw new Error('TODO');\n}\n\n// L3: s arrives in chunks; count() can be called at any time. Modulo MOD.\nexport class SubsequenceCounter {\n  constructor(t: string) {\n    throw new Error('TODO');\n  }\n\n  push(chunk: string): void {\n    throw new Error('TODO');\n  }\n\n  count(): number {\n    throw new Error('TODO');\n  }\n}\n\n// L3: number of different non-empty subsequences of s, modulo MOD.\nexport function countDistinctSubsequences(s: string): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

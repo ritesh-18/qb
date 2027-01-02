@@ -1,0 +1,604 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "056-matrix-lib",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "ShapeError": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "Matrix": [
+   "L1"
+  ],
+  "erf": [
+   "L3"
+  ],
+  "gelu": [
+   "L3"
+  ],
+  "layerNorm": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "ShapeError",
+   "user": false,
+   "role": "object",
+   "extends": "Error",
+   "ctor": {
+    "params": []
+   },
+   "fields": [
+    {
+     "name": "name",
+     "type": {
+      "t": "unknown"
+     }
+    }
+   ],
+   "methods": []
+  },
+  {
+   "kind": "class",
+   "name": "Matrix",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "rows",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "cols",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "data",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      },
+      "optional": true
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "rows",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "cols",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "data",
+     "type": {
+      "t": "ref",
+      "name": "Float64Array"
+     }
+    }
+   ],
+   "methods": [
+    {
+     "name": "from",
+     "mutates": true,
+     "params": [
+      {
+       "name": "arr",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "array",
+         "of": {
+          "t": "int"
+         }
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Matrix"
+     },
+     "static": true
+    },
+    {
+     "name": "zeros",
+     "mutates": true,
+     "params": [
+      {
+       "name": "rows",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "cols",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Matrix"
+     },
+     "static": true
+    },
+    {
+     "name": "shape",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "tuple",
+      "items": [
+       {
+        "t": "int"
+       },
+       {
+        "t": "int"
+       }
+      ]
+     }
+    },
+    {
+     "name": "get",
+     "mutates": true,
+     "params": [
+      {
+       "name": "i",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "j",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "set",
+     "mutates": true,
+     "params": [
+      {
+       "name": "i",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "j",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "v",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "toArray",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "double"
+       }
+      }
+     }
+    },
+    {
+     "name": "matmul",
+     "mutates": false,
+     "params": [
+      {
+       "name": "other",
+       "type": {
+        "t": "ref",
+        "name": "Matrix"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    },
+    {
+     "name": "transpose",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    },
+    {
+     "name": "add",
+     "mutates": false,
+     "params": [
+      {
+       "name": "other",
+       "type": {
+        "t": "ref",
+        "name": "Operand"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    },
+    {
+     "name": "sub",
+     "mutates": false,
+     "params": [
+      {
+       "name": "other",
+       "type": {
+        "t": "ref",
+        "name": "Operand"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    },
+    {
+     "name": "mul",
+     "mutates": false,
+     "params": [
+      {
+       "name": "other",
+       "type": {
+        "t": "ref",
+        "name": "Operand"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    },
+    {
+     "name": "div",
+     "mutates": true,
+     "params": [
+      {
+       "name": "other",
+       "type": {
+        "t": "ref",
+        "name": "Operand"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    },
+    {
+     "name": "map",
+     "mutates": true,
+     "params": [
+      {
+       "name": "fn",
+       "type": {
+        "t": "fn",
+        "params": [
+         {
+          "name": "x",
+          "type": {
+           "t": "int"
+          }
+         }
+        ],
+        "ret": {
+         "t": "int"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    },
+    {
+     "name": "sum",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "sum",
+     "mutates": true,
+     "params": [
+      {
+       "name": "axis",
+       "type": {
+        "t": "literal",
+        "values": [
+         0,
+         1
+        ]
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    },
+    {
+     "name": "sum",
+     "mutates": true,
+     "params": [
+      {
+       "name": "axis",
+       "type": {
+        "t": "literal",
+        "values": [
+         0,
+         1
+        ]
+       },
+       "optional": true
+      }
+     ],
+     "ret": {
+      "t": "union",
+      "of": [
+       {
+        "t": "ref",
+        "name": "Matrix"
+       },
+       {
+        "t": "int"
+       }
+      ]
+     }
+    },
+    {
+     "name": "mean",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "mean",
+     "mutates": true,
+     "params": [
+      {
+       "name": "axis",
+       "type": {
+        "t": "literal",
+        "values": [
+         0,
+         1
+        ]
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    },
+    {
+     "name": "mean",
+     "mutates": true,
+     "params": [
+      {
+       "name": "axis",
+       "type": {
+        "t": "literal",
+        "values": [
+         0,
+         1
+        ]
+       },
+       "optional": true
+      }
+     ],
+     "ret": {
+      "t": "union",
+      "of": [
+       {
+        "t": "ref",
+        "name": "Matrix"
+       },
+       {
+        "t": "int"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "kind": "function",
+   "name": "erf",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "x",
+     "type": {
+      "t": "double"
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "gelu",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "x",
+     "type": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    },
+    {
+     "name": "approximate",
+     "type": {
+      "t": "literal",
+      "values": [
+       "none",
+       "tanh"
+      ]
+     },
+     "default": "'none'"
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "Matrix"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "layerNorm",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "x",
+     "type": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    },
+    {
+     "name": "gamma",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "beta",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    },
+    {
+     "name": "eps",
+     "type": {
+      "t": "int"
+     },
+     "default": "1e-5"
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "Matrix"
+   }
+  }
+ ],
+ "types": {
+  "Float64Array": {
+   "kind": "external"
+  },
+  "Matrix": {
+   "kind": "class"
+  },
+  "Operand": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "ref",
+      "name": "Matrix"
+     },
+     {
+      "t": "int"
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "M",
+  "Matrix",
+  "add",
+  "check",
+  "constructor",
+  "from",
+  "get",
+  "layerNorm",
+  "matmul",
+  "set",
+  "zip"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport class ShapeError extends Error {\n  override name = 'ShapeError';\n}\n\ntype Operand = Matrix | number;\n\nexport class Matrix {\n  readonly rows!: number;\n  readonly cols!: number;\n  /** Row-major storage: element (i, j) lives at data[i * cols + j]. */\n  readonly data!: Float64Array;\n\n  // L1\n  constructor(rows: number, cols: number, data?: ArrayLike<number>) {\n    throw new Error('TODO');\n  }\n\n  static from(arr: number[][]): Matrix {\n    throw new Error('TODO');\n  }\n\n  static zeros(rows: number, cols: number): Matrix {\n    throw new Error('TODO');\n  }\n\n  get shape(): [number, number] {\n    throw new Error('TODO');\n  }\n\n  get(i: number, j: number): number {\n    throw new Error('TODO');\n  }\n\n  set(i: number, j: number, v: number): void {\n    throw new Error('TODO');\n  }\n\n  toArray(): number[][] {\n    throw new Error('TODO');\n  }\n\n  matmul(other: Matrix): Matrix {\n    throw new Error('TODO');\n  }\n\n  transpose(): Matrix {\n    throw new Error('TODO');\n  }\n\n  // L1: same shape only. L2: scalars and broadcasting.\n  add(other: Operand): Matrix {\n    throw new Error('TODO');\n  }\n\n  // L2\n  sub(other: Operand): Matrix {\n    throw new Error('TODO');\n  }\n\n  mul(other: Operand): Matrix {\n    throw new Error('TODO');\n  }\n\n  div(other: Operand): Matrix {\n    throw new Error('TODO');\n  }\n\n  map(fn: (x: number) => number): Matrix {\n    throw new Error('TODO');\n  }\n\n  sum(): number;\n  sum(axis: 0 | 1): Matrix;\n  sum(axis?: 0 | 1): Matrix | number {\n    throw new Error('TODO');\n  }\n\n  mean(): number;\n  mean(axis: 0 | 1): Matrix;\n  mean(axis?: 0 | 1): Matrix | number {\n    throw new Error('TODO');\n  }\n}\n\n// L3\nexport function erf(x: number): number {\n  throw new Error('TODO');\n}\n\n// L3\nexport function gelu(x: Matrix, approximate: 'none' | 'tanh' = 'none'): Matrix {\n  throw new Error('TODO');\n}\n\n// L3\nexport function layerNorm(x: Matrix, gamma: number[], beta: number[], eps = 1e-5): Matrix {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

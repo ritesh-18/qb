@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { formatDistanceToNowStrict, format } from 'date-fns';
 import { ArrowLeft, FlaskConical, History, Play } from 'lucide-react';
+import { LANGUAGE_LABELS } from '@qbank/shared';
 import { useSubmission, useSubmissions } from '@/lib/queries';
 import { formatDuration } from '@/lib/utils';
 import { Button, EmptyState, ErrorState, Skeleton } from '@/components/ui';
@@ -21,7 +22,7 @@ function SubmissionDetail({ id, onBack }: { id: string; onBack: () => void }) {
       ) : (
         <>
           <p className="text-xs text-muted-foreground">
-            {s.data.mode === 'check' ? 'Hidden checks' : s.data.level ? `Run ${s.data.level}` : 'Run'} · {format(new Date(s.data.createdAt), 'PPp')}
+            {s.data.mode === 'check' ? 'Hidden checks' : s.data.level ? `Run ${s.data.level}` : 'Run'} · {LANGUAGE_LABELS[s.data.language ?? 'ts']} · {format(new Date(s.data.createdAt), 'PPp')}
           </p>
           <ResultView result={s.data} />
           {s.data.stdout && (
@@ -68,6 +69,7 @@ export function SubmissionsTab({ questionId }: { questionId: string }) {
               <span className="block text-xs text-muted-foreground">
                 {formatDistanceToNowStrict(new Date(s.createdAt), { addSuffix: true })}
                 {s.durationMs != null && ` · ${formatDuration(s.durationMs)}`}
+                <span className="font-mono"> · {LANGUAGE_LABELS[s.language ?? 'ts']}</span>
               </span>
             </span>
             <SubmissionStatusBadge status={s.status} />

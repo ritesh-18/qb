@@ -1,0 +1,144 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "125-target-sum",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "findTargetSumWays": [
+   "L1",
+   "L2"
+  ],
+  "MOD": [
+   "L2"
+  ],
+  "targetSumWaysMod": [
+   "L2"
+  ],
+  "listExpressions": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "const",
+   "name": "MOD",
+   "user": false
+  },
+  {
+   "kind": "function",
+   "name": "findTargetSumWays",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "target",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "targetSumWaysMod",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "target",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "listExpressions",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "target",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "findTargetSumWays"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\nexport const MOD = 1_000_000_007;\n\n// L1: number of +/- assignments that hit target (exact, small inputs).\nexport function findTargetSumWays(nums: number[], target: number): number {\n  throw new Error('TODO');\n}\n\n// L2: same count modulo MOD, up to 1000 numbers, pseudo-polynomial time.\nexport function targetSumWaysMod(nums: number[], target: number): number {\n  throw new Error('TODO');\n}\n\n// L3: every expression that hits target, sorted, e.g. '+1-1+1'.\nexport function listExpressions(nums: number[], target: number): string[] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

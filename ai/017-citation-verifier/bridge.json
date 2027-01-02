@@ -1,0 +1,370 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "017-citation-verifier",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "splitSentences": [
+   "L1"
+  ],
+  "parseCitations": [
+   "L1"
+  ],
+  "contentWords": [
+   "L2"
+  ],
+  "overlapScore": [
+   "L2"
+  ],
+  "verifyCitations": [
+   "L2"
+  ],
+  "report": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "const",
+   "name": "STOPWORDS",
+   "user": false
+  },
+  {
+   "kind": "function",
+   "name": "splitSentences",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "parseCitations",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "answer",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "CitedSentence"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "contentWords",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "overlapScore",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "sentence",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "source",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "verifyCitations",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "answer",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "sources",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Source"
+      }
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "VerifyOptions"
+     },
+     "default": "{}"
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "SentenceCheck"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "report",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "answer",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "sources",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Source"
+      }
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "ReportOptions"
+     },
+     "default": "{}"
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "Report"
+   }
+  }
+ ],
+ "types": {
+  "CitedSentence": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "index",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "citations",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "Source": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  },
+  "VerifyOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "threshold",
+      "type": {
+       "t": "double"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "SentenceCheck": {
+   "kind": "alias",
+   "type": {
+    "t": "unknown",
+    "ts": "CitedSentence & {\n  missingIds: number[];\n  bestScore: number;\n  bestSourceId: n"
+   }
+  },
+  "ReportOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "unknown",
+    "ts": "VerifyOptions & { requireCitation?: boolean }"
+   }
+  },
+  "Report": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "sentences",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "SentenceCheck"
+       }
+      }
+     },
+     {
+      "name": "unsupported",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Unsupported"
+       }
+      }
+     },
+     {
+      "name": "supportRate",
+      "type": {
+       "t": "double"
+      }
+     }
+    ]
+   }
+  },
+  "Unsupported": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "index",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "bestScore",
+      "type": {
+       "t": "double"
+      }
+     },
+     {
+      "name": "reason",
+      "type": {
+       "t": "ref",
+       "name": "UnsupportedReason"
+      }
+     }
+    ]
+   }
+  },
+  "UnsupportedReason": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "no-citation",
+     "missing-source",
+     "low-overlap"
+    ]
+   }
+  }
+ },
+ "throws": [
+  "verifyCitations"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type CitedSentence = { index: number; text: string; citations: number[] };\nexport type Source = { id: number; text: string };\nexport type SentenceCheck = CitedSentence & {\n  missingIds: number[];\n  bestScore: number;\n  bestSourceId: number | null;\n  supported: boolean;\n};\nexport type UnsupportedReason = 'no-citation' | 'missing-source' | 'low-overlap';\nexport type Unsupported = { index: number; text: string; bestScore: number; reason: UnsupportedReason };\nexport type Report = { sentences: SentenceCheck[]; unsupported: Unsupported[]; supportRate: number };\n\nexport type VerifyOptions = { threshold?: number }; // default 0.5\nexport type ReportOptions = VerifyOptions & { requireCitation?: boolean }; // default true\n\n// Given to you: words ignored when measuring overlap.\nexport const STOPWORDS: ReadonlySet<string> = new Set(\n  ('a an the is are was were be been being it its of in on at to for and or but with as by this that these ' +\n    'those from has have had do does did not no so than then there their they he she we you i').split(' '),\n);\n\n// L1\nexport function splitSentences(text: string): string[] {\n  throw new Error('TODO');\n}\n\nexport function parseCitations(answer: string): CitedSentence[] {\n  throw new Error('TODO');\n}\n\n// L2\nexport function contentWords(text: string): string[] {\n  throw new Error('TODO');\n}\n\nexport function overlapScore(sentence: string, source: string): number {\n  throw new Error('TODO');\n}\n\nexport function verifyCitations(answer: string, sources: Source[], opts: VerifyOptions = {}): SentenceCheck[] {\n  throw new Error('TODO');\n}\n\n// L3\nexport function report(answer: string, sources: Source[], opts: ReportOptions = {}): Report {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

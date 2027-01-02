@@ -1,0 +1,496 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "088-webhook-async-jobs",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2"
+   ],
+   "note": "L3 is TypeScript/JavaScript-only in Python for now: its tests depend on JavaScript timers, promise timing, cancellation or concurrent calls, which don't cross the language bridge yet."
+  }
+ },
+ "levels": {
+  "JobApi": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "sign": [
+   "L2"
+  ],
+  "verifySignature": [
+   "L2"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "sign",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "secret",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "timestamp",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "body",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "verifySignature",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "secret",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "body",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "headers",
+     "type": {
+      "t": "record",
+      "k": {
+       "t": "string"
+      },
+      "v": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "now",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "toleranceMs",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    }
+   ],
+   "ret": {
+    "t": "bool"
+   }
+  },
+  {
+   "kind": "class",
+   "name": "JobApi",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "JobApiOptions"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "submit",
+     "mutates": true,
+     "params": [
+      {
+       "name": "input",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "opts",
+       "type": {
+        "t": "obj",
+        "fields": [
+         {
+          "name": "webhookUrl",
+          "type": {
+           "t": "string"
+          },
+          "optional": true
+         }
+        ]
+       },
+       "optional": true
+      }
+     ],
+     "ret": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "get",
+     "mutates": true,
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "JobView"
+      },
+      "undef": true
+     }
+    },
+    {
+     "name": "wait",
+     "mutates": true,
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "ref",
+       "name": "JobView"
+      }
+     }
+    },
+    {
+     "name": "deliveries",
+     "mutates": true,
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Delivery"
+      }
+     }
+    },
+    {
+     "name": "cancel",
+     "mutates": true,
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "sweep",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "JobApiOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "run",
+      "type": {
+       "t": "fn",
+       "params": [
+        {
+         "name": "input",
+         "type": {
+          "t": "string"
+         }
+        },
+        {
+         "name": "signal",
+         "type": {
+          "t": "ref",
+          "name": "AbortSignal"
+         }
+        }
+       ],
+       "ret": {
+        "t": "promise",
+        "of": {
+         "t": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "now",
+      "type": {
+       "t": "fn",
+       "params": [],
+       "ret": {
+        "t": "int"
+       }
+      }
+     },
+     {
+      "name": "newId",
+      "type": {
+       "t": "fn",
+       "params": [],
+       "ret": {
+        "t": "string"
+       }
+      },
+      "optional": true
+     },
+     {
+      "name": "deliver",
+      "type": {
+       "t": "ref",
+       "name": "Deliver"
+      },
+      "optional": true
+     },
+     {
+      "name": "secret",
+      "type": {
+       "t": "string"
+      },
+      "optional": true
+     },
+     {
+      "name": "sleep",
+      "type": {
+       "t": "fn",
+       "params": [
+        {
+         "name": "ms",
+         "type": {
+          "t": "int"
+         }
+        }
+       ],
+       "ret": {
+        "t": "promise",
+        "of": {
+         "t": "void"
+        }
+       }
+      },
+      "optional": true
+     },
+     {
+      "name": "maxDeliveryAttempts",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     },
+     {
+      "name": "resultTtlMs",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "JobView": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "status",
+      "type": {
+       "t": "ref",
+       "name": "JobStatus"
+      }
+     },
+     {
+      "name": "result",
+      "type": {
+       "t": "string"
+      },
+      "optional": true
+     },
+     {
+      "name": "error",
+      "type": {
+       "t": "string"
+      },
+      "optional": true
+     },
+     {
+      "name": "createdAt",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "finishedAt",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "Delivery": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "attempt",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "status",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     },
+     {
+      "name": "error",
+      "type": {
+       "t": "string"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "AbortSignal": {
+   "kind": "external"
+  },
+  "Deliver": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "url",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "body",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "headers",
+      "type": {
+       "t": "record",
+       "k": {
+        "t": "string"
+       },
+       "v": {
+        "t": "string"
+       }
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "status",
+        "type": {
+         "t": "int"
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "JobStatus": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "running",
+     "succeeded",
+     "failed",
+     "cancelled",
+     "expired"
+    ]
+   }
+  }
+ },
+ "throws": [
+  "submit"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type JobStatus = 'running' | 'succeeded' | 'failed' | 'cancelled' | 'expired';\n\nexport type JobView = {\n  id: string;\n  status: JobStatus;\n  result?: string;\n  error?: string;\n  createdAt: number;\n  finishedAt?: number;\n};\n\nexport type Delivery = { attempt: number; status?: number; error?: string };\n\nexport type Deliver = (url: string, body: string, headers: Record<string, string>) => Promise<{ status: number }>;\n\nexport type JobApiOptions = {\n  run: (input: string, signal: AbortSignal) => Promise<string>;\n  now: () => number;\n  newId?: () => string;\n  deliver?: Deliver; // L2\n  secret?: string; // L2\n  sleep?: (ms: number) => Promise<void>; // L2\n  maxDeliveryAttempts?: number; // L2, default 3\n  resultTtlMs?: number; // L3, default Infinity\n};\n\n// L2\nexport function sign(secret: string, timestamp: number, body: string): string {\n  throw new Error('TODO');\n}\n\nexport function verifySignature(\n  secret: string,\n  body: string,\n  headers: Record<string, string>,\n  now: number,\n  toleranceMs?: number,\n): boolean {\n  throw new Error('TODO');\n}\n\nexport class JobApi {\n  constructor(opts: JobApiOptions) {\n    throw new Error('TODO: implement JobApi');\n  }\n\n  // L1 (L2 adds opts.webhookUrl)\n  submit(input: string, opts?: { webhookUrl?: string }): string {\n    throw new Error('TODO');\n  }\n\n  get(id: string): JobView | undefined {\n    throw new Error('TODO');\n  }\n\n  wait(id: string): Promise<JobView> {\n    throw new Error('TODO');\n  }\n\n  // L2\n  deliveries(id: string): Delivery[] {\n    throw new Error('TODO');\n  }\n\n  // L3\n  cancel(id: string): boolean {\n    throw new Error('TODO');\n  }\n\n  sweep(): number {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

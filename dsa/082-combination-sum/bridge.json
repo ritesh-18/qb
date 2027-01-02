@@ -1,0 +1,126 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "082-combination-sum",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "combinationSum": [
+   "L1",
+   "L2"
+  ],
+  "MOD": [
+   "L3"
+  ],
+  "combinationSum4": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "const",
+   "name": "MOD",
+   "user": false
+  },
+  {
+   "kind": "function",
+   "name": "combinationSum",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "candidates",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "target",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "limit",
+     "type": {
+      "t": "int"
+     },
+     "default": "Infinity"
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "array",
+     "of": {
+      "t": "int"
+     }
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "combinationSum4",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "target",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "combinationSum",
+  "combinationSum4"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n/** L3 answers are returned modulo this number. */\nexport const MOD = 1_000_000_007;\n\n// L1: every combination of candidates (each may be reused any number of times) that sums\n// to target. Throws RangeError for a non-positive, non-integer or repeated candidate, or a\n// negative / non-integer target.\n// L2: each combination non-decreasing, the list in lexicographic order, at most `limit`\n// results (the smallest ones), and no time wasted in branches that can't reach the target.\n// Throws RangeError if limit is negative or not an integer (Infinity is allowed).\nexport function combinationSum(candidates: number[], target: number, limit = Infinity): number[][] {\n  throw new Error('TODO');\n}\n\n// L3: the number of ORDERED sequences of nums (reuse allowed) that sum to target, modulo MOD.\nexport function combinationSum4(nums: number[], target: number): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

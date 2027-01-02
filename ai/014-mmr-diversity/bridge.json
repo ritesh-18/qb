@@ -1,0 +1,336 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "014-mmr-diversity",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "cosine": [
+   "L1",
+   "L2"
+  ],
+  "mmr": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "redundancy": [
+   "L2"
+  ],
+  "averageRelevance": [
+   "L2"
+  ],
+  "tuneLambda": [
+   "L2"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "cosine",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "mmr",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "query",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "candidates",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Candidate"
+      }
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "MmrOptions"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "redundancy",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "embeddings",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "double"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "averageRelevance",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "query",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "embeddings",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "tuneLambda",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "query",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "candidates",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Candidate"
+      }
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "TuneOptions"
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "TuneResult"
+   }
+  }
+ ],
+ "types": {
+  "Candidate": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "embedding",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "double"
+       }
+      }
+     },
+     {
+      "name": "source",
+      "type": {
+       "t": "string"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "MmrOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "k",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "lambda",
+      "type": {
+       "t": "double"
+      },
+      "optional": true
+     },
+     {
+      "name": "maxPerSource",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "TuneOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "k",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "lambdas",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "double"
+       }
+      }
+     },
+     {
+      "name": "maxRedundancy",
+      "type": {
+       "t": "double"
+      }
+     }
+    ]
+   }
+  },
+  "TuneResult": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "lambda",
+      "type": {
+       "t": "double"
+      }
+     },
+     {
+      "name": "ids",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "relevance",
+      "type": {
+       "t": "double"
+      }
+     },
+     {
+      "name": "redundancy",
+      "type": {
+       "t": "double"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "cosine",
+  "mmr",
+  "tuneLambda"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Candidate = { id: string; embedding: number[]; source?: string };\nexport type MmrOptions = {\n  k: number;\n  lambda?: number; // default 0.5\n  maxPerSource?: number; // L3\n};\nexport type TuneOptions = { k: number; lambdas: number[]; maxRedundancy: number };\nexport type TuneResult = { lambda: number; ids: string[]; relevance: number; redundancy: number };\n\n// L1\nexport function cosine(a: number[], b: number[]): number {\n  throw new Error('TODO');\n}\n\n// L1 (the maxPerSource option is L3)\nexport function mmr(query: number[], candidates: Candidate[], opts: MmrOptions): string[] {\n  throw new Error('TODO');\n}\n\n// L2\nexport function redundancy(embeddings: number[][]): number {\n  throw new Error('TODO');\n}\n\nexport function averageRelevance(query: number[], embeddings: number[][]): number {\n  throw new Error('TODO');\n}\n\nexport function tuneLambda(query: number[], candidates: Candidate[], opts: TuneOptions): TuneResult {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

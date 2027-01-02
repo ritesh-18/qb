@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "026-largest-rectangle-histogram",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "largestRectangleArea": [
+   "L1",
+   "L2"
+  ],
+  "maximalRectangle": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "largestRectangleArea",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "heights",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "long"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "maximalRectangle",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "grid",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "maximalRectangle"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1 and L2: area of the largest rectangle in the histogram. Bars have width 1.\nexport function largestRectangleArea(heights: number[]): number {\n  throw new Error('TODO');\n}\n\n// L3: area of the largest rectangle containing only 1s in a 0/1 grid.\nexport function maximalRectangle(grid: number[][]): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

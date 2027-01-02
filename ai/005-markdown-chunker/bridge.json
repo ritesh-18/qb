@@ -1,0 +1,347 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "005-markdown-chunker",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "splitByHeadings": [
+   "L1"
+  ],
+  "splitContent": [
+   "L2"
+  ],
+  "chunkMarkdown": [
+   "L2"
+  ],
+  "slugify": [
+   "L3"
+  ],
+  "buildIndex": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "splitByHeadings",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "md",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "Section"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "splitContent",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "content",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "maxChars",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "chunkMarkdown",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "md",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "maxChars",
+        "type": {
+         "t": "int"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "MdChunk"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "slugify",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "buildIndex",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "md",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "maxChars",
+        "type": {
+         "t": "int"
+        }
+       },
+       {
+        "name": "title",
+        "type": {
+         "t": "string"
+        },
+        "optional": true
+       },
+       {
+        "name": "url",
+        "type": {
+         "t": "string"
+        },
+        "optional": true
+       }
+      ]
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "MarkdownIndex"
+   }
+  }
+ ],
+ "types": {
+  "Section": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "heading",
+      "type": {
+       "t": "nullable",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "level",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "path",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "content",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  },
+  "MdChunk": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "heading",
+      "type": {
+       "t": "nullable",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "level",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "path",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "part",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "totalParts",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  },
+  "MarkdownIndex": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "title",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "toc",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "TocEntry"
+       }
+      }
+     },
+     {
+      "name": "chunks",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "RichChunk"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "TocEntry": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "level",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "anchor",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  },
+  "RichChunk": {
+   "kind": "alias",
+   "type": {
+    "t": "unknown",
+    "ts": "MdChunk & { anchor: string; link: string; breadcrumb: string; embedText: string "
+   }
+  }
+ },
+ "throws": [
+  "chunkMarkdown"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Section = {\n  heading: string | null; // null for text before the first heading\n  level: number; // 1-6, or 0 for the preamble\n  path: string[]; // heading texts from the top level down to this one\n  content: string;\n};\n\nexport type MdChunk = {\n  heading: string | null;\n  level: number;\n  path: string[];\n  text: string;\n  part: number; // 1-based\n  totalParts: number;\n};\n\nexport type TocEntry = { level: number; text: string; anchor: string };\n\nexport type RichChunk = MdChunk & { anchor: string; link: string; breadcrumb: string; embedText: string };\n\nexport type MarkdownIndex = { title: string; toc: TocEntry[]; chunks: RichChunk[] };\n\n// L1\nexport function splitByHeadings(md: string): Section[] {\n  throw new Error('TODO');\n}\n\n// L2\nexport function splitContent(content: string, maxChars: number): string[] {\n  throw new Error('TODO');\n}\n\nexport function chunkMarkdown(md: string, opts: { maxChars: number }): MdChunk[] {\n  throw new Error('TODO');\n}\n\n// L3\nexport function slugify(text: string): string {\n  throw new Error('TODO');\n}\n\nexport function buildIndex(md: string, opts: { maxChars: number; title?: string; url?: string }): MarkdownIndex {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

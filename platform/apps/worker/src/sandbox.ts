@@ -1,6 +1,6 @@
 import Docker from 'dockerode';
 import { PassThrough } from 'node:stream';
-import type { FileMap, RunMode, SubmissionResult } from '@qbank/shared';
+import type { BridgeConfig, FileMap, Language, RunMode, SubmissionResult } from '@qbank/shared';
 import { config } from './config.js';
 
 const MARK = '@@QB_RESULT@@';
@@ -12,10 +12,12 @@ export const docker = new Docker(config.dockerSocket ? { socketPath: config.dock
 export interface SandboxInput {
   questionId: string;
   mode: RunMode;
+  language?: Language; // default 'ts'
   files: FileMap;
-  tests?: FileMap; // community questions only
-  checks?: FileMap;
+  tests?: FileMap; // the question's tests (the API sends them with every run)
+  checks?: FileMap; // hidden checks, check mode only
   level?: string | null; // run only "L1 · …" (etc.) tests
+  bridge?: BridgeConfig | null; // the question's bridge.json, for non-TS languages
 }
 
 function failure(status: 'error' | 'timeout', message: string, durationMs: number, stdout = ''): SubmissionResult {
@@ -29,7 +31,12 @@ function failure(status: 'error' | 'timeout', message: string, durationMs: numbe
  */
 export async function runInSandbox(input: SandboxInput, signal?: AbortSignal): Promise<SubmissionResult> {
   const started = Date.now();
-  const mem = config.memoryMb * 1024 * 1024;
+  // Python / Java / C++ run through the language bridge (compile step + a second process): more time and memory.
+  const lang = input.language ?? 'ts';
+  const bridged = lang === 'python' || lang === 'java' || lang === 'cpp';
+  const timeoutMs = bridged ? config.timeoutMs * 3 : config.timeoutMs;
+  const memoryMb = lang === 'java' ? Math.max(config.memoryMb, 1280) : bridged ? Math.max(config.memoryMb, 1024) : config.memoryMb;
+  const mem = memoryMb * 1024 * 1024;
   const container = await docker.createContainer({
     Image: config.image,
     // Payload as base64 argv chunks (<= 100 KB each; Linux caps one argument at 128 KB).
@@ -47,7 +54,8 @@ export async function runInSandbox(input: SandboxInput, signal?: AbortSignal): P
       NanoCpus: Math.round(config.cpus * 1e9),
       PidsLimit: config.pids,
       ReadonlyRootfs: true,
-      Tmpfs: { '/work': 'rw,size=64m,mode=1777', '/tmp': 'rw,size=64m,mode=1777' },
+      // /work allows exec: compiled C++ submissions run from there (inside gVisor). /tmp stays noexec.
+      Tmpfs: { '/work': 'rw,exec,size=96m,mode=1777', '/tmp': 'rw,size=64m,mode=1777' },
       CapDrop: ['ALL'],
       SecurityOpt: ['no-new-privileges'],
       Ulimits: [{ Name: 'nofile', Soft: 512, Hard: 512 }],
@@ -60,7 +68,7 @@ export async function runInSandbox(input: SandboxInput, signal?: AbortSignal): P
   const timer = setTimeout(() => {
     timedOut = true;
     container.kill().catch(() => {});
-  }, config.timeoutMs);
+  }, timeoutMs);
   const onAbort = () => container.kill().catch(() => {});
   signal?.addEventListener('abort', onAbort);
 
@@ -84,7 +92,7 @@ export async function runInSandbox(input: SandboxInput, signal?: AbortSignal): P
     const durationMs = Date.now() - started;
 
     if (timedOut) {
-      return failure('timeout', `Time limit exceeded (${Math.round(config.timeoutMs / 1000)} s). Look for an infinite loop or a promise that never settles.`, durationMs, tail(output));
+      return failure('timeout', `Time limit exceeded (${Math.round(timeoutMs / 1000)} s). Look for an infinite loop or a promise that never settles.`, durationMs, tail(output));
     }
     const info = await container.inspect().catch(() => null);
     if (info?.State?.OOMKilled) {
@@ -115,7 +123,7 @@ function tail(s: string): string {
 }
 
 /** Removes sandbox containers left behind by a crash (older than the timeout + margin). */
-export async function cleanupStale(maxAgeMs = config.timeoutMs + 60_000): Promise<number> {
+export async function cleanupStale(maxAgeMs = config.timeoutMs * 3 + 60_000): Promise<number> {
   const list = await docker.listContainers({ all: true, filters: { label: [`${SANDBOX_LABEL}=true`] } });
   const now = Date.now() / 1000;
   let removed = 0;

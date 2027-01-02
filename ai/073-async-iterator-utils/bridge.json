@@ -1,0 +1,395 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "073-async-iterator-utils",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "map": [
+   "L1"
+  ],
+  "filter": [
+   "L1"
+  ],
+  "take": [
+   "L1",
+   "L2"
+  ],
+  "toArray": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "merge": [
+   "L2"
+  ],
+  "tee": [
+   "L2"
+  ],
+  "TimeoutError": [
+   "L3"
+  ],
+  "AbortError": [
+   "L3"
+  ],
+  "withTimeout": [
+   "L3"
+  ],
+  "withAbort": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "TimeoutError",
+   "user": false,
+   "role": "object",
+   "extends": "Error",
+   "ctor": {
+    "params": [
+     {
+      "name": "ms",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "ms",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "methods": []
+  },
+  {
+   "kind": "class",
+   "name": "AbortError",
+   "user": false,
+   "role": "object",
+   "extends": "Error",
+   "ctor": {
+    "params": []
+   },
+   "fields": [],
+   "methods": []
+  },
+  {
+   "kind": "function",
+   "name": "map",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "src",
+     "type": {
+      "t": "iter",
+      "of": {
+       "t": "unknown"
+      }
+     }
+    },
+    {
+     "name": "fn",
+     "type": {
+      "t": "fn",
+      "params": [
+       {
+        "name": "item",
+        "type": {
+         "t": "unknown"
+        }
+       },
+       {
+        "name": "index",
+        "type": {
+         "t": "int"
+        }
+       }
+      ],
+      "ret": {
+       "t": "union",
+       "of": [
+        {
+         "t": "unknown"
+        },
+        {
+         "t": "promise",
+         "of": {
+          "t": "unknown"
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "gen",
+    "of": {
+     "t": "unknown"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "filter",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "src",
+     "type": {
+      "t": "iter",
+      "of": {
+       "t": "unknown"
+      }
+     }
+    },
+    {
+     "name": "pred",
+     "type": {
+      "t": "fn",
+      "params": [
+       {
+        "name": "item",
+        "type": {
+         "t": "unknown"
+        }
+       },
+       {
+        "name": "index",
+        "type": {
+         "t": "int"
+        }
+       }
+      ],
+      "ret": {
+       "t": "union",
+       "of": [
+        {
+         "t": "bool"
+        },
+        {
+         "t": "promise",
+         "of": {
+          "t": "bool"
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "gen",
+    "of": {
+     "t": "unknown"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "take",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "src",
+     "type": {
+      "t": "iter",
+      "of": {
+       "t": "unknown"
+      }
+     }
+    },
+    {
+     "name": "n",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "gen",
+    "of": {
+     "t": "unknown"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "toArray",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "src",
+     "type": {
+      "t": "iter",
+      "of": {
+       "t": "unknown"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "promise",
+    "of": {
+     "t": "array",
+     "of": {
+      "t": "unknown",
+      "runtime": [
+       "int",
+       "str"
+      ]
+     }
+    }
+   },
+   "async": true
+  },
+  {
+   "kind": "function",
+   "name": "merge",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "sources",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "iter",
+       "of": {
+        "t": "unknown"
+       }
+      }
+     },
+     "rest": true
+    }
+   ],
+   "ret": {
+    "t": "gen",
+    "of": {
+     "t": "unknown"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "tee",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "src",
+     "type": {
+      "t": "iter",
+      "of": {
+       "t": "unknown"
+      }
+     }
+    },
+    {
+     "name": "n",
+     "type": {
+      "t": "int"
+     },
+     "default": "2"
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "iter",
+     "of": {
+      "t": "unknown"
+     }
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "withTimeout",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "src",
+     "type": {
+      "t": "iter",
+      "of": {
+       "t": "unknown"
+      }
+     }
+    },
+    {
+     "name": "ms",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "gen",
+    "of": {
+     "t": "unknown"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "withAbort",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "src",
+     "type": {
+      "t": "iter",
+      "of": {
+       "t": "unknown"
+      }
+     }
+    },
+    {
+     "name": "signal",
+     "type": {
+      "t": "ref",
+      "name": "AbortSignal"
+     }
+    }
+   ],
+   "ret": {
+    "t": "gen",
+    "of": {
+     "t": "unknown"
+    }
+   }
+  }
+ ],
+ "types": {
+  "AbortSignal": {
+   "kind": "external"
+  }
+ },
+ "throws": [
+  "from",
+  "take",
+  "tee",
+  "withTimeout"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport class TimeoutError extends Error {\n  constructor(public readonly ms: number) {\n    super(`no chunk within ${ms}ms`);\n    this.name = 'TimeoutError';\n  }\n}\n\nexport class AbortError extends Error {\n  constructor() {\n    super('stream aborted');\n    this.name = 'AbortError';\n  }\n}\n\n// ---------- L1 ----------\n\nexport function map<T, U>(\n  src: AsyncIterable<T>,\n  fn: (item: T, index: number) => U | Promise<U>,\n): AsyncGenerator<U> {\n  throw new Error('TODO');\n}\n\nexport function filter<T>(\n  src: AsyncIterable<T>,\n  pred: (item: T, index: number) => boolean | Promise<boolean>,\n): AsyncGenerator<T> {\n  throw new Error('TODO');\n}\n\nexport function take<T>(src: AsyncIterable<T>, n: number): AsyncGenerator<T> {\n  throw new Error('TODO');\n}\n\nexport async function toArray<T>(src: AsyncIterable<T>): Promise<T[]> {\n  throw new Error('TODO');\n}\n\n// ---------- L2 ----------\n\nexport function merge<T>(...sources: AsyncIterable<T>[]): AsyncGenerator<T> {\n  throw new Error('TODO');\n}\n\nexport function tee<T>(src: AsyncIterable<T>, n = 2): AsyncIterable<T>[] {\n  throw new Error('TODO');\n}\n\n// ---------- L3 ----------\n\nexport function withTimeout<T>(src: AsyncIterable<T>, ms: number): AsyncGenerator<T> {\n  throw new Error('TODO');\n}\n\nexport function withAbort<T>(src: AsyncIterable<T>, signal: AbortSignal): AsyncGenerator<T> {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

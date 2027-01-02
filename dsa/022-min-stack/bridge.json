@@ -1,0 +1,174 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "022-min-stack",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "MinStack": [
+   "L1",
+   "L2"
+  ],
+  "MinQueue": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "MinStack",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": []
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "push",
+     "mutates": true,
+     "params": [
+      {
+       "name": "x",
+       "type": {
+        "t": "long"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "pop",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "long"
+     }
+    },
+    {
+     "name": "top",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "getMin",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "long"
+     }
+    },
+    {
+     "name": "size",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "class",
+   "name": "MinQueue",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": []
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "enqueue",
+     "mutates": true,
+     "params": [
+      {
+       "name": "x",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "dequeue",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "front",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "getMin",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "size",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {},
+ "throws": [
+  "dequeue",
+  "front",
+  "getMin",
+  "pop",
+  "top"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1 and L2: every method O(1). pop, top and getMin throw RangeError when empty.\nexport class MinStack {\n  push(x: number): void {\n    throw new Error('TODO');\n  }\n\n  pop(): number {\n    throw new Error('TODO');\n  }\n\n  top(): number {\n    throw new Error('TODO');\n  }\n\n  getMin(): number {\n    throw new Error('TODO');\n  }\n\n  get size(): number {\n    throw new Error('TODO');\n  }\n}\n\n// L3: a FIFO queue with getMin, all operations amortised O(1).\nexport class MinQueue {\n  enqueue(x: number): void {\n    throw new Error('TODO');\n  }\n\n  dequeue(): number {\n    throw new Error('TODO');\n  }\n\n  front(): number {\n    throw new Error('TODO');\n  }\n\n  getMin(): number {\n    throw new Error('TODO');\n  }\n\n  get size(): number {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

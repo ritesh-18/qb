@@ -1,0 +1,676 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "051-eval-regression-runner",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "runCheck": [
+   "L1"
+  ],
+  "runSuite": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "toBaseline": [
+   "L2"
+  ],
+  "compareToBaseline": [
+   "L2",
+   "L3"
+  ],
+  "runRepeated": [
+   "L3"
+  ],
+  "renderMarkdownReport": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "runCheck",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "check",
+     "type": {
+      "t": "ref",
+      "name": "Check"
+     }
+    },
+    {
+     "name": "output",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "nullable",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "runSuite",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "system",
+     "type": {
+      "t": "ref",
+      "name": "System"
+     }
+    },
+    {
+     "name": "cases",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "TestCase"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "promise",
+    "of": {
+     "t": "ref",
+     "name": "SuiteResult"
+    }
+   },
+   "async": true
+  },
+  {
+   "kind": "function",
+   "name": "toBaseline",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "result",
+     "type": {
+      "t": "ref",
+      "name": "SuiteResult"
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "Baseline"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "compareToBaseline",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "baseline",
+     "type": {
+      "t": "ref",
+      "name": "Baseline"
+     }
+    },
+    {
+     "name": "current",
+     "type": {
+      "t": "ref",
+      "name": "SuiteResult"
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "CompareOptions"
+     },
+     "default": "{}"
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "Comparison"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "runRepeated",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "system",
+     "type": {
+      "t": "ref",
+      "name": "System"
+     }
+    },
+    {
+     "name": "cases",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "TestCase"
+      }
+     }
+    },
+    {
+     "name": "runs",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "promise",
+    "of": {
+     "t": "ref",
+     "name": "RepeatedResult"
+    }
+   },
+   "async": true
+  },
+  {
+   "kind": "function",
+   "name": "renderMarkdownReport",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "input",
+     "type": {
+      "t": "ref",
+      "name": "ReportInput"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  }
+ ],
+ "types": {
+  "Check": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "type",
+        "type": {
+         "t": "literal",
+         "values": [
+          "contains"
+         ]
+        }
+       },
+       {
+        "name": "value",
+        "type": {
+         "t": "string"
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "type",
+        "type": {
+         "t": "literal",
+         "values": [
+          "notContains"
+         ]
+        }
+       },
+       {
+        "name": "value",
+        "type": {
+         "t": "string"
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "type",
+        "type": {
+         "t": "literal",
+         "values": [
+          "equals"
+         ]
+        }
+       },
+       {
+        "name": "value",
+        "type": {
+         "t": "string"
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "type",
+        "type": {
+         "t": "literal",
+         "values": [
+          "regex"
+         ]
+        }
+       },
+       {
+        "name": "pattern",
+        "type": {
+         "t": "string"
+        }
+       },
+       {
+        "name": "flags",
+        "type": {
+         "t": "string"
+        },
+        "optional": true
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "type",
+        "type": {
+         "t": "literal",
+         "values": [
+          "maxLength"
+         ]
+        }
+       },
+       {
+        "name": "value",
+        "type": {
+         "t": "int"
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "type",
+        "type": {
+         "t": "literal",
+         "values": [
+          "json"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "System": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "input",
+      "type": {
+       "t": "string"
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "string"
+     }
+    }
+   }
+  },
+  "TestCase": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "id",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "input",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "checks",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Check"
+      }
+     }
+    }
+   ]
+  },
+  "SuiteResult": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "results",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "CaseResult"
+      }
+     }
+    },
+    {
+     "name": "passed",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "failed",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "passRate",
+     "type": {
+      "t": "double"
+     }
+    }
+   ]
+  },
+  "Baseline": {
+   "kind": "alias",
+   "type": {
+    "t": "record",
+    "k": {
+     "t": "string"
+    },
+    "v": {
+     "t": "bool"
+    }
+   }
+  },
+  "CompareOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "maxRegressions",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "maxPassRateDrop",
+     "type": {
+      "t": "double"
+     },
+     "optional": true
+    },
+    {
+     "name": "flaky",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     },
+     "optional": true
+    }
+   ]
+  },
+  "Comparison": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "regressions",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "flakyRegressions",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "fixes",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "newCases",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "removedCases",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "baselinePassRate",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "currentPassRate",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "passRateDelta",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "ok",
+     "type": {
+      "t": "bool"
+     }
+    }
+   ]
+  },
+  "RepeatedResult": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "runs",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "cases",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "RepeatedCase"
+      }
+     }
+    },
+    {
+     "name": "flaky",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ]
+  },
+  "ReportInput": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "current",
+     "type": {
+      "t": "ref",
+      "name": "SuiteResult"
+     }
+    },
+    {
+     "name": "comparison",
+     "type": {
+      "t": "ref",
+      "name": "Comparison"
+     },
+     "optional": true
+    },
+    {
+     "name": "repeated",
+     "type": {
+      "t": "ref",
+      "name": "RepeatedResult"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "CaseResult": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "id",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "passed",
+     "type": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "output",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "failures",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "error",
+     "type": {
+      "t": "string"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "RepeatedCase": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "id",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "passes",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "runs",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "status",
+     "type": {
+      "t": "literal",
+      "values": [
+       "pass",
+       "fail",
+       "flaky"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "throws": [],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type System = (input: string) => Promise<string>;\n\nexport type Check =\n  | { type: 'contains'; value: string }\n  | { type: 'notContains'; value: string }\n  | { type: 'equals'; value: string }\n  | { type: 'regex'; pattern: string; flags?: string }\n  | { type: 'maxLength'; value: number }\n  | { type: 'json' };\n\nexport interface TestCase {\n  id: string;\n  input: string;\n  checks: Check[];\n}\n\nexport interface CaseResult {\n  id: string;\n  passed: boolean;\n  output: string;\n  failures: string[];\n  error?: string;\n}\n\nexport interface SuiteResult {\n  results: CaseResult[];\n  passed: number;\n  failed: number;\n  passRate: number;\n}\n\nexport type Baseline = Record<string, boolean>;\n\nexport interface CompareOptions {\n  maxRegressions?: number;\n  maxPassRateDrop?: number;\n  /** L3: ids known to be flaky; their regressions are reported but don't fail the gate. */\n  flaky?: string[];\n}\n\nexport interface Comparison {\n  regressions: string[];\n  flakyRegressions: string[];\n  fixes: string[];\n  newCases: string[];\n  removedCases: string[];\n  baselinePassRate: number;\n  currentPassRate: number;\n  passRateDelta: number;\n  ok: boolean;\n}\n\nexport interface RepeatedCase {\n  id: string;\n  passes: number;\n  runs: number;\n  status: 'pass' | 'fail' | 'flaky';\n}\n\nexport interface RepeatedResult {\n  runs: number;\n  cases: RepeatedCase[];\n  flaky: string[];\n}\n\nexport interface ReportInput {\n  current: SuiteResult;\n  comparison?: Comparison;\n  repeated?: RepeatedResult;\n}\n\n// L1\nexport function runCheck(check: Check, output: string): string | null {\n  throw new Error('TODO');\n}\n\nexport async function runSuite(system: System, cases: TestCase[]): Promise<SuiteResult> {\n  throw new Error('TODO');\n}\n\n// L2\nexport function toBaseline(result: SuiteResult): Baseline {\n  throw new Error('TODO');\n}\n\nexport function compareToBaseline(baseline: Baseline, current: SuiteResult, opts: CompareOptions = {}): Comparison {\n  throw new Error('TODO');\n}\n\n// L3\nexport async function runRepeated(system: System, cases: TestCase[], runs: number): Promise<RepeatedResult> {\n  throw new Error('TODO');\n}\n\nexport function renderMarkdownReport(input: ReportInput): string {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

@@ -1,0 +1,104 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "021-valid-parentheses",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "isValid": [
+   "L1",
+   "L2"
+  ],
+  "firstError": [
+   "L2"
+  ],
+  "minRemoveToMakeValid": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "isValid",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "s",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "bool"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "firstError",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "s",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "minRemoveToMakeValid",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "s",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  }
+ ],
+ "types": {},
+ "throws": [],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1: s contains only the characters ()[]{}.\nexport function isValid(s: string): boolean {\n  throw new Error('TODO');\n}\n\n// L2: index of the first error, or -1 if balanced. Ignores non-bracket characters.\nexport function firstError(s: string): number {\n  throw new Error('TODO');\n}\n\n// L3: remove the fewest '(' or ')' characters so the result is balanced.\nexport function minRemoveToMakeValid(s: string): string {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

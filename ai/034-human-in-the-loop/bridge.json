@@ -1,0 +1,570 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "034-human-in-the-loop",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2"
+   ]
+  }
+ },
+ "levels": {
+  "ApprovalWorkflow": [
+   "L1",
+   "L2"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "ApprovalWorkflow",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "WorkflowOptions"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "start",
+     "mutates": true,
+     "params": [
+      {
+       "name": "threadId",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "input",
+       "type": {
+        "t": "unknown",
+        "runtime": [
+         "obj"
+        ]
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "ref",
+       "name": "RunResult"
+      }
+     },
+     "async": true
+    },
+    {
+     "name": "resume",
+     "mutates": true,
+     "params": [
+      {
+       "name": "threadId",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "decision",
+       "type": {
+        "t": "ref",
+        "name": "Decision"
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "ref",
+       "name": "RunResult"
+      }
+     },
+     "async": true
+    },
+    {
+     "name": "getPending",
+     "mutates": true,
+     "params": [
+      {
+       "name": "threadId",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "nullable",
+      "of": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "node",
+         "type": {
+          "t": "string"
+         }
+        },
+        {
+         "name": "state",
+         "type": {
+          "t": "unknown",
+          "runtime": [
+           "obj"
+          ]
+         }
+        },
+        {
+         "name": "since",
+         "type": {
+          "t": "long"
+         }
+        }
+       ]
+      },
+      "undef": true
+     }
+    },
+    {
+     "name": "expireStale",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     "async": true
+    },
+    {
+     "name": "audit",
+     "mutates": true,
+     "params": [
+      {
+       "name": "threadId",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "AuditEntry"
+      }
+     }
+    }
+   ],
+   "generic": [
+    "S"
+   ]
+  }
+ ],
+ "types": {
+  "WorkflowOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "nodes",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "NodeSpec"
+       }
+      }
+     },
+     {
+      "name": "interruptBefore",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      },
+      "optional": true
+     },
+     {
+      "name": "onReject",
+      "type": {
+       "t": "ref",
+       "name": "NodeSpec"
+      },
+      "optional": true
+     },
+     {
+      "name": "now",
+      "type": {
+       "t": "fn",
+       "params": [],
+       "ret": {
+        "t": "int"
+       }
+      },
+      "optional": true
+     },
+     {
+      "name": "timeoutMs",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "RunResult": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "status",
+        "type": {
+         "t": "literal",
+         "values": [
+          "done"
+         ]
+        }
+       },
+       {
+        "name": "state",
+        "type": {
+         "t": "unknown",
+         "runtime": [
+          "obj"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "status",
+        "type": {
+         "t": "literal",
+         "values": [
+          "interrupted"
+         ]
+        }
+       },
+       {
+        "name": "state",
+        "type": {
+         "t": "unknown",
+         "runtime": [
+          "obj"
+         ]
+        }
+       },
+       {
+        "name": "node",
+        "type": {
+         "t": "string"
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "status",
+        "type": {
+         "t": "literal",
+         "values": [
+          "rejected"
+         ]
+        }
+       },
+       {
+        "name": "state",
+        "type": {
+         "t": "unknown",
+         "runtime": [
+          "obj"
+         ]
+        }
+       },
+       {
+        "name": "node",
+        "type": {
+         "t": "string"
+        }
+       },
+       {
+        "name": "reason",
+        "type": {
+         "t": "string"
+        },
+        "optional": true
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "status",
+        "type": {
+         "t": "literal",
+         "values": [
+          "expired"
+         ]
+        }
+       },
+       {
+        "name": "state",
+        "type": {
+         "t": "unknown",
+         "runtime": [
+          "obj"
+         ]
+        }
+       },
+       {
+        "name": "node",
+        "type": {
+         "t": "string"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "Decision": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "type",
+        "type": {
+         "t": "literal",
+         "values": [
+          "approve"
+         ]
+        }
+       },
+       {
+        "name": "actor",
+        "type": {
+         "t": "string"
+        },
+        "optional": true
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "type",
+        "type": {
+         "t": "literal",
+         "values": [
+          "edit"
+         ]
+        }
+       },
+       {
+        "name": "patch",
+        "type": {
+         "t": "ref",
+         "name": "Partial"
+        }
+       },
+       {
+        "name": "actor",
+        "type": {
+         "t": "string"
+        },
+        "optional": true
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "type",
+        "type": {
+         "t": "literal",
+         "values": [
+          "reject"
+         ]
+        }
+       },
+       {
+        "name": "reason",
+        "type": {
+         "t": "string"
+        },
+        "optional": true
+       },
+       {
+        "name": "actor",
+        "type": {
+         "t": "string"
+        },
+        "optional": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "AuditEntry": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "at",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "threadId",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "node",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "action",
+      "type": {
+       "t": "ref",
+       "name": "AuditAction"
+      }
+     },
+     {
+      "name": "actor",
+      "type": {
+       "t": "string"
+      },
+      "optional": true
+     },
+     {
+      "name": "reason",
+      "type": {
+       "t": "string"
+      },
+      "optional": true
+     },
+     {
+      "name": "patch",
+      "type": {
+       "t": "unknown",
+       "runtime": [
+        "obj"
+       ]
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "NodeSpec": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "name",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "run",
+      "type": {
+       "t": "fn",
+       "params": [
+        {
+         "name": "state",
+         "type": {
+          "t": "unknown"
+         }
+        }
+       ],
+       "ret": {
+        "t": "union",
+        "of": [
+         {
+          "t": "ref",
+          "name": "Partial"
+         },
+         {
+          "t": "promise",
+          "of": {
+           "t": "ref",
+           "name": "Partial"
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  "Partial": {
+   "kind": "external"
+  },
+  "AuditAction": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "interrupt",
+     "approve",
+     "edit",
+     "reject",
+     "expire"
+    ]
+   }
+  }
+ },
+ "throws": [
+  "constructor"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type NodeSpec<S> = {\n  name: string;\n  run: (state: S) => Partial<S> | Promise<Partial<S>>;\n};\n\nexport type Decision<S> =\n  | { type: 'approve'; actor?: string }\n  | { type: 'edit'; patch: Partial<S>; actor?: string } // L2\n  | { type: 'reject'; reason?: string; actor?: string }; // L2\n\nexport type RunResult<S> =\n  | { status: 'done'; state: S }\n  | { status: 'interrupted'; state: S; node: string }\n  | { status: 'rejected'; state: S; node: string; reason?: string } // L2\n  | { status: 'expired'; state: S; node: string }; // L3\n\nexport type AuditAction = 'interrupt' | 'approve' | 'edit' | 'reject' | 'expire';\n\n// L3\nexport type AuditEntry = {\n  at: number;\n  threadId: string;\n  node: string;\n  action: AuditAction;\n  actor?: string;\n  reason?: string;\n  patch?: unknown;\n};\n\nexport type WorkflowOptions<S> = {\n  nodes: NodeSpec<S>[];\n  interruptBefore?: string[];\n  onReject?: NodeSpec<S>; // L2\n  now?: () => number; // L3, default Date.now\n  timeoutMs?: number; // L3\n};\n\nexport class ApprovalWorkflow<S extends object> {\n  constructor(opts: WorkflowOptions<S>) {\n    throw new Error('TODO');\n  }\n\n  async start(threadId: string, input: S): Promise<RunResult<S>> {\n    throw new Error('TODO');\n  }\n\n  async resume(threadId: string, decision: Decision<S>): Promise<RunResult<S>> {\n    throw new Error('TODO');\n  }\n\n  getPending(threadId: string): { node: string; state: S; since: number } | undefined {\n    throw new Error('TODO');\n  }\n\n  // L3\n  async expireStale(): Promise<string[]> {\n    throw new Error('TODO');\n  }\n\n  // L3\n  audit(threadId: string): AuditEntry[] {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

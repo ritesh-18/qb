@@ -1,0 +1,221 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "049-merge-k-sorted-lists",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2"
+   ],
+   "unsupported": {
+    "mergeSortedStreams": "it is a generator"
+   },
+   "note": "L3 is TypeScript/JavaScript-only in Java for now (mergeSortedStreams: it is a generator)."
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2"
+   ],
+   "unsupported": {
+    "mergeSortedStreams": "it is a generator"
+   },
+   "note": "L3 is TypeScript/JavaScript-only in C++ for now (mergeSortedStreams: it is a generator)."
+  }
+ },
+ "levels": {
+  "fromArray": [
+   "L1",
+   "L2"
+  ],
+  "toArray": [
+   "L1",
+   "L2"
+  ],
+  "mergeKLists": [
+   "L1",
+   "L2"
+  ],
+  "ListNode": [
+   "L2"
+  ],
+  "mergeSortedStreams": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "ListNode",
+   "user": false,
+   "role": "node",
+   "ctor": {
+    "params": [
+     {
+      "name": "val",
+      "type": {
+       "t": "int"
+      },
+      "default": "0"
+     },
+     {
+      "name": "next",
+      "type": {
+       "t": "nullable",
+       "of": {
+        "t": "ref",
+        "name": "ListNode"
+       }
+      },
+      "default": "null"
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "val",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "next",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "ListNode"
+      }
+     }
+    }
+   ],
+   "methods": []
+  },
+  {
+   "kind": "function",
+   "name": "fromArray",
+   "user": false,
+   "mutates": false,
+   "params": [
+    {
+     "name": "values",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "nullable",
+    "of": {
+     "t": "ref",
+     "name": "ListNode"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "toArray",
+   "user": false,
+   "mutates": false,
+   "params": [
+    {
+     "name": "head",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "ListNode"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "int"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "mergeKLists",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "lists",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "nullable",
+       "of": {
+        "t": "ref",
+        "name": "ListNode"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "nullable",
+    "of": {
+     "t": "ref",
+     "name": "ListNode"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "mergeSortedStreams",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "streams",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "iter",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "gen",
+    "of": {
+     "t": "int"
+    }
+   },
+   "generator": true
+  }
+ ],
+ "types": {
+  "ListNode": {
+   "kind": "class"
+  }
+ },
+ "throws": [],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// ---- Given: linked-list helpers (finished code, shared with the tests) ----\n\nexport class ListNode {\n  val: number;\n  next: ListNode | null;\n  constructor(val = 0, next: ListNode | null = null) {\n    this.val = val;\n    this.next = next;\n  }\n}\n\n/** Builds a list from an array. Returns null for []. */\nexport function fromArray(values: number[]): ListNode | null {\n  const dummy = new ListNode();\n  let tail = dummy;\n  for (const v of values) {\n    tail.next = new ListNode(v);\n    tail = tail.next;\n  }\n  return dummy.next;\n}\n\n/** Converts a list back to an array. Throws if the list has more than 10,000,000 nodes (or a cycle). */\nexport function toArray(head: ListNode | null): number[] {\n  const out: number[] = [];\n  for (let n = head; n; n = n.next) {\n    if (out.length >= 10_000_000) throw new Error('toArray: list too long or has a cycle');\n    out.push(n.val);\n  }\n  return out;\n}\n\n// ---- Your code ----\n\n/**\n * L1 + L2: merge k sorted lists into one sorted list by relinking the existing nodes.\n * L2: O(N log k) time, where N is the total number of nodes.\n */\nexport function mergeKLists(lists: (ListNode | null)[]): ListNode | null {\n  throw new Error('TODO');\n}\n\n/** L3: lazily merge k sorted (possibly infinite) iterables into one sorted stream. */\nexport function* mergeSortedStreams(streams: Iterable<number>[]): Generator<number> {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

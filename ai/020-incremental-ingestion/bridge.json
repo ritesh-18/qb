@@ -1,0 +1,466 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "020-incremental-ingestion",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "sha256": [
+   "L1"
+  ],
+  "chunkText": [
+   "L1"
+  ],
+  "Ingestor": [
+   "L1",
+   "L2",
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "sha256",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "chunkText",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "size",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "class",
+   "name": "Ingestor",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "IngestorOptions"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "activeModel",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "diff",
+     "mutates": false,
+     "params": [
+      {
+       "name": "docs",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "ref",
+         "name": "SourceDoc"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Diff"
+     }
+    },
+    {
+     "name": "chunks",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "StoredChunk"
+      }
+     }
+    },
+    {
+     "name": "sync",
+     "mutates": false,
+     "params": [
+      {
+       "name": "docs",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "ref",
+         "name": "SourceDoc"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "ref",
+       "name": "SyncReport"
+      }
+     },
+     "async": true
+    },
+    {
+     "name": "startMigration",
+     "mutates": true,
+     "params": [
+      {
+       "name": "embedder",
+       "type": {
+        "t": "ref",
+        "name": "Embedder"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "migrationStatus",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "MigrationStatus"
+      }
+     }
+    },
+    {
+     "name": "migrateStep",
+     "mutates": true,
+     "params": [
+      {
+       "name": "maxChunks",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "migrated",
+         "type": {
+          "t": "int"
+         }
+        },
+        {
+         "name": "remaining",
+         "type": {
+          "t": "int"
+         }
+        }
+       ]
+      }
+     },
+     "async": true
+    },
+    {
+     "name": "cutover",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "void"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "IngestorOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "embedder",
+      "type": {
+       "t": "ref",
+       "name": "Embedder"
+      }
+     },
+     {
+      "name": "chunkSize",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     },
+     {
+      "name": "maxBatch",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "SourceDoc": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  },
+  "Diff": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "added",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "changed",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "deleted",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "unchanged",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "StoredChunk": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "docId",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "hash",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "vector",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     },
+     {
+      "name": "model",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  },
+  "SyncReport": {
+   "kind": "alias",
+   "type": {
+    "t": "unknown",
+    "ts": "Diff & { embeddedChunks: number; reusedChunks: number; deletedChunks: number }"
+   }
+  },
+  "Embedder": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "model",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "embed",
+      "type": {
+       "t": "fn",
+       "params": [
+        {
+         "name": "texts",
+         "type": {
+          "t": "array",
+          "of": {
+           "t": "string"
+          }
+         }
+        }
+       ],
+       "ret": {
+        "t": "promise",
+        "of": {
+         "t": "array",
+         "of": {
+          "t": "array",
+          "of": {
+           "t": "int"
+          }
+         }
+        }
+       }
+      },
+      "method": true
+     }
+    ]
+   }
+  },
+  "MigrationStatus": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "from",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "to",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "migrated",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "total",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "chunkText",
+  "cutover",
+  "diff",
+  "fakeEmbedder",
+  "startMigration"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n// Tip: `import { createHash } from 'node:crypto';` gives you sha256.\n\nexport type SourceDoc = { id: string; text: string };\nexport type Embedder = { model: string; embed(texts: string[]): Promise<number[][]> };\nexport type StoredChunk = { id: string; docId: string; text: string; hash: string; vector: number[]; model: string };\nexport type Diff = { added: string[]; changed: string[]; deleted: string[]; unchanged: string[] };\nexport type SyncReport = Diff & { embeddedChunks: number; reusedChunks: number; deletedChunks: number };\nexport type MigrationStatus = { from: string; to: string; migrated: number; total: number };\nexport type IngestorOptions = { embedder: Embedder; chunkSize?: number; maxBatch?: number };\n\n// L1\nexport function sha256(text: string): string {\n  throw new Error('TODO');\n}\n\nexport function chunkText(text: string, size: number): string[] {\n  throw new Error('TODO');\n}\n\nexport class Ingestor {\n  constructor(opts: IngestorOptions) {\n    throw new Error('TODO: implement Ingestor');\n  }\n\n  get activeModel(): string {\n    throw new Error('TODO');\n  }\n\n  // L1\n  diff(docs: SourceDoc[]): Diff {\n    throw new Error('TODO');\n  }\n\n  chunks(): StoredChunk[] {\n    throw new Error('TODO');\n  }\n\n  // L1, made incremental in L2, dual-writing in L3\n  async sync(docs: SourceDoc[]): Promise<SyncReport> {\n    throw new Error('TODO');\n  }\n\n  // L3\n  startMigration(embedder: Embedder): void {\n    throw new Error('TODO');\n  }\n\n  migrationStatus(): MigrationStatus | null {\n    throw new Error('TODO');\n  }\n\n  async migrateStep(maxChunks: number): Promise<{ migrated: number; remaining: number }> {\n    throw new Error('TODO');\n  }\n\n  cutover(): void {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

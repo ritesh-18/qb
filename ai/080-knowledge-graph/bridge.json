@@ -1,0 +1,368 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "080-knowledge-graph",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "KnowledgeGraph": [
+   "L1",
+   "L2",
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "KnowledgeGraph",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": []
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "add",
+     "mutates": true,
+     "params": [
+      {
+       "name": "s",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "p",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "o",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "has",
+     "mutates": true,
+     "params": [
+      {
+       "name": "s",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "p",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "o",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "remove",
+     "mutates": true,
+     "params": [
+      {
+       "name": "s",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "p",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "o",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "size",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "query",
+     "mutates": true,
+     "params": [
+      {
+       "name": "pattern",
+       "type": {
+        "t": "ref",
+        "name": "Pattern"
+       },
+       "default": "{}"
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Triple"
+      }
+     }
+    },
+    {
+     "name": "neighbors",
+     "mutates": true,
+     "params": [
+      {
+       "name": "entity",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "twoHop",
+     "mutates": true,
+     "params": [
+      {
+       "name": "start",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "p1",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "p2",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "findPaths",
+     "mutates": true,
+     "params": [
+      {
+       "name": "from",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "to",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "maxHops",
+       "type": {
+        "t": "int"
+       },
+       "default": "2"
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Triple"
+       }
+      }
+     }
+    },
+    {
+     "name": "resolve",
+     "mutates": true,
+     "params": [
+      {
+       "name": "name",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "addAlias",
+     "mutates": true,
+     "params": [
+      {
+       "name": "alias",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "canonical",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "merge",
+     "mutates": true,
+     "params": [
+      {
+       "name": "keep",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "drop",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "aliasesOf",
+     "mutates": true,
+     "params": [
+      {
+       "name": "entity",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "Pattern": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "s",
+     "type": {
+      "t": "string"
+     },
+     "optional": true
+    },
+    {
+     "name": "p",
+     "type": {
+      "t": "string"
+     },
+     "optional": true
+    },
+    {
+     "name": "o",
+     "type": {
+      "t": "string"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "Triple": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "s",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "p",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "o",
+     "type": {
+      "t": "string"
+     }
+    }
+   ]
+  }
+ },
+ "throws": [
+  "add",
+  "addAlias",
+  "findPaths"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport interface Triple {\n  s: string;\n  p: string;\n  o: string;\n}\n\nexport interface Pattern {\n  s?: string;\n  p?: string;\n  o?: string;\n}\n\nexport class KnowledgeGraph {\n  constructor() {\n    throw new Error('TODO: implement KnowledgeGraph');\n  }\n\n  // L1\n  add(s: string, p: string, o: string): boolean {\n    throw new Error('TODO');\n  }\n\n  has(s: string, p: string, o: string): boolean {\n    throw new Error('TODO');\n  }\n\n  remove(s: string, p: string, o: string): boolean {\n    throw new Error('TODO');\n  }\n\n  get size(): number {\n    throw new Error('TODO');\n  }\n\n  query(pattern: Pattern = {}): Triple[] {\n    throw new Error('TODO');\n  }\n\n  // L2\n  neighbors(entity: string): string[] {\n    throw new Error('TODO');\n  }\n\n  twoHop(start: string, p1: string, p2: string): string[] {\n    throw new Error('TODO');\n  }\n\n  findPaths(from: string, to: string, maxHops = 2): Triple[][] {\n    throw new Error('TODO');\n  }\n\n  // L3\n  resolve(name: string): string {\n    throw new Error('TODO');\n  }\n\n  addAlias(alias: string, canonical: string): void {\n    throw new Error('TODO');\n  }\n\n  merge(keep: string, drop: string): number {\n    throw new Error('TODO');\n  }\n\n  aliasesOf(entity: string): string[] {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

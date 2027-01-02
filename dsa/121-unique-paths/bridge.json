@@ -1,0 +1,143 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "121-unique-paths",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "uniquePaths": [
+   "L1"
+  ],
+  "uniquePathsWithObstacles": [
+   "L2"
+  ],
+  "minPathSum": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "const",
+   "name": "MOD",
+   "user": false
+  },
+  {
+   "kind": "function",
+   "name": "uniquePaths",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "m",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "n",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "uniquePathsWithObstacles",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "grid",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "minPathSum",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "grid",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "sum",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "path",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "minPathSum",
+  "uniquePaths"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\nexport const MOD = 1_000_000_007;\n\n// L1: number of right/down paths in an m x n grid.\nexport function uniquePaths(m: number, n: number): number {\n  throw new Error('TODO');\n}\n\n// L2: grid with obstacles (1 = blocked), answer modulo MOD, O(columns) extra space.\nexport function uniquePathsWithObstacles(grid: number[][]): number {\n  throw new Error('TODO');\n}\n\n// L3: cheapest path and the moves that achieve it.\nexport function minPathSum(grid: number[][]): { sum: number; path: string } {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

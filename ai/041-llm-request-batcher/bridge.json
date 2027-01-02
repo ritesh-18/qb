@@ -1,0 +1,251 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "041-llm-request-batcher",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "EmbedBatcher": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "planBatches": [
+   "L2"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "planBatches",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "tokenCounts",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "maxBatchSize",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "maxBatchTokens",
+     "type": {
+      "t": "int"
+     },
+     "default": "Infinity"
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "array",
+     "of": {
+      "t": "int"
+     }
+    }
+   }
+  },
+  {
+   "kind": "class",
+   "name": "EmbedBatcher",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "BatcherOptions"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "embed",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    },
+    {
+     "name": "flush",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "void"
+      }
+     },
+     "async": true
+    },
+    {
+     "name": "stats",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "batches",
+        "type": {
+         "t": "int"
+        }
+       },
+       {
+        "name": "items",
+        "type": {
+         "t": "int"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "BatcherOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "embedBatch",
+     "type": {
+      "t": "ref",
+      "name": "EmbedBatchFn"
+     }
+    },
+    {
+     "name": "maxBatchSize",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "maxWaitMs",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "maxBatchTokens",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "countTokens",
+     "type": {
+      "t": "fn",
+      "params": [
+       {
+        "name": "text",
+        "type": {
+         "t": "string"
+        }
+       }
+      ],
+      "ret": {
+       "t": "int"
+      }
+     },
+     "optional": true
+    },
+    {
+     "name": "maxRetries",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "EmbedBatchFn": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "texts",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "ItemResult"
+      }
+     }
+    }
+   }
+  },
+  "ItemResult": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     },
+     {
+      "t": "ref",
+      "name": "Error"
+     }
+    ]
+   }
+  },
+  "Error": {
+   "kind": "external"
+  }
+ },
+ "throws": [
+  "planBatches"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type ItemResult = number[] | Error;\nexport type EmbedBatchFn = (texts: string[]) => Promise<ItemResult[]>;\n\nexport interface BatcherOptions {\n  embedBatch: EmbedBatchFn;\n  maxBatchSize: number;\n  maxWaitMs: number;\n  // L2\n  maxBatchTokens?: number;\n  countTokens?: (text: string) => number;\n  // L3\n  maxRetries?: number;\n}\n\n// L2\nexport function planBatches(tokenCounts: number[], maxBatchSize: number, maxBatchTokens = Infinity): number[][] {\n  throw new Error('TODO');\n}\n\nexport class EmbedBatcher {\n  constructor(opts: BatcherOptions) {\n    throw new Error('TODO: implement EmbedBatcher');\n  }\n\n  // L1\n  embed(text: string): Promise<number[]> {\n    throw new Error('TODO');\n  }\n\n  async flush(): Promise<void> {\n    throw new Error('TODO');\n  }\n\n  stats(): { batches: number; items: number } {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

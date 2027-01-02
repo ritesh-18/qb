@@ -1,5 +1,6 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type {
+  Language,
   AdminUser,
   AppNotification,
   DashboardStats,
@@ -86,10 +87,10 @@ export function useQuestion(track: string, slug: string) {
   });
 }
 
-export function useSolution(track: string, slug: string, enabled: boolean) {
+export function useSolution(track: string, slug: string, language: Language, enabled: boolean) {
   return useQuery({
-    queryKey: ['solution', track, slug],
-    queryFn: () => api.get<SolutionPayload>(`/questions/${track}/${slug}/solution`),
+    queryKey: ['solution', track, slug, language],
+    queryFn: () => api.get<SolutionPayload>(`/questions/${track}/${slug}/solution${qs({ language: language === 'ts' ? undefined : language })}`),
     enabled,
     staleTime: Infinity,
   });

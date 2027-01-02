@@ -1,0 +1,463 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "058-logistic-regression",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "sigmoid": [
+   "L1"
+  ],
+  "logLoss": [
+   "L1"
+  ],
+  "LogisticRegression": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "binaryMetrics": [
+   "L2"
+  ],
+  "SoftmaxRegression": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "sigmoid",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "x",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "logLoss",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "yTrue",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "probs",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "class",
+   "name": "LogisticRegression",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "TrainOptions"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "fit",
+     "mutates": false,
+     "params": [
+      {
+       "name": "X",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "array",
+         "of": {
+          "t": "int"
+         }
+        }
+       }
+      },
+      {
+       "name": "y",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "int"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "this"
+     }
+    },
+    {
+     "name": "predictProba",
+     "mutates": false,
+     "params": [
+      {
+       "name": "X",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "array",
+         "of": {
+          "t": "double"
+         }
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    },
+    {
+     "name": "predict",
+     "mutates": false,
+     "params": [
+      {
+       "name": "X",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "array",
+         "of": {
+          "t": "double"
+         }
+        }
+       }
+      },
+      {
+       "name": "threshold",
+       "type": {
+        "t": "double"
+       },
+       "default": "0.5"
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "weights",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    },
+    {
+     "name": "bias",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "lossHistory",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "function",
+   "name": "binaryMetrics",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "yTrue",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "yPred",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "BinaryMetrics"
+   }
+  },
+  {
+   "kind": "class",
+   "name": "SoftmaxRegression",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "TrainOptions"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "fit",
+     "mutates": false,
+     "params": [
+      {
+       "name": "X",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "array",
+         "of": {
+          "t": "double"
+         }
+        }
+       }
+      },
+      {
+       "name": "y",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "int"
+        }
+       }
+      },
+      {
+       "name": "numClasses",
+       "type": {
+        "t": "int"
+       },
+       "optional": true
+      }
+     ],
+     "ret": {
+      "t": "this"
+     }
+    },
+    {
+     "name": "predictProba",
+     "mutates": false,
+     "params": [
+      {
+       "name": "X",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "array",
+         "of": {
+          "t": "double"
+         }
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "double"
+       }
+      }
+     }
+    },
+    {
+     "name": "predict",
+     "mutates": false,
+     "params": [
+      {
+       "name": "X",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "array",
+         "of": {
+          "t": "double"
+         }
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "weights",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "double"
+       }
+      }
+     }
+    },
+    {
+     "name": "biases",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    },
+    {
+     "name": "lossHistory",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "TrainOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "learningRate",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "epochs",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "l2",
+     "type": {
+      "t": "double"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "BinaryMetrics": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "accuracy",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "precision",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "recall",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "f1",
+     "type": {
+      "t": "double"
+     }
+    }
+   ]
+  }
+ },
+ "throws": [
+  "LogisticRegression",
+  "SoftmaxRegression",
+  "constructor",
+  "ensureFitted",
+  "fit",
+  "predict",
+  "predictProba"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport interface TrainOptions {\n  learningRate: number;\n  epochs: number;\n  /** L2: penalty lambda; loss = data loss + (lambda / 2) * ||W||² (biases not penalised). Default 0. */\n  l2?: number;\n}\n\nexport interface BinaryMetrics {\n  accuracy: number;\n  precision: number;\n  recall: number;\n  f1: number;\n}\n\n// L1\nexport function sigmoid(x: number): number {\n  throw new Error('TODO');\n}\n\n// L1\nexport function logLoss(yTrue: number[], probs: number[]): number {\n  throw new Error('TODO');\n}\n\n// L1 (the l2 option: L2)\nexport class LogisticRegression {\n  constructor(opts: TrainOptions) {\n    throw new Error('TODO');\n  }\n\n  fit(X: number[][], y: number[]): this {\n    throw new Error('TODO');\n  }\n\n  predictProba(X: number[][]): number[] {\n    throw new Error('TODO');\n  }\n\n  /** The threshold argument is L2. */\n  predict(X: number[][], threshold = 0.5): number[] {\n    throw new Error('TODO');\n  }\n\n  get weights(): number[] {\n    throw new Error('TODO');\n  }\n\n  get bias(): number {\n    throw new Error('TODO');\n  }\n\n  get lossHistory(): number[] {\n    throw new Error('TODO');\n  }\n}\n\n// L2\nexport function binaryMetrics(yTrue: number[], yPred: number[]): BinaryMetrics {\n  throw new Error('TODO');\n}\n\n// L3\nexport class SoftmaxRegression {\n  constructor(opts: TrainOptions) {\n    throw new Error('TODO');\n  }\n\n  fit(X: number[][], y: number[], numClasses?: number): this {\n    throw new Error('TODO');\n  }\n\n  predictProba(X: number[][]): number[][] {\n    throw new Error('TODO');\n  }\n\n  predict(X: number[][]): number[] {\n    throw new Error('TODO');\n  }\n\n  /** One weight row per class: weights[c][j]. */\n  get weights(): number[][] {\n    throw new Error('TODO');\n  }\n\n  get biases(): number[] {\n    throw new Error('TODO');\n  }\n\n  get lossHistory(): number[] {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

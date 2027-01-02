@@ -1,70 +1,111 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { FileMap, LevelId, QuestionDetail } from '@qbank/shared';
+import type { FileMap, Language, LevelId, QuestionDetail } from '@qbank/shared';
 import { useQueryClient } from '@tanstack/react-query';
 import { api, API_BASE } from '@/lib/api';
 import { keys } from '@/lib/queries';
+import { starterFor } from '@/lib/languages';
 
 export type SaveState = 'idle' | 'dirty' | 'saving' | 'saved' | 'error';
 
+type ByLang<T> = Partial<Record<Language, T>>;
+
 /**
  * The editor files for a question, restored from the saved draft and autosaved (800 ms debounce).
+ *
+ * Every language is its own workspace with its own draft (TypeScript in draftFiles, the others in
+ * langDrafts). Switching language keeps the other languages' code, and a pending save covers them all.
  *
  * Level mode (`levels` given): every level is its own workspace. The draft stores each level's files
  * under a prefix ("L1/index.ts", "L2/index.ts", ...) so they never overwrite each other.
  * An old, unprefixed draft becomes the L1 workspace.
  */
-export function useDraft(q: QuestionDetail, levels: LevelId[] = []) {
+export function useDraft(q: QuestionDetail, levels: LevelId[] = [], language: Language = 'ts') {
   const qc = useQueryClient();
-  const initial = (): FileMap => {
-    const draft = q.progress.draftFiles ?? {};
-    if (!levels.length) return { ...q.starterFiles, ...draft };
+  const savedOf = (lang: Language): FileMap | null => (lang === 'ts' ? q.progress.draftFiles : (q.progress.langDrafts?.[lang] ?? null));
+  const build = (lang: Language): FileMap => {
+    const starter = starterFor(q, lang);
+    const draft = savedOf(lang) ?? {};
+    if (!levels.length) return { ...starter, ...draft };
     const out: FileMap = {};
     levels.forEach((lv, i) => {
-      for (const [name, code] of Object.entries(q.starterFiles)) {
+      for (const [name, code] of Object.entries(starter)) {
         out[`${lv}/${name}`] = draft[`${lv}/${name}`] ?? (i === 0 ? draft[name] : undefined) ?? code;
       }
     });
     return out;
   };
-  const [files, setFiles] = useState<FileMap>(initial);
-  const [state, setState] = useState<SaveState>(q.progress.draftFiles ? 'saved' : 'idle');
-  const latest = useRef(files);
+
+  const [all, setAll] = useState<ByLang<FileMap>>(() => ({ [language]: build(language) }));
+  const [states, setStates] = useState<ByLang<SaveState>>({});
+  const latest = useRef(all);
+  const langRef = useRef(language);
+  langRef.current = language;
+  const dirty = useRef(new Set<Language>());
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const url = `/questions/${q.track}/${q.slug}/draft`;
 
+  // First visit to a language in this session: load its draft or starter.
+  if (!latest.current[language]) latest.current = { ...latest.current, [language]: build(language) };
+  useEffect(() => {
+    if (!all[language]) setAll(latest.current);
+  }, [language, all]);
+
+  const files = all[language] ?? latest.current[language]!;
+  const state: SaveState = states[language] ?? (savedOf(language) ? 'saved' : 'idle');
+  const setState = (lang: Language, s: SaveState) => setStates((m) => (m[lang] === s ? m : { ...m, [lang]: s }));
+
   const writeCache = useCallback(
-    (draftFiles: FileMap | null) =>
-      qc.setQueryData<QuestionDetail>(keys.question(q.track, q.slug), (old) => (old ? { ...old, progress: { ...old.progress, draftFiles } } : old)),
+    (lang: Language, draft: FileMap | null) =>
+      qc.setQueryData<QuestionDetail>(keys.question(q.track, q.slug), (old) => {
+        if (!old) return old;
+        if (lang === 'ts') return { ...old, progress: { ...old.progress, draftFiles: draft } };
+        const langDrafts = { ...(old.progress.langDrafts ?? {}) };
+        if (draft) langDrafts[lang] = draft;
+        else delete langDrafts[lang];
+        return { ...old, progress: { ...old.progress, langDrafts } };
+      }),
     [qc, q.track, q.slug],
   );
 
   const saveNow = useCallback(async () => {
     if (timer.current) clearTimeout(timer.current);
     timer.current = null;
-    setState('saving');
-    try {
-      await api.put(url, { files: latest.current });
-      writeCache(latest.current);
-      setState('saved');
-    } catch {
-      setState('error');
-    }
+    const langs = dirty.current.size ? [...dirty.current] : [langRef.current];
+    dirty.current.clear();
+    await Promise.all(
+      langs.map(async (lang) => {
+        const body = latest.current[lang];
+        if (!body) return;
+        setState(lang, 'saving');
+        try {
+          await api.put(url, { files: body, language: lang });
+          writeCache(lang, body);
+          setState(lang, 'saved');
+        } catch {
+          setState(lang, 'error');
+        }
+      }),
+    );
   }, [url, writeCache]);
 
   const schedule = useCallback(() => {
-    setState('dirty');
+    dirty.current.add(langRef.current);
+    setState(langRef.current, 'dirty');
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => void saveNow(), 800);
   }, [saveNow]);
 
+  const commit = (lang: Language, next: FileMap) => {
+    latest.current = { ...latest.current, [lang]: next };
+    setAll(latest.current);
+  };
+
   const update = useCallback(
     (path: string, value: string) => {
-      setFiles((prev) => {
-        if (prev[path] === value) return prev;
-        const next = { ...prev, [path]: value };
-        latest.current = next;
-        return next;
-      });
+      const lang = langRef.current;
+      const prev = latest.current[lang] ?? {};
+      if (prev[path] === value) return;
+      commit(lang, { ...prev, [path]: value });
       schedule();
     },
     [schedule],
@@ -73,57 +114,66 @@ export function useDraft(q: QuestionDetail, levels: LevelId[] = []) {
   /** Replace several files at once (e.g. "start L2 from my L1 code"). */
   const replace = useCallback(
     (patch: FileMap) => {
-      setFiles((prev) => {
-        const next = { ...prev, ...patch };
-        latest.current = next;
-        return next;
-      });
+      const lang = langRef.current;
+      commit(lang, { ...(latest.current[lang] ?? {}), ...patch });
       schedule();
     },
     [schedule],
   );
 
-  /** Reset to the starter code: one level in level mode, otherwise everything. */
+  /** Reset the current language to its starter code: one level in level mode, otherwise everything. */
   const reset = useCallback(
     async (level?: LevelId) => {
-      if (timer.current) clearTimeout(timer.current);
-      timer.current = null;
+      const lang = langRef.current;
+      const starter = starterFor(q, lang);
       if (level) {
         const patch: FileMap = {};
-        for (const [name, code] of Object.entries(q.starterFiles)) patch[`${level}/${name}`] = code;
-        latest.current = { ...latest.current, ...patch };
-        setFiles(latest.current);
+        for (const [name, code] of Object.entries(starter)) patch[`${level}/${name}`] = code;
+        commit(lang, { ...(latest.current[lang] ?? {}), ...patch });
+        dirty.current.add(lang);
         await saveNow();
         return;
       }
-      latest.current = { ...q.starterFiles };
-      setFiles(latest.current);
-      setState('saving');
+      dirty.current.delete(lang);
+      if (!dirty.current.size && timer.current) {
+        clearTimeout(timer.current);
+        timer.current = null;
+      }
+      const fresh: FileMap = {};
+      if (levels.length) levels.forEach((lv) => Object.entries(starter).forEach(([n, c]) => (fresh[`${lv}/${n}`] = c)));
+      commit(lang, levels.length ? fresh : { ...starter });
+      setState(lang, 'saving');
       try {
-        await api.put(url, { files: null });
-        writeCache(null);
-        setState('idle');
+        await api.put(url, { files: null, language: lang });
+        writeCache(lang, null);
+        setState(lang, 'idle');
       } catch {
-        setState('error');
+        setState(lang, 'error');
       }
     },
-    [q.starterFiles, url, writeCache, saveNow],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [q.starterFiles, q.langStarters, levels.join(), url, writeCache, saveNow],
   );
 
-  // Flush a pending save when leaving the page.
+  // Flush pending saves when leaving the page.
   useEffect(() => {
     const flush = () => {
       if (!timer.current) return;
       clearTimeout(timer.current);
       timer.current = null;
-      void fetch(`${API_BASE}${url}`, {
-        method: 'PUT',
-        credentials: 'include',
-        keepalive: true,
-        headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'qbank' },
-        body: JSON.stringify({ files: latest.current }),
-      }).catch(() => {});
-      writeCache(latest.current);
+      for (const lang of dirty.current) {
+        const body = latest.current[lang];
+        if (!body) continue;
+        void fetch(`${API_BASE}${url}`, {
+          method: 'PUT',
+          credentials: 'include',
+          keepalive: true,
+          headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'qbank' },
+          body: JSON.stringify({ files: body, language: lang }),
+        }).catch(() => {});
+        writeCache(lang, body);
+      }
+      dirty.current.clear();
     };
     window.addEventListener('pagehide', flush);
     return () => {
@@ -132,7 +182,10 @@ export function useDraft(q: QuestionDetail, levels: LevelId[] = []) {
     };
   }, [url, writeCache]);
 
-  return { files, state, update, replace, saveNow, reset, latest };
+  /** The current language's files right now (not waiting for a render). */
+  const current = useCallback(() => latest.current[langRef.current] ?? {}, []);
+
+  return { files, state, update, replace, saveNow, reset, current };
 }
 
 /** Files of one level, without the "L1/" prefix. */

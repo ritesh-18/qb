@@ -1,0 +1,720 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "100-ai-gateway",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L3"
+   ],
+   "note": "L2 is TypeScript/JavaScript-only in Python for now: its tests depend on JavaScript timers, promise timing, cancellation or concurrent calls, which don't cross the language bridge yet."
+  }
+ },
+ "levels": {
+  "GatewayError": [
+   "L1"
+  ],
+  "compose": [
+   "L2"
+  ],
+  "Gateway": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "GatewayError",
+   "user": false,
+   "role": "object",
+   "extends": "Error",
+   "ctor": {
+    "params": [
+     {
+      "name": "status",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "code",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "message",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "status",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "code",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "methods": []
+  },
+  {
+   "kind": "function",
+   "name": "compose",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "middlewares",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Middleware"
+      }
+     }
+    },
+    {
+     "name": "final",
+     "type": {
+      "t": "ref",
+      "name": "Handler"
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "Handler"
+   }
+  },
+  {
+   "kind": "class",
+   "name": "Gateway",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "GatewayOptions"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "handle",
+     "mutates": true,
+     "params": [
+      {
+       "name": "req",
+       "type": {
+        "t": "ref",
+        "name": "GatewayRequest"
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "ref",
+       "name": "GatewayResponse"
+      }
+     }
+    },
+    {
+     "name": "usage",
+     "mutates": true,
+     "params": [
+      {
+       "name": "keyId",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Usage"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "Middleware": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "ctx",
+      "type": {
+       "t": "ref",
+       "name": "Context"
+      }
+     },
+     {
+      "name": "next",
+      "type": {
+       "t": "fn",
+       "params": [],
+       "ret": {
+        "t": "promise",
+        "of": {
+         "t": "ref",
+         "name": "GatewayResponse"
+        }
+       }
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "ref",
+      "name": "GatewayResponse"
+     }
+    }
+   }
+  },
+  "Handler": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "ctx",
+      "type": {
+       "t": "ref",
+       "name": "Context"
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "ref",
+      "name": "GatewayResponse"
+     }
+    }
+   }
+  },
+  "GatewayOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "keys",
+     "type": {
+      "t": "record",
+      "k": {
+       "t": "string"
+      },
+      "v": {
+       "t": "ref",
+       "name": "KeyConfig"
+      }
+     }
+    },
+    {
+     "name": "providers",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Provider"
+      }
+     }
+    },
+    {
+     "name": "defaultMaxTokens",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "now",
+     "type": {
+      "t": "fn",
+      "params": [],
+      "ret": {
+       "t": "int"
+      }
+     },
+     "optional": true
+    },
+    {
+     "name": "sleep",
+     "type": {
+      "t": "fn",
+      "params": [
+       {
+        "name": "ms",
+        "type": {
+         "t": "int"
+        }
+       }
+      ],
+      "ret": {
+       "t": "promise",
+       "of": {
+        "t": "void"
+       }
+      }
+     },
+     "optional": true
+    },
+    {
+     "name": "rateLimit",
+     "type": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "capacity",
+        "type": {
+         "t": "int"
+        }
+       },
+       {
+        "name": "refillPerSec",
+        "type": {
+         "t": "int"
+        }
+       }
+      ]
+     },
+     "optional": true
+    },
+    {
+     "name": "retry",
+     "type": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "retries",
+        "type": {
+         "t": "int"
+        }
+       },
+       {
+        "name": "baseDelayMs",
+        "type": {
+         "t": "int"
+        }
+       }
+      ]
+     },
+     "optional": true
+    },
+    {
+     "name": "cacheTtlMs",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "middlewares",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Middleware"
+      }
+     },
+     "optional": true
+    },
+    {
+     "name": "log",
+     "type": {
+      "t": "fn",
+      "params": [
+       {
+        "name": "entry",
+        "type": {
+         "t": "ref",
+         "name": "LogEntry"
+        }
+       }
+      ],
+      "ret": {
+       "t": "void"
+      }
+     },
+     "optional": true
+    }
+   ]
+  },
+  "GatewayRequest": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "apiKey",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "model",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "prompt",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "maxTokens",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "GatewayResponse": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "provider",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "model",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "cached",
+      "type": {
+       "t": "bool"
+      }
+     },
+     {
+      "name": "usage",
+      "type": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "inputTokens",
+         "type": {
+          "t": "int"
+         }
+        },
+        {
+         "name": "outputTokens",
+         "type": {
+          "t": "int"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "Usage": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "requests",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "cacheHits",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "errors",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "inputTokens",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "outputTokens",
+     "type": {
+      "t": "int"
+     }
+    }
+   ]
+  },
+  "Context": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "req",
+     "type": {
+      "t": "ref",
+      "name": "GatewayRequest"
+     }
+    },
+    {
+     "name": "key",
+     "type": {
+      "t": "ref",
+      "name": "KeyConfig"
+     },
+     "optional": true
+    },
+    {
+     "name": "attempts",
+     "type": {
+      "t": "int"
+     }
+    }
+   ]
+  },
+  "KeyConfig": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "id",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "allowedModels",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     },
+     "optional": true
+    },
+    {
+     "name": "rateLimit",
+     "type": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "capacity",
+        "type": {
+         "t": "int"
+        }
+       },
+       {
+        "name": "refillPerSec",
+        "type": {
+         "t": "int"
+        }
+       }
+      ]
+     },
+     "optional": true
+    }
+   ]
+  },
+  "Provider": {
+   "kind": "interface",
+   "fields": [
+    {
+     "name": "name",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "models",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ],
+   "methods": [
+    {
+     "name": "complete",
+     "params": [
+      {
+       "name": "req",
+       "type": {
+        "t": "ref",
+        "name": "ProviderRequest"
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "ref",
+       "name": "ProviderResponse"
+      }
+     }
+    }
+   ]
+  },
+  "LogEntry": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "ts",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "keyId",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "model",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "status",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "code",
+     "type": {
+      "t": "string"
+     },
+     "optional": true
+    },
+    {
+     "name": "provider",
+     "type": {
+      "t": "string"
+     },
+     "optional": true
+    },
+    {
+     "name": "cached",
+     "type": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "attempts",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "latencyMs",
+     "type": {
+      "t": "int"
+     }
+    }
+   ]
+  },
+  "ProviderRequest": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "model",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "prompt",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "maxTokens",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  },
+  "ProviderResponse": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "inputTokens",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "outputTokens",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "constructor",
+  "setup"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type GatewayRequest = { apiKey: string; model: string; prompt: string; maxTokens?: number };\nexport type ProviderRequest = { model: string; prompt: string; maxTokens: number };\nexport type ProviderResponse = { text: string; inputTokens: number; outputTokens: number };\n\nexport interface Provider {\n  name: string;\n  models: string[];\n  complete(req: ProviderRequest): Promise<ProviderResponse>;\n}\n\nexport type GatewayResponse = {\n  text: string;\n  provider: string;\n  model: string;\n  cached: boolean;\n  usage: { inputTokens: number; outputTokens: number };\n};\n\nexport class GatewayError extends Error {\n  constructor(\n    readonly status: number,\n    readonly code: string,\n    message: string,\n  ) {\n    super(message);\n    this.name = 'GatewayError';\n  }\n}\n\nexport interface KeyConfig {\n  id: string;\n  allowedModels?: string[];\n  rateLimit?: { capacity: number; refillPerSec: number };\n}\n\nexport interface Context {\n  req: GatewayRequest;\n  key?: KeyConfig; // set by auth\n  attempts: number; // provider calls made\n}\n\nexport type Handler = (ctx: Context) => Promise<GatewayResponse>;\nexport type Middleware = (ctx: Context, next: () => Promise<GatewayResponse>) => Promise<GatewayResponse>;\n\nexport interface LogEntry {\n  ts: number;\n  keyId: string | null;\n  model: string;\n  status: number;\n  code?: string;\n  provider?: string;\n  cached: boolean;\n  attempts: number;\n  latencyMs: number;\n}\n\nexport interface Usage {\n  requests: number;\n  cacheHits: number;\n  errors: number;\n  inputTokens: number;\n  outputTokens: number;\n}\n\nexport interface GatewayOptions {\n  keys: Record<string, KeyConfig>; // raw API key → config\n  providers: Provider[];\n  defaultMaxTokens?: number; // default 256\n  now?: () => number;\n  sleep?: (ms: number) => Promise<void>;\n  rateLimit?: { capacity: number; refillPerSec: number }; // L2\n  retry?: { retries: number; baseDelayMs: number }; // L2\n  cacheTtlMs?: number; // L2\n  middlewares?: Middleware[]; // L2\n  log?: (entry: LogEntry) => void; // L3\n}\n\n// L2\nexport function compose(middlewares: Middleware[], final: Handler): Handler {\n  throw new Error('TODO');\n}\n\nexport class Gateway {\n  constructor(opts: GatewayOptions) {\n    throw new Error('TODO: implement Gateway');\n  }\n\n  // L1\n  handle(req: GatewayRequest): Promise<GatewayResponse> {\n    throw new Error('TODO');\n  }\n\n  // L3\n  usage(keyId: string): Usage {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

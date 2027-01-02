@@ -1,0 +1,118 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "091-number-of-islands",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "numIslands": [
+   "L1",
+   "L2"
+  ],
+  "numIslandsII": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "numIslands",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "grid",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "numIslandsII",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "rows",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "cols",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "positions",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "tuple",
+       "items": [
+        {
+         "t": "int"
+        },
+        {
+         "t": "int"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "int"
+    }
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "numIslandsII"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1 and L2: count islands in a grid of 1 (land) and 0 (water). Don't mutate the grid.\n// L2 adds 1000 x 1000 grids, so avoid deep recursion.\nexport function numIslands(grid: number[][]): number {\n  throw new Error('TODO');\n}\n\n// L3: cells turn into land one at a time; return the island count after each one.\nexport function numIslandsII(rows: number, cols: number, positions: [number, number][]): number[] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

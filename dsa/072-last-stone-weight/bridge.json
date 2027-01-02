@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "072-last-stone-weight",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "lastStoneWeight": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "lastStoneWeightII": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "lastStoneWeight",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "stones",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "lastStoneWeightII",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "stones",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "lastStoneWeight",
+  "lastStoneWeightII"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1 and L2 (L2 = the same function, but O(n log n) overall)\nexport function lastStoneWeight(stones: number[]): number {\n  throw new Error('TODO');\n}\n\n// L3\nexport function lastStoneWeightII(stones: number[]): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

@@ -1,0 +1,348 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "084-function-schema-gen",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "toJsonSchema": [
+   "L1",
+   "L2"
+  ],
+  "buildTool": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "toTypeScript": [
+   "L3"
+  ],
+  "validate": [
+   "L3"
+  ],
+  "validateExamples": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "toJsonSchema",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "spec",
+     "type": {
+      "t": "ref",
+      "name": "ParamSpec"
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "JsonSchema"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "buildTool",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "name",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "description",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "params",
+     "type": {
+      "t": "record",
+      "k": {
+       "t": "string"
+      },
+      "v": {
+       "t": "ref",
+       "name": "ParamSpec"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "ToolDefinition"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "toTypeScript",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "name",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "params",
+     "type": {
+      "t": "record",
+      "k": {
+       "t": "string"
+      },
+      "v": {
+       "t": "ref",
+       "name": "ParamSpec"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "validate",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "schema",
+     "type": {
+      "t": "ref",
+      "name": "JsonSchema"
+     }
+    },
+    {
+     "name": "value",
+     "type": {
+      "t": "unknown",
+      "runtime": [
+       "arr",
+       "obj"
+      ]
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "validateExamples",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "tool",
+     "type": {
+      "t": "ref",
+      "name": "ToolDefinition"
+     }
+    },
+    {
+     "name": "examples",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "unknown",
+       "runtime": [
+        "obj"
+       ]
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "obj",
+     "fields": [
+      {
+       "name": "index",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "errors",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "string"
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "types": {
+  "ParamSpec": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "unknown",
+      "ts": "Base & { type: 'string'; enum?: string[] }"
+     },
+     {
+      "t": "unknown",
+      "ts": "Base & { type: 'number' | 'integer' | 'boolean' }"
+     },
+     {
+      "t": "unknown",
+      "ts": "Base & { type: 'array'; items: ParamSpec }"
+     },
+     {
+      "t": "unknown",
+      "ts": "Base & { type: 'object'; properties: Record<string, ParamSpec> }"
+     }
+    ]
+   }
+  },
+  "JsonSchema": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "type",
+      "type": {
+       "t": "literal",
+       "values": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "array",
+        "object"
+       ]
+      }
+     },
+     {
+      "name": "description",
+      "type": {
+       "t": "string"
+      },
+      "optional": true
+     },
+     {
+      "name": "enum",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      },
+      "optional": true
+     },
+     {
+      "name": "items",
+      "type": {
+       "t": "ref",
+       "name": "JsonSchema"
+      },
+      "optional": true
+     },
+     {
+      "name": "properties",
+      "type": {
+       "t": "record",
+       "k": {
+        "t": "string"
+       },
+       "v": {
+        "t": "ref",
+        "name": "JsonSchema"
+       }
+      },
+      "optional": true
+     },
+     {
+      "name": "required",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      },
+      "optional": true
+     },
+     {
+      "name": "additionalProperties",
+      "type": {
+       "t": "bool"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "ToolDefinition": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "name",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "description",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "input_schema",
+      "type": {
+       "t": "ref",
+       "name": "JsonSchema"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "buildTool",
+  "repeat",
+  "toJsonSchema"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\ntype Base = { description?: string; optional?: boolean };\n\nexport type ParamSpec =\n  | (Base & { type: 'string'; enum?: string[] })\n  | (Base & { type: 'number' | 'integer' | 'boolean' })\n  | (Base & { type: 'array'; items: ParamSpec }) // L2\n  | (Base & { type: 'object'; properties: Record<string, ParamSpec> }); // L2\n\nexport type JsonSchema = {\n  type: 'string' | 'number' | 'integer' | 'boolean' | 'array' | 'object';\n  description?: string;\n  enum?: string[];\n  items?: JsonSchema;\n  properties?: Record<string, JsonSchema>;\n  required?: string[];\n  additionalProperties?: false;\n};\n\nexport type ToolDefinition = { name: string; description: string; input_schema: JsonSchema };\n\n// L1 (L2 adds optional, enum, array and object)\nexport function toJsonSchema(spec: ParamSpec): JsonSchema {\n  throw new Error('TODO');\n}\n\nexport function buildTool(name: string, description: string, params: Record<string, ParamSpec>): ToolDefinition {\n  throw new Error('TODO');\n}\n\n// L3\nexport function toTypeScript(name: string, params: Record<string, ParamSpec>): string {\n  throw new Error('TODO');\n}\n\nexport function validate(schema: JsonSchema, value: unknown): string[] {\n  throw new Error('TODO');\n}\n\nexport function validateExamples(tool: ToolDefinition, examples: unknown[]): Array<{ index: number; errors: string[] }> {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

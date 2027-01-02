@@ -1,0 +1,357 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "059-naive-bayes",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "tokenize": [
+   "L1"
+  ],
+  "NaiveBayes": [
+   "L1",
+   "L2",
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "tokenize",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "class",
+   "name": "NaiveBayes",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "NaiveBayesOptions"
+      },
+      "default": "{}"
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "fit",
+     "mutates": false,
+     "params": [
+      {
+       "name": "docs",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "string"
+        }
+       }
+      },
+      {
+       "name": "labels",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "string"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "this"
+     }
+    },
+    {
+     "name": "classes",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "vocabularySize",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "prior",
+     "mutates": true,
+     "params": [
+      {
+       "name": "cls",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "wordProb",
+     "mutates": true,
+     "params": [
+      {
+       "name": "word",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "cls",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "predict",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "predictLogProba",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "record",
+      "k": {
+       "t": "string"
+      },
+      "v": {
+       "t": "double"
+      }
+     }
+    },
+    {
+     "name": "predictProba",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "record",
+      "k": {
+       "t": "string"
+      },
+      "v": {
+       "t": "double"
+      }
+     }
+    },
+    {
+     "name": "topFeatures",
+     "mutates": true,
+     "params": [
+      {
+       "name": "cls",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "k",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Feature"
+      }
+     }
+    },
+    {
+     "name": "explain",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "k",
+       "type": {
+        "t": "int"
+       },
+       "default": "5"
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Explanation"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "NaiveBayesOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "alpha",
+     "type": {
+      "t": "double"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "Feature": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "word",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "score",
+     "type": {
+      "t": "double"
+     }
+    }
+   ]
+  },
+  "Explanation": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "predicted",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "runnerUp",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "contributions",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Contribution"
+      }
+     }
+    }
+   ]
+  },
+  "Contribution": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "word",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "count",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "contribution",
+     "type": {
+      "t": "double"
+     }
+    }
+   ]
+  }
+ },
+ "throws": [
+  "NaiveBayes",
+  "checkClass",
+  "constructor",
+  "explain",
+  "fit",
+  "jointLog",
+  "logWordProb",
+  "needTwoClasses",
+  "predict",
+  "topFeatures",
+  "wordProb"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport interface NaiveBayesOptions {\n  /** Laplace / additive smoothing. Must be > 0. Default 1. */\n  alpha?: number;\n}\n\nexport interface Feature {\n  word: string;\n  score: number;\n}\n\nexport interface Contribution {\n  word: string;\n  count: number;\n  contribution: number;\n}\n\nexport interface Explanation {\n  predicted: string;\n  runnerUp: string;\n  contributions: Contribution[];\n}\n\n// L1\nexport function tokenize(text: string): string[] {\n  throw new Error('TODO');\n}\n\nexport class NaiveBayes {\n  constructor(opts: NaiveBayesOptions = {}) {\n    throw new Error('TODO');\n  }\n\n  // L1\n  fit(docs: string[], labels: string[]): this {\n    throw new Error('TODO');\n  }\n\n  get classes(): string[] {\n    throw new Error('TODO');\n  }\n\n  get vocabularySize(): number {\n    throw new Error('TODO');\n  }\n\n  prior(cls: string): number {\n    throw new Error('TODO');\n  }\n\n  wordProb(word: string, cls: string): number {\n    throw new Error('TODO');\n  }\n\n  predict(text: string): string {\n    throw new Error('TODO');\n  }\n\n  // L2\n  predictLogProba(text: string): Record<string, number> {\n    throw new Error('TODO');\n  }\n\n  predictProba(text: string): Record<string, number> {\n    throw new Error('TODO');\n  }\n\n  // L3\n  topFeatures(cls: string, k: number): Feature[] {\n    throw new Error('TODO');\n  }\n\n  explain(text: string, k = 5): Explanation {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

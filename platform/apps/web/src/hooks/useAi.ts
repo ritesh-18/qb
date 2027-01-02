@@ -1,5 +1,5 @@
 import { useEffect, useSyncExternalStore } from 'react';
-import type { AiMode, FileMap, LevelId, QuestionKind, Track } from '@qbank/shared';
+import type { AiMode, FileMap, Language, LevelId, QuestionKind, Track } from '@qbank/shared';
 
 /** What the assistant knows about the page you're on. Set by question pages, cleared on leave. */
 export interface AiPageContext {
@@ -8,6 +8,8 @@ export interface AiPageContext {
   track: Track;
   kind: QuestionKind;
   level?: LevelId | null;
+  /** The language in the editor (the assistant answers in it). */
+  language?: Language | null;
   getFiles?: () => FileMap | null;
   lastRun?: { id: string; status: string } | null;
 }
@@ -57,7 +59,7 @@ export function useAiPanel(): State {
 
 /** Question pages call this so the assistant knows the question, level, code and last run. */
 export function useAiPageContext(ctx: AiPageContext | null) {
-  const key = ctx ? `${ctx.questionId}|${ctx.level ?? ''}|${ctx.lastRun?.id ?? ''}|${ctx.lastRun?.status ?? ''}` : '';
+  const key = ctx ? `${ctx.questionId}|${ctx.level ?? ''}|${ctx.language ?? ''}|${ctx.lastRun?.id ?? ''}|${ctx.lastRun?.status ?? ''}` : '';
   useEffect(() => {
     aiPanel.setContext(ctx);
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -1,0 +1,321 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "021-prompt-template",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "TemplateError": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "MissingVariableError": [
+   "L1",
+   "L2"
+  ],
+  "render": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "buildPrompt": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "TemplateError",
+   "user": false,
+   "role": "object",
+   "extends": "Error",
+   "ctor": {
+    "params": []
+   },
+   "fields": [
+    {
+     "name": "name",
+     "type": {
+      "t": "unknown"
+     }
+    }
+   ],
+   "methods": []
+  },
+  {
+   "kind": "class",
+   "name": "MissingVariableError",
+   "user": false,
+   "role": "object",
+   "extends": "TemplateError",
+   "ctor": {
+    "params": [
+     {
+      "name": "variable",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "name",
+     "type": {
+      "t": "unknown"
+     }
+    },
+    {
+     "name": "variable",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "methods": []
+  },
+  {
+   "kind": "function",
+   "name": "render",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "template",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "vars",
+     "type": {
+      "t": "ref",
+      "name": "Vars"
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "RenderOptions"
+     },
+     "default": "{}"
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "buildPrompt",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "sections",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Section"
+      }
+     }
+    },
+    {
+     "name": "budget",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "countTokens",
+     "type": {
+      "t": "fn",
+      "params": [
+       {
+        "name": "text",
+        "type": {
+         "t": "string"
+        }
+       }
+      ],
+      "ret": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "separator",
+     "type": {
+      "t": "string"
+     },
+     "default": "'\\n\\n'"
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "BuildResult"
+   }
+  }
+ ],
+ "types": {
+  "Vars": {
+   "kind": "alias",
+   "type": {
+    "t": "record",
+    "k": {
+     "t": "string"
+    },
+    "v": {
+     "t": "unknown",
+     "runtime": [
+      "int",
+      "str",
+      "bool",
+      "arr",
+      "obj"
+     ]
+    }
+   }
+  },
+  "RenderOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "escape",
+      "type": {
+       "t": "fn",
+       "params": [
+        {
+         "name": "value",
+         "type": {
+          "t": "string"
+         }
+        }
+       ],
+       "ret": {
+        "t": "string"
+       }
+      },
+      "optional": true
+     },
+     {
+      "name": "partials",
+      "type": {
+       "t": "record",
+       "k": {
+        "t": "string"
+       },
+       "v": {
+        "t": "string"
+       }
+      },
+      "optional": true
+     },
+     {
+      "name": "maxDepth",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "Section": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "name",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "content",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "priority",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "required",
+      "type": {
+       "t": "bool"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "BuildResult": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "included",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "dropped",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "tokens",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "buildPrompt",
+  "render"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\n// Given to you: the error types.\nexport class TemplateError extends Error {\n  override name = 'TemplateError';\n}\n\nexport class MissingVariableError extends TemplateError {\n  override name = 'MissingVariableError';\n  constructor(public readonly variable: string) {\n    super(`missing variable: ${variable}`);\n  }\n}\n\nexport type Vars = Record<string, unknown>;\nexport type RenderOptions = {\n  escape?: (value: string) => string; // L2\n  partials?: Record<string, string>; // L3\n  maxDepth?: number; // L3, default 10\n};\nexport type Section = { name: string; content: string; priority: number; required?: boolean };\nexport type BuildResult = { text: string; included: string[]; dropped: string[]; tokens: number };\n\n// L1 (blocks and escaping are L2, partials are L3)\nexport function render(template: string, vars: Vars, opts: RenderOptions = {}): string {\n  throw new Error('TODO');\n}\n\n// L3\nexport function buildPrompt(\n  sections: Section[],\n  budget: number,\n  countTokens: (text: string) => number,\n  separator = '\\n\\n',\n): BuildResult {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

@@ -1,0 +1,586 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "099-agent-budget-guard",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "runAgent": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "KillSwitch": [
+   "L3"
+  ],
+  "explain": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "KillSwitch",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": []
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "kill",
+     "mutates": true,
+     "params": [
+      {
+       "name": "reason",
+       "type": {
+        "t": "string"
+       },
+       "default": "'killed by operator'"
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "killed",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "reason",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "nullable",
+      "of": {
+       "t": "string"
+      },
+      "undef": true
+     }
+    }
+   ]
+  },
+  {
+   "kind": "function",
+   "name": "runAgent",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "llm",
+     "type": {
+      "t": "ref",
+      "name": "LLM"
+     }
+    },
+    {
+     "name": "tools",
+     "type": {
+      "t": "record",
+      "k": {
+       "t": "string"
+      },
+      "v": {
+       "t": "ref",
+       "name": "Tool"
+      }
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "GuardOptions"
+     }
+    }
+   ],
+   "ret": {
+    "t": "promise",
+    "of": {
+     "t": "ref",
+     "name": "RunResult"
+    }
+   },
+   "async": true
+  },
+  {
+   "kind": "function",
+   "name": "explain",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "result",
+     "type": {
+      "t": "ref",
+      "name": "RunResult"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  }
+ ],
+ "types": {
+  "LLM": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "history",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Observation"
+       }
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "ref",
+      "name": "LLMStep"
+     }
+    }
+   }
+  },
+  "Tool": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "args",
+      "type": {
+       "t": "record",
+       "k": {
+        "t": "string"
+       },
+       "v": {
+        "t": "unknown"
+       }
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "string"
+     }
+    }
+   }
+  },
+  "GuardOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "maxSteps",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "maxTokens",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "toolCosts",
+     "type": {
+      "t": "record",
+      "k": {
+       "t": "string"
+      },
+      "v": {
+       "t": "double"
+      }
+     },
+     "optional": true
+    },
+    {
+     "name": "maxCost",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "dangerousTools",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     },
+     "optional": true
+    },
+    {
+     "name": "confirm",
+     "type": {
+      "t": "fn",
+      "params": [
+       {
+        "name": "call",
+        "type": {
+         "t": "ref",
+         "name": "ToolCall"
+        }
+       }
+      ],
+      "ret": {
+       "t": "promise",
+       "of": {
+        "t": "bool"
+       }
+      }
+     },
+     "optional": true
+    },
+    {
+     "name": "killSwitch",
+     "type": {
+      "t": "ref",
+      "name": "KillSwitch"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "RunResult": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "reason",
+     "type": {
+      "t": "ref",
+      "name": "StopReason"
+     }
+    },
+    {
+     "name": "output",
+     "type": {
+      "t": "string"
+     },
+     "optional": true
+    },
+    {
+     "name": "steps",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "tokens",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "cost",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "trace",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "TraceEvent"
+      }
+     }
+    }
+   ]
+  },
+  "Observation": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "tool",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "result",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  },
+  "LLMStep": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "tokens",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "final",
+      "type": {
+       "t": "string"
+      },
+      "optional": true
+     },
+     {
+      "name": "toolCall",
+      "type": {
+       "t": "ref",
+       "name": "ToolCall"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "ToolCall": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "name",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "args",
+      "type": {
+       "t": "record",
+       "k": {
+        "t": "string"
+       },
+       "v": {
+        "t": "unknown"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "KillSwitch": {
+   "kind": "class"
+  },
+  "StopReason": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "done",
+     "max_steps",
+     "max_tokens",
+     "max_cost",
+     "killed",
+     "no_action"
+    ]
+   }
+  },
+  "TraceEvent": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "type",
+        "type": {
+         "t": "literal",
+         "values": [
+          "llm"
+         ]
+        }
+       },
+       {
+        "name": "step",
+        "type": {
+         "t": "int"
+        }
+       },
+       {
+        "name": "tokens",
+        "type": {
+         "t": "int"
+        }
+       },
+       {
+        "name": "totalTokens",
+        "type": {
+         "t": "int"
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "type",
+        "type": {
+         "t": "literal",
+         "values": [
+          "tool"
+         ]
+        }
+       },
+       {
+        "name": "step",
+        "type": {
+         "t": "int"
+        }
+       },
+       {
+        "name": "name",
+        "type": {
+         "t": "string"
+        }
+       },
+       {
+        "name": "cost",
+        "type": {
+         "t": "double"
+        }
+       },
+       {
+        "name": "totalCost",
+        "type": {
+         "t": "double"
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "type",
+        "type": {
+         "t": "literal",
+         "values": [
+          "denied"
+         ]
+        }
+       },
+       {
+        "name": "step",
+        "type": {
+         "t": "int"
+        }
+       },
+       {
+        "name": "name",
+        "type": {
+         "t": "string"
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "type",
+        "type": {
+         "t": "literal",
+         "values": [
+          "error"
+         ]
+        }
+       },
+       {
+        "name": "step",
+        "type": {
+         "t": "int"
+        }
+       },
+       {
+        "name": "name",
+        "type": {
+         "t": "string"
+        }
+       },
+       {
+        "name": "message",
+        "type": {
+         "t": "string"
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "type",
+        "type": {
+         "t": "literal",
+         "values": [
+          "stop"
+         ]
+        }
+       },
+       {
+        "name": "step",
+        "type": {
+         "t": "int"
+        }
+       },
+       {
+        "name": "reason",
+        "type": {
+         "t": "ref",
+         "name": "StopReason"
+        }
+       },
+       {
+        "name": "detail",
+        "type": {
+         "t": "string"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "throws": [],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type ToolCall = { name: string; args: Record<string, unknown> };\nexport type LLMStep = { tokens: number; final?: string; toolCall?: ToolCall };\nexport type Observation = { tool: string; result: string };\nexport type LLM = (history: Observation[]) => Promise<LLMStep>;\nexport type Tool = (args: Record<string, unknown>) => Promise<string>;\n\nexport type StopReason = 'done' | 'max_steps' | 'max_tokens' | 'max_cost' | 'killed' | 'no_action';\n\nexport type TraceEvent =\n  | { type: 'llm'; step: number; tokens: number; totalTokens: number }\n  | { type: 'tool'; step: number; name: string; cost: number; totalCost: number }\n  | { type: 'denied'; step: number; name: string }\n  | { type: 'error'; step: number; name: string; message: string }\n  | { type: 'stop'; step: number; reason: StopReason; detail: string };\n\nexport interface RunResult {\n  reason: StopReason;\n  output?: string;\n  steps: number;\n  tokens: number;\n  cost: number;\n  trace: TraceEvent[];\n}\n\nexport interface GuardOptions {\n  maxSteps: number;\n  maxTokens: number;\n  toolCosts?: Record<string, number>; // L2\n  maxCost?: number; // L2, default Infinity\n  dangerousTools?: string[]; // L2\n  confirm?: (call: ToolCall) => Promise<boolean>; // L2\n  killSwitch?: KillSwitch; // L3\n}\n\n// L3\nexport class KillSwitch {\n  kill(reason = 'killed by operator'): void {\n    throw new Error('TODO');\n  }\n\n  get killed(): boolean {\n    throw new Error('TODO');\n  }\n\n  get reason(): string | undefined {\n    throw new Error('TODO');\n  }\n}\n\n// L1 (L2 and L3 add options)\nexport async function runAgent(llm: LLM, tools: Record<string, Tool>, opts: GuardOptions): Promise<RunResult> {\n  throw new Error('TODO');\n}\n\n// L3\nexport function explain(result: RunResult): string {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

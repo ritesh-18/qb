@@ -1,6 +1,6 @@
 import { sql } from 'drizzle-orm';
 import { boolean, index, integer, jsonb, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
-import type { FileMap, InterviewBrief, InterviewReport, JobProfile, LevelResult, ReminderPrefs, ResumeProfile, TestResult, VerifyReport } from '@qbank/shared';
+import type { BridgeConfig, FileMap, InterviewBrief, Language, LevelId, InterviewReport, JobProfile, LevelResult, ReminderPrefs, ResumeProfile, TestResult, VerifyReport } from '@qbank/shared';
 
 const ts = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
 const created = () => ts('created_at').notNull().defaultNow();
@@ -16,6 +16,8 @@ export const users = pgTable('users', {
   timezone: text('timezone').notNull().default('Asia/Kolkata'),
   reminderPrefs: jsonb('reminder_prefs').$type<ReminderPrefs>().notNull(),
   disabledAt: ts('disabled_at'),
+  /** Language of the user's last run; the default on questions that support it. */
+  preferredLanguage: text('preferred_language').$type<Language>(),
   lastActiveAt: ts('last_active_at'),
   createdAt: created(),
 });
@@ -72,7 +74,13 @@ export const questions = pgTable(
     source: text('source', { enum: ['git', 'community'] }).notNull().default('git'),
     authorId: uuid('author_id').references(() => users.id, { onDelete: 'set null' }),
     published: boolean('published').notNull().default(true),
-    checkFiles: jsonb('check_files').$type<FileMap>().notNull().default({}), // hidden checks of community questions
+    checkFiles: jsonb('check_files').$type<FileMap>().notNull().default({}), // hidden checks (sent with check-mode runs, never to the browser)
+    // Other languages (from the question folder's starters/, solutions/<lang>/ and bridge.json). TS stays in the columns above.
+    langStarters: jsonb('lang_starters').$type<Partial<Record<Language, FileMap>>>().notNull().default({}),
+    langSolutions: jsonb('lang_solutions').$type<Partial<Record<Language, FileMap>>>().notNull().default({}),
+    bridge: jsonb('bridge').$type<BridgeConfig>(),
+    languages: text('languages').array().$type<Language[]>().notNull().default(sql`'{ts}'::text[]`),
+    langLevels: jsonb('lang_levels').$type<Partial<Record<Language, LevelId[]>>>().notNull().default({}),
     lastVerify: jsonb('last_verify').$type<VerifyReport>(),
     verifiedHash: text('verified_hash'), // contentHash at the time of a passing verify
     createdAt: created(),
@@ -89,6 +97,7 @@ export const submissions = pgTable(
     questionId: text('question_id').notNull().references(() => questions.id),
     mode: text('mode', { enum: ['run', 'check'] }).notNull(),
     level: text('level', { enum: ['L1', 'L2', 'L3'] }), // level mode: which level was run (null = all)
+    language: text('language').$type<Language>().notNull().default('ts'),
     status: text('status', { enum: ['queued', 'running', 'passed', 'failed', 'error', 'timeout'] }).notNull(),
     passed: integer('passed'),
     failed: integer('failed'),
@@ -122,7 +131,8 @@ export const progress = pgTable(
     bestPassed: integer('best_passed').notNull().default(0),
     bestTotal: integer('best_total').notNull().default(0),
     levels: jsonb('levels').$type<LevelResult[]>().notNull().default([]),
-    draftFiles: jsonb('draft_files').$type<FileMap>(),
+    draftFiles: jsonb('draft_files').$type<FileMap>(), // TypeScript draft
+    langDrafts: jsonb('lang_drafts').$type<Partial<Record<Language, FileMap>>>().notNull().default({}), // other languages
     revealedAt: ts('revealed_at'),
     hintsUsed: integer('hints_used').notNull().default(0), // AI hints asked for this question
     solvedAt: ts('solved_at'),
@@ -208,6 +218,8 @@ export const interviews = pgTable(
     questionId: text('question_id').references(() => questions.id, { onDelete: 'set null' }),
     questionTitle: text('question_title').notNull(),
     track: text('track'),
+    /** Coding rounds: the language the candidate codes in (updated when they switch). */
+    language: text('language').$type<Language>().notNull().default('ts'),
     durationMin: integer('duration_min').notNull(),
     voice: boolean('voice').notNull().default(true),
     status: text('status', { enum: ['active', 'completed', 'abandoned'] }).notNull().default('active'),

@@ -1,0 +1,127 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "098-course-schedule",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "canFinish": [
+   "L1",
+   "L2"
+  ],
+  "findCycle": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "canFinish",
+   "user": true,
+   "mutates": false,
+   "volatile": true,
+   "params": [
+    {
+     "name": "numCourses",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "prerequisites",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "tuple",
+       "items": [
+        {
+         "t": "int"
+        },
+        {
+         "t": "int"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "bool"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "findCycle",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "numCourses",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "prerequisites",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "tuple",
+       "items": [
+        {
+         "t": "int"
+        },
+        {
+         "t": "int"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "nullable",
+    "of": {
+     "t": "array",
+     "of": {
+      "t": "int"
+     }
+    }
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "canFinish"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// A prerequisite [a, b] means: you must take course b before course a.\n\n// L1 and L2: can every course be finished? L2 adds 100,000 courses in one long chain,\n// so avoid deep recursion. Throws RangeError for course ids outside 0..numCourses-1.\nexport function canFinish(numCourses: number, prerequisites: [number, number][]): boolean {\n  throw new Error('TODO');\n}\n\n// L3: return one cycle [c0, c1, ..., ck] where each course is a prerequisite of the\n// next one and ck is a prerequisite of c0, or null if there is no cycle.\nexport function findCycle(numCourses: number, prerequisites: [number, number][]): number[] | null {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

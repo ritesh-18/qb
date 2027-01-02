@@ -1,0 +1,112 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "015-longest-substring-no-repeat",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "lengthOfLongestSubstring": [
+   "L1",
+   "L2"
+  ],
+  "longestUniqueSubstring": [
+   "L2"
+  ],
+  "longestWithAtMostKDistinct": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "lengthOfLongestSubstring",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "s",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "longestUniqueSubstring",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "s",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "longestWithAtMostKDistinct",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "s",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "longestWithAtMostKDistinct"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1 (must be O(n) for L2)\nexport function lengthOfLongestSubstring(s: string): number {\n  throw new Error('TODO');\n}\n\n// L2\nexport function longestUniqueSubstring(s: string): string {\n  throw new Error('TODO');\n}\n\n// L3\nexport function longestWithAtMostKDistinct(s: string, k: number): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

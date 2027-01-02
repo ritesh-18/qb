@@ -1,0 +1,454 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "098-gradient-check",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "Value": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "numericalGradient": [
+   "L3"
+  ],
+  "relativeError": [
+   "L3"
+  ],
+  "gradCheck": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "Value",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "data",
+      "type": {
+       "t": "double"
+      }
+     },
+     {
+      "name": "prev",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Value"
+       }
+      },
+      "default": "[]"
+     },
+     {
+      "name": "op",
+      "type": {
+       "t": "string"
+      },
+      "default": "''"
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "data",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "grad",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "op",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "prev",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Value"
+      }
+     }
+    }
+   ],
+   "methods": [
+    {
+     "name": "add",
+     "mutates": false,
+     "params": [
+      {
+       "name": "other",
+       "type": {
+        "t": "ref",
+        "name": "Operand"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Value"
+     }
+    },
+    {
+     "name": "mul",
+     "mutates": false,
+     "params": [
+      {
+       "name": "other",
+       "type": {
+        "t": "ref",
+        "name": "Operand"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Value"
+     }
+    },
+    {
+     "name": "backward",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "neg",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "ref",
+      "name": "Value"
+     }
+    },
+    {
+     "name": "sub",
+     "mutates": false,
+     "params": [
+      {
+       "name": "other",
+       "type": {
+        "t": "ref",
+        "name": "Operand"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Value"
+     }
+    },
+    {
+     "name": "pow",
+     "mutates": true,
+     "params": [
+      {
+       "name": "n",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Value"
+     }
+    },
+    {
+     "name": "div",
+     "mutates": false,
+     "params": [
+      {
+       "name": "other",
+       "type": {
+        "t": "ref",
+        "name": "Operand"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Value"
+     }
+    },
+    {
+     "name": "exp",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "ref",
+      "name": "Value"
+     }
+    },
+    {
+     "name": "tanh",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "ref",
+      "name": "Value"
+     }
+    },
+    {
+     "name": "relu",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "ref",
+      "name": "Value"
+     }
+    },
+    {
+     "name": "topo",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Value"
+      }
+     }
+    },
+    {
+     "name": "zeroGrad",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "void"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "function",
+   "name": "numericalGradient",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "f",
+     "type": {
+      "t": "fn",
+      "params": [
+       {
+        "name": "xs",
+        "type": {
+         "t": "array",
+         "of": {
+          "t": "int"
+         }
+        }
+       }
+      ],
+      "ret": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "xs",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "eps",
+     "type": {
+      "t": "int"
+     },
+     "default": "1e-5"
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "double"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "relativeError",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "gradCheck",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "build",
+     "type": {
+      "t": "fn",
+      "params": [
+       {
+        "name": "vs",
+        "type": {
+         "t": "array",
+         "of": {
+          "t": "ref",
+          "name": "Value"
+         }
+        }
+       }
+      ],
+      "ret": {
+       "t": "ref",
+       "name": "Value"
+      }
+     }
+    },
+    {
+     "name": "xs",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "eps",
+        "type": {
+         "t": "int"
+        },
+        "optional": true
+       },
+       {
+        "name": "tol",
+        "type": {
+         "t": "double"
+        },
+        "optional": true
+       }
+      ]
+     },
+     "default": "{}"
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "GradCheckResult"
+   }
+  }
+ ],
+ "types": {
+  "Value": {
+   "kind": "class"
+  },
+  "Operand": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "ref",
+      "name": "Value"
+     },
+     {
+      "t": "int"
+     }
+    ]
+   }
+  },
+  "GradCheckResult": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "ok",
+     "type": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "maxRelError",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "analytic",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    },
+    {
+     "name": "numeric",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "throws": [
+  "Value",
+  "gradCheck",
+  "numericalGradient"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\ntype Operand = Value | number;\n\nexport class Value {\n  data: number = 0;\n  grad = 0;\n  readonly op: string = '';\n  readonly prev: readonly Value[] = [];\n\n  constructor(data: number, prev: Value[] = [], op = '') {\n    throw new Error('TODO: implement Value');\n  }\n\n  // L1\n  add(other: Operand): Value {\n    throw new Error('TODO');\n  }\n\n  mul(other: Operand): Value {\n    throw new Error('TODO');\n  }\n\n  backward(): void {\n    throw new Error('TODO');\n  }\n\n  // L2\n  neg(): Value {\n    throw new Error('TODO');\n  }\n\n  sub(other: Operand): Value {\n    throw new Error('TODO');\n  }\n\n  pow(n: number): Value {\n    throw new Error('TODO');\n  }\n\n  div(other: Operand): Value {\n    throw new Error('TODO');\n  }\n\n  exp(): Value {\n    throw new Error('TODO');\n  }\n\n  tanh(): Value {\n    throw new Error('TODO');\n  }\n\n  relu(): Value {\n    throw new Error('TODO');\n  }\n\n  topo(): Value[] {\n    throw new Error('TODO');\n  }\n\n  zeroGrad(): void {\n    throw new Error('TODO');\n  }\n}\n\n// L3\nexport function numericalGradient(f: (xs: number[]) => number, xs: number[], eps = 1e-5): number[] {\n  throw new Error('TODO');\n}\n\nexport interface GradCheckResult {\n  ok: boolean;\n  maxRelError: number;\n  analytic: number[];\n  numeric: number[];\n}\n\nexport function relativeError(a: number, b: number): number {\n  throw new Error('TODO');\n}\n\nexport function gradCheck(build: (vs: Value[]) => Value, xs: number[], opts: { eps?: number; tol?: number } = {}): GradCheckResult {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

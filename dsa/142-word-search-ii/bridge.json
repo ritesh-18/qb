@@ -1,0 +1,142 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "142-word-search-ii",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "findWords": [
+   "L1",
+   "L2"
+  ],
+  "findWordsWithPaths": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "findWords",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "board",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     }
+    },
+    {
+     "name": "words",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "findWordsWithPaths",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "board",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     }
+    },
+    {
+     "name": "words",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "map",
+    "k": {
+     "t": "string"
+    },
+    "v": {
+     "t": "array",
+     "of": {
+      "t": "ref",
+      "name": "Cell"
+     }
+    }
+   }
+  }
+ ],
+ "types": {
+  "Cell": {
+   "kind": "alias",
+   "type": {
+    "t": "tuple",
+    "items": [
+     {
+      "t": "int"
+     },
+     {
+      "t": "int"
+     }
+    ]
+   }
+  }
+ },
+ "throws": [],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\nexport type Cell = [row: number, col: number];\n\n// L1 (L2 is the same function, fast enough for the worst-case board)\nexport function findWords(board: string[][], words: string[]): string[] {\n  throw new Error('TODO');\n}\n\n// L3\nexport function findWordsWithPaths(board: string[][], words: string[]): Map<string, Cell[]> {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

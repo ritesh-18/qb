@@ -1,7 +1,8 @@
 // End-to-end smoke test against a running stack (API + worker + Postgres + Redis + Mailpit).
 //   node scripts/smoke.mjs [baseUrl]        default http://localhost:4000
 // Needs the seeded admin (npm run seed). Reads solutions from CONTENT_DIR (default: ../.. from here).
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -55,6 +56,10 @@ async function waitFor(client, id, ms = 60_000) {
 }
 
 const read = (p) => readFileSync(join(CONTENT, p), 'utf8');
+const tsToJs = (src) => {
+  const ts = createRequire(import.meta.url)('typescript');
+  return ts.transpileModule(src, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText;
+};
 
 async function aiChat(client, body) {
   const headers = { 'content-type': 'application/json', origin: 'http://localhost:5180', 'x-requested-with': 'qbank', cookie: client.cookie };
@@ -170,6 +175,48 @@ async function main() {
   check('path traversal in file names rejected', (await user.post('/submissions', { questionId: 'dsa/001-two-sum', mode: 'run', files: { '../x.ts': 'x' } })).status === 400);
   check('history lists submissions', (await user.get('/submissions?questionId=sde/001-lru-cache')).json.submissions.length === 2);
 
+  console.log('\nLanguages');
+  check('detail lists languages (TypeScript first)', Array.isArray(detail.json.languages) && detail.json.languages[0] === 'ts' && typeof detail.json.langStarters === 'object' && typeof detail.json.langLevels === 'object' && typeof detail.json.progress.langDrafts === 'object', JSON.stringify({ languages: detail.json.languages, langLevels: detail.json.langLevels }));
+  check('detail never exposes hidden checks or other-language solutions', !('checkFiles' in bug.json) && !('langSolutions' in bug.json) && !('bridge' in bug.json));
+  check('submission stores and returns its language', starter.json.language === 'ts' && so.language === 'ts', JSON.stringify({ a: starter.json.language, b: so.language }));
+  check('history items carry the language', (await user.get('/submissions?questionId=sde/001-lru-cache')).json.submissions.every((s) => s.language === 'ts'));
+  check('preferred language remembered after a run', (await user.get('/auth/me')).json.user.preferredLanguage === 'ts' && (await user.get('/questions/sde/002-lfu-cache')).json.preferredLanguage === 'ts');
+  const noLang = detail.json.languages.includes('python') ? null : await user.post('/submissions', { questionId: 'sde/001-lru-cache', mode: 'run', files: { 'solution.py': 'pass' }, language: 'python' });
+  check('unsupported language for the question -> 400', !noLang || (noLang.status === 400 && /Python/.test(noLang.json?.message ?? '')), JSON.stringify(noLang?.json));
+  check('unknown language -> 400', (await user.post('/submissions', { questionId: 'sde/001-lru-cache', mode: 'run', files: { 'index.ts': 'x' }, language: 'ruby' })).status === 400);
+  const wrongName = await user.post('/submissions', { questionId: 'sde/001-lru-cache', mode: 'run', files: { 'index.py': 'x' }, language: 'ts' });
+  check('file names must match the language -> 400', wrongName.status === 400 && /TypeScript/.test(wrongName.json?.message ?? ''), JSON.stringify(wrongName.json));
+  const pyDraft = detail.json.languages.includes('python') ? null : await user.put('/questions/sde/001-lru-cache/draft', { files: { 'solution.py': 'pass' }, language: 'python' });
+  check('draft in an unsupported language -> 400', !pyDraft || pyDraft.status === 400, JSON.stringify(pyDraft?.json));
+  const solPy = await user.get('/questions/sde/002-lfu-cache/solution?language=python');
+  check('solution in a missing language falls back to TypeScript', solPy.status === 200 && solPy.json.language === 'ts' && solPy.json.fallback === true && Object.keys(solPy.json.solutionFiles).length > 0, JSON.stringify(solPy.json).slice(0, 200));
+  const solTs = await user.get('/questions/sde/002-lfu-cache/solution');
+  check('solution defaults to TypeScript', solTs.json?.language === 'ts' && solTs.json.fallback === false);
+  // Questions with bridge.json (dsa/ai): whatever the content says must be consistent.
+  const multi = (await user.get('/questions/dsa/001-two-sum')).json;
+  const consistent = multi.languages.every((l) => l === 'ts' || (multi.langStarters[l] && Object.keys(multi.langStarters[l]).length === 1)) && Object.keys(multi.langLevels).every((l) => multi.languages.includes(l));
+  check(`dsa/001 languages consistent (${multi.languages.join(', ')})`, consistent, JSON.stringify({ languages: multi.languages, langLevels: multi.langLevels, starters: Object.keys(multi.langStarters) }));
+  const unsupportedLevel = multi.languages.find((l) => l !== 'ts' && multi.langLevels[l] && multi.langLevels[l].length < 3);
+  if (unsupportedLevel) {
+    const lvl = ['L1', 'L2', 'L3'].find((x) => !multi.langLevels[unsupportedLevel].includes(x));
+    const starterFile = Object.keys(multi.langStarters[unsupportedLevel])[0];
+    const r = await user.post('/submissions', { questionId: 'dsa/001-two-sum', mode: 'run', files: { [starterFile]: 'x' }, language: unsupportedLevel, level: lvl });
+    check(`level ${lvl} unsupported in ${unsupportedLevel} -> 400`, r.status === 400, JSON.stringify(r.json));
+  }
+  // Real runs through the language bridge: the reference solution in each language must pass the TS tests.
+  const SOL = { js: null, python: 'solutions/python/solution.py', java: 'solutions/java/Solution.java', cpp: 'solutions/cpp/solution.cpp' };
+  const bridged = multi.languages.filter((l) => l !== 'ts' && existsSync(join(CONTENT, 'dsa/001-two-sum', SOL[l] ?? 'starters/index.js')));
+  for (const lang of bridged) {
+    const file = Object.keys(multi.langStarters[lang])[0];
+    const code = lang === 'js' ? tsToJs(read('dsa/001-two-sum/solution/index.ts')) : read(`dsa/001-two-sum/${SOL[lang]}`);
+    const sub = await admin.post('/submissions', { questionId: 'dsa/001-two-sum', mode: 'run', files: { [file]: code }, language: lang });
+    const res = sub.status === 201 ? await waitFor(admin, sub.json.id, 180_000) : sub.json;
+    check(`${lang}: reference solution passes through the bridge (${res?.passed}/${res?.total})`, res?.status === 'passed' && res.language === lang, JSON.stringify({ status: res?.status, error: res?.error?.slice?.(0, 300), tests: res?.tests?.filter((t) => t.status === 'failed').slice(0, 2) }));
+  }
+  const pyBroken = await admin.post('/submissions', { questionId: 'dsa/001-two-sum', mode: 'run', files: { 'solution.py': 'def two_sum(nums, target)\n    return None\n' }, language: 'python' });
+  const pyErr = await waitFor(admin, pyBroken.json.id, 120_000);
+  check('python: a syntax error is reported clearly', pyErr?.status === 'error' && /SyntaxError/.test(pyErr.error ?? ''), JSON.stringify({ status: pyErr?.status, error: pyErr?.error?.slice?.(0, 200) }));
+
   console.log('\nAI assistant (mock provider)');
   const ai = (await user.get('/ai/status')).json;
   if (!ai?.enabled) {
@@ -208,6 +255,7 @@ async function main() {
     check('question must fit the round', (await user.post('/interviews', { kind: 'coding', questionId: 'puzzles/01-25-horses', durationMin: 15 })).status === 400);
     const iv = await user.post('/interviews', { kind: 'coding', questionId: 'dsa/001-two-sum', durationMin: 15, voice: true });
     check('start coding interview', iv.status === 201 && iv.json.status === 'active' && iv.json.questionSlug === '001-two-sum' && iv.json.turns.length === 0, JSON.stringify(iv.json).slice(0, 200));
+    check('coding interview records its language (ts by default)', iv.json.language === 'ts', JSON.stringify(iv.json.language));
     const open = await ivTurn(user, iv.json.id, { message: '' });
     check('interviewer opens (streamed)', open.events[0]?.type === 'start' && open.events.some((e) => e.type === 'delta') && /Maya/.test(open.done?.turn.content ?? ''), JSON.stringify(open.events.at(-1)).slice(0, 200));
     check('empty answer rejected after the opening', (await ivTurn(user, iv.json.id, { message: '' })).status === 400);

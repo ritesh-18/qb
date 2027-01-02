@@ -2,13 +2,15 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { Check, CircleAlert, Code2, FileCode2, FileText, History, KeyRound, Lightbulb, Loader2, Lock, NotebookPen, RotateCcw, SearchCode, Sparkles } from 'lucide-react';
-import { questionLevelIds, type FileMap, type LevelId, type QuestionDetail, type Submission } from '@qbank/shared';
+import { LANGUAGE_LABELS, questionLevelIds, type FileMap, type Language, type LevelId, type QuestionDetail, type Submission } from '@qbank/shared';
 import { api, errorMessage } from '@/lib/api';
 import { FINAL_STATUSES, keys, useSubmission } from '@/lib/queries';
 import { cn } from '@/lib/utils';
 import { levelFiles, useDraft, type SaveState } from '@/hooks/useDraft';
 import { levelState, splitReadme } from '@/lib/levels';
 import { LevelBar } from './LevelBar';
+import { LanguagePicker } from './LanguagePicker';
+import { levelBlocked, mainFile, pickLanguage, rememberLanguage, starterFor } from '@/lib/languages';
 import { aiPanel, useAiPageContext } from '@/hooks/useAi';
 import { useAiStatus } from '@/lib/ai';
 import { nextHintStep } from '@/components/ai/AiPanel';
@@ -65,7 +67,34 @@ export default function CodeQuestion({ q }: { q: QuestionDetail }) {
     localStorage.setItem(levelKey, l);
   };
   const [showAllLevels, setShowAllLevels] = useState(false);
-  const draft = useDraft(q, levelIds);
+  // Language: each one keeps its own draft; the choice is remembered per question and as the default elsewhere.
+  const [language, setLanguageState] = useState<Language>(() => pickLanguage(q));
+  const multiLang = q.languages.length > 1;
+  const blockedLevels = useMemo(() => {
+    const out: Partial<Record<LevelId, string>> = {};
+    for (const id of levelIds) {
+      const why = levelBlocked(q, language, id);
+      if (why) out[id] = why;
+    }
+    return out;
+  }, [q, language, levelIds]);
+  const setLanguage = (l: Language) => {
+    setLanguageState(l);
+    rememberLanguage(q.id, l);
+    if (levelMode && levelBlocked(q, l, level)) {
+      const ok = levelIds.find((id) => !levelBlocked(q, l, id));
+      if (ok) setLevel(ok);
+    }
+  };
+  // A level the language can't run (e.g. restored from storage): move to one it can.
+  useEffect(() => {
+    if (!levelMode || !blockedLevels[level]) return;
+    const ok = levelIds.find((id) => !blockedLevels[id]);
+    if (ok) setLevelState(ok);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [blockedLevels]);
+  const draft = useDraft(q, levelIds, language);
+  const starter = useMemo(() => starterFor(q, language), [q, language]);
   const currentFiles = useMemo(() => (levelMode ? levelFiles(draft.files, level) : draft.files), [levelMode, draft.files, level]);
   const readme = useMemo(() => splitReadme(q.readme), [q.readme]);
   const aiStatus = useAiStatus();
@@ -78,35 +107,39 @@ export default function CodeQuestion({ q }: { q: QuestionDetail }) {
   const [confirmReset, setConfirmReset] = useState(false);
   // One "last run" per level, so switching levels shows that level's result.
   const [submissionIds, setSubmissionIds] = useState<Record<string, string>>({});
-  const runKey = levelMode ? level : 'all';
+  const runKey = `${language}:${levelMode ? level : 'all'}`;
   const submissionId = submissionIds[runKey] ?? null;
   const sub = useSubmission(submissionId);
 
-  const starterNames = useMemo(() => Object.keys(q.starterFiles), [q.starterFiles]);
+  const starterNames = useMemo(() => Object.keys(starter), [starter]);
   const testNames = useMemo(() => Object.keys(q.testFiles), [q.testFiles]);
-  const [active, setActive] = useState(() => `src/${starterNames.includes('index.ts') ? 'index.ts' : (starterNames[0] ?? 'index.ts')}`);
+  const main = mainFile(language, starterNames);
+  const [activeChoice, setActive] = useState(() => `src/${main}`);
 
   const editorFiles: EditorFile[] = useMemo(
     () => [
       ...Object.entries(currentFiles)
-        .sort(([a], [b]) => (a === 'index.ts' ? -1 : b === 'index.ts' ? 1 : a.localeCompare(b)))
+        .sort(([a], [b]) => (a === main ? -1 : b === main ? 1 : a.localeCompare(b)))
         .map(([name, value]) => ({ path: `src/${name}`, value })),
       ...Object.entries(q.testFiles).map(([name, value]) => ({ path: `tests/${name}`, value, readOnly: true })),
     ],
-    [currentFiles, q.testFiles],
+    [currentFiles, q.testFiles, main],
   );
+  // After a language switch the chosen file may not exist: fall back to the language's main file.
+  const active = editorFiles.some((f) => f.path === activeChoice) ? activeChoice : `src/${main}`;
 
   const run = useMutation({
     mutationFn: (mode: 'run' | 'check') =>
       api.post<Submission>('/submissions', {
         questionId: q.id,
         mode,
-        files: levelMode ? levelFiles(draft.latest.current, level) : draft.latest.current,
+        files: levelMode ? levelFiles(draft.current(), level) : draft.current(),
         level: levelMode ? level : null,
+        language,
       }),
     onSuccess: (s) => {
       qc.setQueryData(keys.submission(s.id), s);
-      setSubmissionIds((m) => ({ ...m, [s.level ?? 'all']: s.id }));
+      setSubmissionIds((m) => ({ ...m, [`${s.language ?? 'ts'}:${s.level ?? 'all'}`]: s.id }));
     },
     onError: (e) => toast.error("Couldn't start the run", { description: errorMessage(e) }),
   });
@@ -114,13 +147,17 @@ export default function CodeQuestion({ q }: { q: QuestionDetail }) {
   const startRun = useCallback(
     (mode: 'run' | 'check') => {
       if (run.isPending || sub.data?.status === 'queued' || sub.data?.status === 'running') return;
+      if (levelMode && blockedLevels[level]) {
+        toast.error(`${level} can't run in ${LANGUAGE_LABELS[language]}`, { description: blockedLevels[level] });
+        return;
+      }
       setCollapsed(false);
       setBottomTab('result');
       if (!isWide) setMobilePane('code');
       if (draft.state === 'dirty') void draft.saveNow();
       run.mutate(mode);
     },
-    [run, sub.data?.status, draft, isWide],
+    [run, sub.data?.status, draft, isWide, levelMode, blockedLevels, level, language],
   );
 
   // Shortcuts, both inside Monaco (commands) and on the rest of the page.
@@ -153,7 +190,8 @@ export default function CodeQuestion({ q }: { q: QuestionDetail }) {
     track: q.track,
     kind: q.kind,
     level: levelMode ? level : null,
-    getFiles: () => (levelMode ? levelFiles(draft.latest.current, level) : draft.latest.current),
+    language,
+    getFiles: () => (levelMode ? levelFiles(draft.current(), level) : draft.current()),
     lastRun: sub.data && FINAL_STATUSES.has(sub.data.status) ? { id: sub.data.id, status: sub.data.status } : null,
   });
 
@@ -247,7 +285,7 @@ export default function CodeQuestion({ q }: { q: QuestionDetail }) {
         </div>
       </TabsContent>
       <TabsContent value="solution" className="min-h-0 flex-1 overflow-y-auto scroll-thin">
-        <SolutionTab q={q} />
+        <SolutionTab q={q} language={language} />
       </TabsContent>
       <TabsContent value="submissions" className="min-h-0 flex-1 overflow-y-auto scroll-thin">
         <SubmissionsTab questionId={q.id} />
@@ -283,7 +321,7 @@ export default function CodeQuestion({ q }: { q: QuestionDetail }) {
       {levelMode && levelIds.indexOf(level) > 0 && (() => {
         const prev = levelIds[levelIds.indexOf(level) - 1]!;
         const prevFiles = levelFiles(draft.files, prev);
-        if (!sameFiles(currentFiles, q.starterFiles) || sameFiles(prevFiles, q.starterFiles)) return null;
+        if (blockedLevels[prev] || !sameFiles(currentFiles, starter) || sameFiles(prevFiles, starter)) return null;
         return (
           <Tooltip content={`Copy your ${prev} code into ${level} and keep going from there`}>
             <Button
@@ -303,7 +341,8 @@ export default function CodeQuestion({ q }: { q: QuestionDetail }) {
         );
       })()}
       <SaveIndicator state={draft.state} />
-      <Tooltip content={levelMode ? `Reset ${level} to the starter code` : 'Reset to starter code'}>
+      <LanguagePicker languages={q.languages} value={language} onChange={setLanguage} />
+      <Tooltip content={`${levelMode ? `Reset ${level}` : 'Reset'}${multiLang ? ` (${LANGUAGE_LABELS[language]})` : ''} to the starter code`}>
         <Button variant="ghost" size="icon-sm" onClick={() => setConfirmReset(true)} aria-label="Reset to starter">
           <RotateCcw />
         </Button>
@@ -324,8 +363,8 @@ export default function CodeQuestion({ q }: { q: QuestionDetail }) {
           {fileTabs}
           <div className="min-h-0 flex-1">
             <MultiFileEditor
-              key={levelMode ? level : 'all'}
-              root={levelMode ? `file:///q/${level}/` : 'file:///q/'}
+              key={`${language}:${levelMode ? level : 'all'}`}
+              root={`file:///q/${language}/${levelMode ? `${level}/` : ''}`}
               files={editorFiles}
               active={active}
               onChange={(p, v) => {
@@ -386,7 +425,7 @@ export default function CodeQuestion({ q }: { q: QuestionDetail }) {
           {levelMode ? `${MOD}+Enter runs ${level}` : `${testNames.length} test file${testNames.length === 1 ? '' : 's'} · ${MOD}+Enter to run`}
         </span>
       </QuestionHeader>
-      {levelMode && <LevelBar ids={levelIds} titles={q.levels} results={q.progress.levels} active={level} onChange={setLevel} />}
+      {levelMode && <LevelBar ids={levelIds} titles={q.levels} results={q.progress.levels} active={level} onChange={setLevel} disabled={blockedLevels} />}
       {!isWide && (
         <div className="flex shrink-0 gap-1 border-b border-border p-1.5">
           {(['problem', 'code'] as const).map((p) => (
@@ -415,8 +454,12 @@ export default function CodeQuestion({ q }: { q: QuestionDetail }) {
       <ConfirmDialog
         open={confirmReset}
         onOpenChange={setConfirmReset}
-        title={levelMode ? `Reset ${level} to the starter code?` : 'Reset to the starter code?'}
-        description={levelMode ? `This throws away your ${level} code. Your other levels are kept. It can't be undone.` : "This throws away your current code in every file and clears the saved draft. It can't be undone."}
+        title={`${levelMode ? `Reset ${level}` : 'Reset'}${multiLang ? ` (${LANGUAGE_LABELS[language]})` : ''} to the starter code?`}
+        description={
+          (levelMode ? `This throws away your ${level} code. Your other levels are kept.` : 'This throws away your current code in every file and clears the saved draft.') +
+          (multiLang ? ` Your code in other languages is kept.` : '') +
+          " It can't be undone."
+        }
         confirmLabel="Reset code"
         destructive
         onConfirm={() => {

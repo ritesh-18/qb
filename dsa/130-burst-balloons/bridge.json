@@ -1,0 +1,96 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "130-burst-balloons",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "maxCoins": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "burstOrder": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "maxCoins",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "burstOrder",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "int"
+    }
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "maxCoins"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1 (and L2: up to 400 balloons, well under 1.5 s)\nexport function maxCoins(nums: number[]): number {\n  throw new Error('TODO');\n}\n\n// L3: the indices of nums in the order to burst them, achieving maxCoins(nums).\nexport function burstOrder(nums: number[]): number[] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

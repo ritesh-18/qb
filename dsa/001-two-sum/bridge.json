@@ -1,0 +1,209 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "001-two-sum",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "twoSum": [
+   "L1",
+   "L2"
+  ],
+  "twoSumSorted": [
+   "L2"
+  ],
+  "twoSumAllPairs": [
+   "L3"
+  ],
+  "TwoSumStream": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "twoSum",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "target",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "nullable",
+    "of": {
+     "t": "tuple",
+     "items": [
+      {
+       "t": "int"
+      },
+      {
+       "t": "int"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "twoSumSorted",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "sorted",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "target",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "nullable",
+    "of": {
+     "t": "tuple",
+     "items": [
+      {
+       "t": "int"
+      },
+      {
+       "t": "int"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "twoSumAllPairs",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "target",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "tuple",
+     "items": [
+      {
+       "t": "int"
+      },
+      {
+       "t": "int"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "class",
+   "name": "TwoSumStream",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": []
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "add",
+     "mutates": true,
+     "params": [
+      {
+       "name": "n",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "find",
+     "mutates": true,
+     "params": [
+      {
+       "name": "target",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {},
+ "throws": [],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n/** L1 (and L2: must be O(n)). Indices [i, j] with i < j, or null. */\nexport function twoSum(nums: number[], target: number): [number, number] | null {\n  throw new Error('TODO');\n}\n\n/** L2: input is sorted ascending. O(1) extra space. */\nexport function twoSumSorted(sorted: number[], target: number): [number, number] | null {\n  throw new Error('TODO');\n}\n\n/** L3: every distinct value pair [a, b] with a <= b, sorted by a. */\nexport function twoSumAllPairs(nums: number[], target: number): [number, number][] {\n  throw new Error('TODO');\n}\n\n/** L3: numbers arrive one at a time. */\nexport class TwoSumStream {\n  add(n: number): void {\n    throw new Error('TODO');\n  }\n\n  find(target: number): boolean {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

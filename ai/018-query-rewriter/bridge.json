@@ -1,0 +1,503 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "018-query-rewriter",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "buildRewritePrompt": [
+   "L1"
+  ],
+  "QueryRewriter": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "buildExpandPrompt": [
+   "L2"
+  ],
+  "parseQueryList": [
+   "L2"
+  ],
+  "buildHydePrompt": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "buildRewritePrompt",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "history",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Turn"
+      }
+     }
+    },
+    {
+     "name": "question",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "maxHistory",
+     "type": {
+      "t": "int"
+     },
+     "default": "6"
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "buildExpandPrompt",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "question",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "n",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "parseQueryList",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "buildHydePrompt",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "question",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "class",
+   "name": "QueryRewriter",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "RewriterOptions"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "rewrite",
+     "mutates": false,
+     "params": [
+      {
+       "name": "history",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "ref",
+         "name": "Turn"
+        }
+       }
+      },
+      {
+       "name": "question",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "string"
+      }
+     },
+     "async": true
+    },
+    {
+     "name": "expand",
+     "mutates": true,
+     "params": [
+      {
+       "name": "question",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "n",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     "async": true
+    },
+    {
+     "name": "multiSearch",
+     "mutates": true,
+     "params": [
+      {
+       "name": "question",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "n",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "k",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Scored"
+       }
+      }
+     },
+     "async": true
+    },
+    {
+     "name": "hydeSearch",
+     "mutates": true,
+     "params": [
+      {
+       "name": "question",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "k",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "ref",
+       "name": "HydeResult"
+      }
+     },
+     "async": true
+    }
+   ]
+  }
+ ],
+ "types": {
+  "Turn": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "role",
+      "type": {
+       "t": "literal",
+       "values": [
+        "user",
+        "assistant"
+       ]
+      }
+     },
+     {
+      "name": "content",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  },
+  "RewriterOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "llm",
+      "type": {
+       "t": "ref",
+       "name": "Llm"
+      }
+     },
+     {
+      "name": "maxHistory",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     },
+     {
+      "name": "search",
+      "type": {
+       "t": "ref",
+       "name": "Search"
+      },
+      "optional": true
+     },
+     {
+      "name": "embed",
+      "type": {
+       "t": "ref",
+       "name": "Embed"
+      },
+      "optional": true
+     },
+     {
+      "name": "vectorSearch",
+      "type": {
+       "t": "ref",
+       "name": "VectorSearch"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "Scored": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "score",
+      "type": {
+       "t": "double"
+      }
+     }
+    ]
+   }
+  },
+  "HydeResult": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "results",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Scored"
+       }
+      }
+     },
+     {
+      "name": "usedHypothetical",
+      "type": {
+       "t": "bool"
+      }
+     }
+    ]
+   }
+  },
+  "Llm": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "prompt",
+      "type": {
+       "t": "string"
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "string"
+     }
+    }
+   }
+  },
+  "Search": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "query",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "k",
+      "type": {
+       "t": "int"
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Scored"
+      }
+     }
+    }
+   }
+  },
+  "Embed": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   }
+  },
+  "VectorSearch": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "vector",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     },
+     {
+      "name": "k",
+      "type": {
+       "t": "int"
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Scored"
+      }
+     }
+    }
+   }
+  }
+ },
+ "throws": [
+  "QueryRewriter",
+  "constructor",
+  "llmSaying"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Turn = { role: 'user' | 'assistant'; content: string };\nexport type Llm = (prompt: string) => Promise<string>;\nexport type Scored = { id: string; score: number };\nexport type Search = (query: string, k: number) => Promise<Scored[]>;\nexport type Embed = (text: string) => Promise<number[]>;\nexport type VectorSearch = (vector: number[], k: number) => Promise<Scored[]>;\n\nexport type RewriterOptions = {\n  llm: Llm;\n  maxHistory?: number; // default 6\n  search?: Search; // L2\n  embed?: Embed; // L3\n  vectorSearch?: VectorSearch; // L3\n};\nexport type HydeResult = { results: Scored[]; usedHypothetical: boolean };\n\n// L1\nexport function buildRewritePrompt(history: Turn[], question: string, maxHistory = 6): string {\n  throw new Error('TODO');\n}\n\n// L2\nexport function buildExpandPrompt(question: string, n: number): string {\n  throw new Error('TODO');\n}\n\nexport function parseQueryList(text: string): string[] {\n  throw new Error('TODO');\n}\n\n// L3\nexport function buildHydePrompt(question: string): string {\n  throw new Error('TODO');\n}\n\nexport class QueryRewriter {\n  constructor(opts: RewriterOptions) {\n    throw new Error('TODO: implement QueryRewriter');\n  }\n\n  // L1\n  async rewrite(history: Turn[], question: string): Promise<string> {\n    throw new Error('TODO');\n  }\n\n  // L2\n  async expand(question: string, n: number): Promise<string[]> {\n    throw new Error('TODO');\n  }\n\n  async multiSearch(question: string, n: number, k: number): Promise<Scored[]> {\n    throw new Error('TODO');\n  }\n\n  // L3\n  async hydeSearch(question: string, k: number): Promise<HydeResult> {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

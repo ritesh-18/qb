@@ -1,0 +1,252 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "095-regex-tokenizer-pretokenize",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "splitBasic": [
+   "L1"
+  ],
+  "classify": [
+   "L1"
+  ],
+  "splitGPT": [
+   "L2"
+  ],
+  "ChunkEncoder": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "splitBasic",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "classify",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "chunk",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "ChunkKind"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "splitGPT",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "class",
+   "name": "ChunkEncoder",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "vocab",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "opts",
+      "type": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "cacheSize",
+         "type": {
+          "t": "int"
+         },
+         "optional": true
+        }
+       ]
+      },
+      "default": "{}"
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "encodeChunk",
+     "mutates": true,
+     "params": [
+      {
+       "name": "chunk",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "encode",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "count",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "decode",
+     "mutates": false,
+     "params": [
+      {
+       "name": "ids",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "int"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "cacheStats",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "hits",
+        "type": {
+         "t": "int"
+        }
+       },
+       {
+        "name": "misses",
+        "type": {
+         "t": "int"
+        }
+       },
+       {
+        "name": "size",
+        "type": {
+         "t": "int"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "ChunkKind": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "word",
+     "number",
+     "punct",
+     "space"
+    ]
+   }
+  }
+ },
+ "throws": [
+  "ChunkEncoder",
+  "classify",
+  "constructor",
+  "decode"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type ChunkKind = 'word' | 'number' | 'punct' | 'space';\n\n// L1\nexport function splitBasic(text: string): string[] {\n  throw new Error('TODO');\n}\n\nexport function classify(chunk: string): ChunkKind {\n  throw new Error('TODO');\n}\n\n// L2\nexport function splitGPT(text: string): string[] {\n  throw new Error('TODO');\n}\n\n// L3\nexport class ChunkEncoder {\n  constructor(vocab: string[], opts: { cacheSize?: number } = {}) {\n    throw new Error('TODO: implement ChunkEncoder');\n  }\n\n  encodeChunk(chunk: string): number[] {\n    throw new Error('TODO');\n  }\n\n  encode(text: string): number[] {\n    throw new Error('TODO');\n  }\n\n  count(text: string): number {\n    throw new Error('TODO');\n  }\n\n  decode(ids: number[]): string {\n    throw new Error('TODO');\n  }\n\n  cacheStats(): { hits: number; misses: number; size: number } {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

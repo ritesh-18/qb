@@ -1,0 +1,606 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "011-ivf-index",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "nearest": [
+   "L1",
+   "L3"
+  ],
+  "kMeans": [
+   "L1"
+  ],
+  "IVFIndex": [
+   "L2",
+   "L3"
+  ],
+  "bruteForce": [
+   "L2"
+  ],
+  "l2sq": [
+   "L3"
+  ],
+  "evaluate": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "l2sq",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "nearest",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "v",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    },
+    {
+     "name": "centroids",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "double"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "kMeans",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "vectors",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "double"
+       }
+      }
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "KMeansOptions"
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "KMeansResult"
+   }
+  },
+  {
+   "kind": "class",
+   "name": "IVFIndex",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "nlist",
+         "type": {
+          "t": "int"
+         }
+        },
+        {
+         "name": "rng",
+         "type": {
+          "t": "fn",
+          "params": [],
+          "ret": {
+           "t": "int"
+          }
+         }
+        },
+        {
+         "name": "maxIter",
+         "type": {
+          "t": "int"
+         },
+         "optional": true
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "nlist",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "methods": [
+    {
+     "name": "trained",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "size",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "train",
+     "mutates": false,
+     "params": [
+      {
+       "name": "vectors",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "array",
+         "of": {
+          "t": "double"
+         }
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "add",
+     "mutates": false,
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "vector",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "double"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "search",
+     "mutates": false,
+     "params": [
+      {
+       "name": "query",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "double"
+        }
+       }
+      },
+      {
+       "name": "k",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "nprobe",
+       "type": {
+        "t": "int"
+       },
+       "default": "1"
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Neighbor"
+      }
+     }
+    },
+    {
+     "name": "listSizes",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "stats",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "scanned",
+        "type": {
+         "t": "int"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "resetStats",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "driftRatio",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "needsRebuild",
+     "mutates": true,
+     "params": [
+      {
+       "name": "threshold",
+       "type": {
+        "t": "int"
+       },
+       "default": "1.5"
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "rebuild",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "void"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "function",
+   "name": "bruteForce",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "data",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "LabeledVector"
+      }
+     }
+    },
+    {
+     "name": "query",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "Neighbor"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "evaluate",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "index",
+     "type": {
+      "t": "ref",
+      "name": "IVFIndex"
+     }
+    },
+    {
+     "name": "data",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "LabeledVector"
+      }
+     }
+    },
+    {
+     "name": "queries",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "double"
+       }
+      }
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "nprobeValues",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "EvalRow"
+    }
+   }
+  }
+ ],
+ "types": {
+  "KMeansOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "rng",
+      "type": {
+       "t": "fn",
+       "params": [],
+       "ret": {
+        "t": "int"
+       }
+      }
+     },
+     {
+      "name": "maxIter",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "KMeansResult": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "centroids",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "array",
+        "of": {
+         "t": "double"
+        }
+       }
+      }
+     },
+     {
+      "name": "assignments",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     },
+     {
+      "name": "iterations",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "inertia",
+      "type": {
+       "t": "double"
+      }
+     }
+    ]
+   }
+  },
+  "Neighbor": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "distance",
+      "type": {
+       "t": "double"
+      }
+     }
+    ]
+   }
+  },
+  "LabeledVector": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "vector",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "double"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "IVFIndex": {
+   "kind": "class"
+  },
+  "EvalRow": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "nprobe",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "recall",
+      "type": {
+       "t": "double"
+      }
+     },
+     {
+      "name": "avgScanned",
+      "type": {
+       "t": "double"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "add",
+  "kMeans",
+  "mulberry32",
+  "search",
+  "train",
+  "vectors"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type KMeansOptions = { rng: () => number; maxIter?: number };\nexport type KMeansResult = { centroids: number[][]; assignments: number[]; iterations: number; inertia: number };\nexport type Neighbor = { id: string; distance: number };\nexport type LabeledVector = { id: string; vector: number[] };\nexport type EvalRow = { nprobe: number; recall: number; avgScanned: number };\n\n// L1\nexport function l2sq(a: ArrayLike<number>, b: ArrayLike<number>): number {\n  throw new Error('TODO');\n}\n\nexport function nearest(v: number[], centroids: number[][]): number {\n  throw new Error('TODO');\n}\n\nexport function kMeans(vectors: number[][], k: number, opts: KMeansOptions): KMeansResult {\n  throw new Error('TODO');\n}\n\n// L2\nexport class IVFIndex {\n  readonly nlist: number;\n\n  constructor(opts: { nlist: number; rng: () => number; maxIter?: number }) {\n    throw new Error('TODO');\n  }\n\n  get trained(): boolean {\n    throw new Error('TODO');\n  }\n\n  get size(): number {\n    throw new Error('TODO');\n  }\n\n  train(vectors: number[][]): void {\n    throw new Error('TODO');\n  }\n\n  add(id: string, vector: number[]): void {\n    throw new Error('TODO');\n  }\n\n  search(query: number[], k: number, nprobe = 1): Neighbor[] {\n    throw new Error('TODO');\n  }\n\n  listSizes(): number[] {\n    throw new Error('TODO');\n  }\n\n  stats(): { scanned: number } {\n    throw new Error('TODO');\n  }\n\n  resetStats(): void {\n    throw new Error('TODO');\n  }\n\n  // L3\n  driftRatio(): number {\n    throw new Error('TODO');\n  }\n\n  needsRebuild(threshold = 1.5): boolean {\n    throw new Error('TODO');\n  }\n\n  rebuild(): void {\n    throw new Error('TODO');\n  }\n}\n\n// L3\nexport function bruteForce(data: LabeledVector[], query: number[], k: number): Neighbor[] {\n  throw new Error('TODO');\n}\n\nexport function evaluate(\n  index: IVFIndex, data: LabeledVector[], queries: number[][], k: number, nprobeValues: number[],\n): EvalRow[] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

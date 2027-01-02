@@ -1,0 +1,407 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "055-attention",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "matmul": [
+   "L1",
+   "L3"
+  ],
+  "transpose": [
+   "L1"
+  ],
+  "softmaxRows": [
+   "L1"
+  ],
+  "attention": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "causalMask": [
+   "L2"
+  ],
+  "splitHeads": [
+   "L3"
+  ],
+  "concatHeads": [
+   "L3"
+  ],
+  "multiHeadAttention": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "matmul",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "Matrix"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "transpose",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "Matrix"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "softmaxRows",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "m",
+     "type": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "Matrix"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "attention",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "Q",
+     "type": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    },
+    {
+     "name": "K",
+     "type": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    },
+    {
+     "name": "V",
+     "type": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "AttentionOptions"
+     },
+     "default": "{}"
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "AttentionResult"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "causalMask",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "nq",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "nk",
+     "type": {
+      "t": "int"
+     },
+     "default": "nq"
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "array",
+     "of": {
+      "t": "bool"
+     }
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "splitHeads",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "m",
+     "type": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    },
+    {
+     "name": "numHeads",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "Matrix"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "concatHeads",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "heads",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Matrix"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "Matrix"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "multiHeadAttention",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "X",
+     "type": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    },
+    {
+     "name": "w",
+     "type": {
+      "t": "ref",
+      "name": "MultiHeadWeights"
+     }
+    },
+    {
+     "name": "numHeads",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "causal",
+        "type": {
+         "t": "bool"
+        },
+        "optional": true
+       }
+      ]
+     },
+     "default": "{}"
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "MultiHeadResult"
+   }
+  }
+ ],
+ "types": {
+  "Matrix": {
+   "kind": "alias",
+   "type": {
+    "t": "array",
+    "of": {
+     "t": "array",
+     "of": {
+      "t": "double"
+     }
+    }
+   }
+  },
+  "AttentionOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "mask",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "bool"
+       }
+      }
+     },
+     "optional": true
+    },
+    {
+     "name": "causal",
+     "type": {
+      "t": "bool"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "AttentionResult": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "output",
+     "type": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    },
+    {
+     "name": "weights",
+     "type": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    }
+   ]
+  },
+  "MultiHeadWeights": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "Wq",
+     "type": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    },
+    {
+     "name": "Wk",
+     "type": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    },
+    {
+     "name": "Wv",
+     "type": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    },
+    {
+     "name": "Wo",
+     "type": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    }
+   ]
+  },
+  "MultiHeadResult": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "output",
+     "type": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    },
+    {
+     "name": "weights",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Matrix"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "throws": [
+  "attention",
+  "causalMask",
+  "matmul",
+  "multiHeadAttention",
+  "splitHeads"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Matrix = number[][];\n\nexport interface AttentionOptions {\n  /** L2: mask[i][j] === true means query i may attend to key j. */\n  mask?: boolean[][];\n  /** L2: apply a causal mask (combined with `mask` if both are given). */\n  causal?: boolean;\n}\n\nexport interface AttentionResult {\n  output: Matrix;\n  weights: Matrix;\n}\n\nexport interface MultiHeadWeights {\n  Wq: Matrix;\n  Wk: Matrix;\n  Wv: Matrix;\n  Wo: Matrix;\n}\n\nexport interface MultiHeadResult {\n  output: Matrix;\n  /** One attention-weight matrix per head. */\n  weights: Matrix[];\n}\n\n// L1\nexport function matmul(a: Matrix, b: Matrix): Matrix {\n  throw new Error('TODO');\n}\n\n// L1\nexport function transpose(a: Matrix): Matrix {\n  throw new Error('TODO');\n}\n\n// L1: row-wise stable softmax; an all -Infinity row becomes all zeros\nexport function softmaxRows(m: Matrix): Matrix {\n  throw new Error('TODO');\n}\n\n// L1 (opts.mask and opts.causal: L2)\nexport function attention(Q: Matrix, K: Matrix, V: Matrix, opts: AttentionOptions = {}): AttentionResult {\n  throw new Error('TODO');\n}\n\n// L2\nexport function causalMask(nq: number, nk: number = nq): boolean[][] {\n  throw new Error('TODO');\n}\n\n// L3\nexport function splitHeads(m: Matrix, numHeads: number): Matrix[] {\n  throw new Error('TODO');\n}\n\n// L3\nexport function concatHeads(heads: Matrix[]): Matrix {\n  throw new Error('TODO');\n}\n\n// L3\nexport function multiHeadAttention(\n  X: Matrix,\n  w: MultiHeadWeights,\n  numHeads: number,\n  opts: { causal?: boolean } = {},\n): MultiHeadResult {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

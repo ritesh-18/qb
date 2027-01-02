@@ -1,0 +1,416 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "027-json-repair",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "extractJson": [
+   "L1"
+  ],
+  "parseLlmJson": [
+   "L1"
+  ],
+  "repairJson": [
+   "L2"
+  ],
+  "parseLenient": [
+   "L2"
+  ],
+  "validate": [
+   "L3"
+  ],
+  "REPAIR_INSTRUCTION": [
+   "L3"
+  ],
+  "buildRepairPrompt": [
+   "L3"
+  ],
+  "checkLlmOutput": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "extractJson",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "nullable",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "parseLlmJson",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "unknown",
+    "runtime": [
+     "arr",
+     "obj"
+    ]
+   }
+  },
+  {
+   "kind": "function",
+   "name": "repairJson",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "parseLenient",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "unknown",
+    "runtime": [
+     "obj"
+    ]
+   }
+  },
+  {
+   "kind": "function",
+   "name": "validate",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "value",
+     "type": {
+      "t": "unknown",
+      "runtime": [
+       "int",
+       "float",
+       "arr",
+       "obj"
+      ]
+     }
+    },
+    {
+     "name": "schema",
+     "type": {
+      "t": "ref",
+      "name": "Schema"
+     }
+    },
+    {
+     "name": "path",
+     "type": {
+      "t": "string"
+     },
+     "default": "'$'"
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "Issue"
+    }
+   }
+  },
+  {
+   "kind": "const",
+   "name": "REPAIR_INSTRUCTION",
+   "user": false
+  },
+  {
+   "kind": "function",
+   "name": "buildRepairPrompt",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "previousOutput",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "issues",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Issue"
+      }
+     }
+    },
+    {
+     "name": "schema",
+     "type": {
+      "t": "ref",
+      "name": "Schema"
+     }
+    },
+    {
+     "name": "maxEchoChars",
+     "type": {
+      "t": "int"
+     },
+     "default": "2000"
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "checkLlmOutput",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "schema",
+     "type": {
+      "t": "ref",
+      "name": "Schema"
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "CheckResult"
+   }
+  }
+ ],
+ "types": {
+  "Schema": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "type",
+        "type": {
+         "t": "literal",
+         "values": [
+          "object"
+         ]
+        }
+       },
+       {
+        "name": "properties",
+        "type": {
+         "t": "record",
+         "k": {
+          "t": "string"
+         },
+         "v": {
+          "t": "ref",
+          "name": "Schema"
+         }
+        }
+       },
+       {
+        "name": "required",
+        "type": {
+         "t": "array",
+         "of": {
+          "t": "string"
+         }
+        },
+        "optional": true
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "type",
+        "type": {
+         "t": "literal",
+         "values": [
+          "array"
+         ]
+        }
+       },
+       {
+        "name": "items",
+        "type": {
+         "t": "ref",
+         "name": "Schema"
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "type",
+        "type": {
+         "t": "literal",
+         "values": [
+          "string",
+          "number",
+          "integer",
+          "boolean",
+          "null"
+         ]
+        }
+       },
+       {
+        "name": "enum",
+        "type": {
+         "t": "array",
+         "of": {
+          "t": "unknown"
+         }
+        },
+        "optional": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "Issue": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "path",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "message",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  },
+  "CheckResult": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "ok",
+        "type": {
+         "t": "bool"
+        }
+       },
+       {
+        "name": "value",
+        "type": {
+         "t": "unknown",
+         "runtime": [
+          "obj"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "ok",
+        "type": {
+         "t": "bool"
+        }
+       },
+       {
+        "name": "issues",
+        "type": {
+         "t": "array",
+         "of": {
+          "t": "ref",
+          "name": "Issue"
+         }
+        }
+       },
+       {
+        "name": "repairPrompt",
+        "type": {
+         "t": "string"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "parseLenient",
+  "parseLlmJson"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\n// ---------- L1 ----------\n\nexport function extractJson(text: string): string | null {\n  throw new Error('TODO');\n}\n\nexport function parseLlmJson(text: string): unknown {\n  throw new Error('TODO');\n}\n\n// ---------- L2 ----------\n\nexport function repairJson(text: string): string {\n  throw new Error('TODO');\n}\n\nexport function parseLenient(text: string): unknown {\n  throw new Error('TODO');\n}\n\n// ---------- L3 ----------\n\nexport type Schema =\n  | { type: 'object'; properties: Record<string, Schema>; required?: string[] }\n  | { type: 'array'; items: Schema }\n  | { type: 'string' | 'number' | 'integer' | 'boolean' | 'null'; enum?: unknown[] };\n\nexport type Issue = { path: string; message: string };\n\nexport function validate(value: unknown, schema: Schema, path = '$'): Issue[] {\n  throw new Error('TODO');\n}\n\nexport const REPAIR_INSTRUCTION =\n  'Your previous response was not valid. Fix these problems and reply with only the corrected JSON, with no explanation and no code fences.';\n\nexport function buildRepairPrompt(previousOutput: string, issues: Issue[], schema: Schema, maxEchoChars = 2000): string {\n  throw new Error('TODO');\n}\n\nexport type CheckResult = { ok: true; value: unknown } | { ok: false; issues: Issue[]; repairPrompt: string };\n\nexport function checkLlmOutput(text: string, schema: Schema): CheckResult {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

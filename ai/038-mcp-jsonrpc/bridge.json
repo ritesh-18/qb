@@ -1,0 +1,772 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "038-mcp-jsonrpc",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "ErrorCodes": [
+   "L1",
+   "L3"
+  ],
+  "JsonRpcError": [
+   "L1"
+  ],
+  "McpServer": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "McpClient": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "const",
+   "name": "ErrorCodes",
+   "user": false
+  },
+  {
+   "kind": "class",
+   "name": "JsonRpcError",
+   "user": false,
+   "role": "object",
+   "extends": "Error",
+   "ctor": {
+    "params": [
+     {
+      "name": "code",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "message",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "data",
+      "type": {
+       "t": "unknown",
+       "runtime": [
+        "obj"
+       ]
+      },
+      "optional": true
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "code",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "data",
+     "type": {
+      "t": "unknown",
+      "runtime": [
+       "obj"
+      ]
+     }
+    }
+   ],
+   "methods": []
+  },
+  {
+   "kind": "function",
+   "name": "createPipe",
+   "user": true,
+   "mutates": true,
+   "params": [],
+   "ret": {
+    "t": "tuple",
+    "items": [
+     {
+      "t": "ref",
+      "name": "Transport"
+     },
+     {
+      "t": "ref",
+      "name": "Transport"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "class",
+   "name": "McpServer",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": []
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "register",
+     "mutates": true,
+     "params": [
+      {
+       "name": "method",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "handler",
+       "type": {
+        "t": "ref",
+        "name": "Handler"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "handle",
+     "mutates": true,
+     "params": [
+      {
+       "name": "raw",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "nullable",
+       "of": {
+        "t": "string"
+       },
+       "undef": true
+      }
+     },
+     "async": true
+    },
+    {
+     "name": "listen",
+     "mutates": true,
+     "params": [
+      {
+       "name": "transport",
+       "type": {
+        "t": "ref",
+        "name": "Transport"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "tool",
+     "mutates": true,
+     "params": [
+      {
+       "name": "def",
+       "type": {
+        "t": "ref",
+        "name": "ToolDef"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "onNotification",
+     "mutates": true,
+     "params": [
+      {
+       "name": "method",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "fn",
+       "type": {
+        "t": "fn",
+        "params": [
+         {
+          "name": "params",
+          "type": {
+           "t": "unknown"
+          }
+         }
+        ],
+        "ret": {
+         "t": "void"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "class",
+   "name": "McpClient",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "transport",
+      "type": {
+       "t": "ref",
+       "name": "Transport"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "request",
+     "mutates": true,
+     "params": [
+      {
+       "name": "method",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "params",
+       "type": {
+        "t": "unknown",
+        "runtime": [
+         "int",
+         "obj"
+        ]
+       },
+       "optional": true
+      },
+      {
+       "name": "opts",
+       "type": {
+        "t": "obj",
+        "fields": [
+         {
+          "name": "signal",
+          "type": {
+           "t": "ref",
+           "name": "AbortSignal"
+          },
+          "optional": true
+         }
+        ]
+       },
+       "default": "{}"
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "unknown",
+       "runtime": [
+        "int",
+        "obj"
+       ]
+      }
+     }
+    },
+    {
+     "name": "listTools",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "ToolInfo"
+       }
+      }
+     },
+     "async": true
+    },
+    {
+     "name": "callTool",
+     "mutates": true,
+     "params": [
+      {
+       "name": "name",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "args",
+       "type": {
+        "t": "record",
+        "k": {
+         "t": "string"
+        },
+        "v": {
+         "t": "unknown",
+         "runtime": [
+          "int",
+          "str"
+         ]
+        }
+       },
+       "default": "{}"
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "ref",
+       "name": "ToolResult"
+      }
+     },
+     "async": true
+    },
+    {
+     "name": "notify",
+     "mutates": true,
+     "params": [
+      {
+       "name": "method",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "params",
+       "type": {
+        "t": "unknown",
+        "runtime": [
+         "obj"
+        ]
+       },
+       "optional": true
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "batch",
+     "mutates": false,
+     "params": [
+      {
+       "name": "calls",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "ref",
+         "name": "BatchCall"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "BatchResult"
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "Transport": {
+   "kind": "interface",
+   "fields": [],
+   "methods": [
+    {
+     "name": "send",
+     "params": [
+      {
+       "name": "message",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "onMessage",
+     "params": [
+      {
+       "name": "handler",
+       "type": {
+        "t": "fn",
+        "params": [
+         {
+          "name": "message",
+          "type": {
+           "t": "string"
+          }
+         }
+        ],
+        "ret": {
+         "t": "void"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    }
+   ]
+  },
+  "Handler": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "params",
+      "type": {
+       "t": "unknown"
+      }
+     },
+     {
+      "name": "ctx",
+      "type": {
+       "t": "ref",
+       "name": "HandlerContext"
+      }
+     }
+    ],
+    "ret": {
+     "t": "unknown"
+    }
+   }
+  },
+  "ToolDef": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "name",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "description",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "inputSchema",
+     "type": {
+      "t": "ref",
+      "name": "ToolSchema"
+     }
+    },
+    {
+     "name": "handler",
+     "type": {
+      "t": "fn",
+      "params": [
+       {
+        "name": "args",
+        "type": {
+         "t": "record",
+         "k": {
+          "t": "string"
+         },
+         "v": {
+          "t": "unknown"
+         }
+        }
+       },
+       {
+        "name": "ctx",
+        "type": {
+         "t": "ref",
+         "name": "HandlerContext"
+        }
+       }
+      ],
+      "ret": {
+       "t": "union",
+       "of": [
+        {
+         "t": "string"
+        },
+        {
+         "t": "promise",
+         "of": {
+          "t": "string"
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "AbortSignal": {
+   "kind": "external"
+  },
+  "ToolInfo": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "name",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "description",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "inputSchema",
+     "type": {
+      "t": "ref",
+      "name": "ToolSchema"
+     }
+    }
+   ]
+  },
+  "ToolResult": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "content",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "type",
+         "type": {
+          "t": "literal",
+          "values": [
+           "text"
+          ]
+         }
+        },
+        {
+         "name": "text",
+         "type": {
+          "t": "string"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "isError",
+     "type": {
+      "t": "bool"
+     }
+    }
+   ]
+  },
+  "BatchCall": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "method",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "params",
+      "type": {
+       "t": "unknown",
+       "runtime": [
+        "int",
+        "str"
+       ]
+      },
+      "optional": true
+     },
+     {
+      "name": "notification",
+      "type": {
+       "t": "bool"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "BatchResult": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "ok",
+        "type": {
+         "t": "bool"
+        }
+       },
+       {
+        "name": "result",
+        "type": {
+         "t": "int"
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "ok",
+        "type": {
+         "t": "bool"
+        }
+       },
+       {
+        "name": "error",
+        "type": {
+         "t": "ref",
+         "name": "JsonRpcError"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "HandlerContext": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "signal",
+     "type": {
+      "t": "ref",
+      "name": "AbortSignal"
+     }
+    },
+    {
+     "name": "requestId",
+     "type": {
+      "t": "ref",
+      "name": "JsonRpcId"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "ToolSchema": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "type",
+     "type": {
+      "t": "literal",
+      "values": [
+       "object"
+      ]
+     }
+    },
+    {
+     "name": "properties",
+     "type": {
+      "t": "record",
+      "k": {
+       "t": "string"
+      },
+      "v": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "type",
+         "type": {
+          "t": "literal",
+          "values": [
+           "string",
+           "number",
+           "boolean"
+          ]
+         }
+        }
+       ]
+      }
+     },
+     "optional": true
+    },
+    {
+     "name": "required",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     },
+     "optional": true
+    }
+   ]
+  },
+  "JsonRpcError": {
+   "kind": "class"
+  },
+  "JsonRpcId": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "int"
+     },
+     {
+      "t": "string"
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "tool",
+  "weather"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type JsonRpcId = number | string;\n\nexport interface JsonRpcErrorObject {\n  code: number;\n  message: string;\n  data?: unknown;\n}\n\nexport interface JsonRpcResponse {\n  jsonrpc: '2.0';\n  id: JsonRpcId | null;\n  result?: unknown;\n  error?: JsonRpcErrorObject;\n}\n\n// Given: the standard JSON-RPC error codes, plus the one MCP uses for cancellation.\nexport const ErrorCodes = {\n  ParseError: -32700,\n  InvalidRequest: -32600,\n  MethodNotFound: -32601,\n  InvalidParams: -32602,\n  InternalError: -32603,\n  RequestCancelled: -32800,\n} as const;\n\n// Given: throw this from a handler to send a specific error code.\nexport class JsonRpcError extends Error {\n  constructor(public readonly code: number, message: string, public readonly data?: unknown) {\n    super(message);\n    this.name = 'JsonRpcError';\n  }\n}\n\nexport interface Transport {\n  send(message: string): void;\n  onMessage(handler: (message: string) => void): void;\n}\n\n// L1: two connected in-memory transports with asynchronous delivery.\nexport function createPipe(): [Transport, Transport] {\n  throw new Error('TODO');\n}\n\nexport interface HandlerContext {\n  signal: AbortSignal;\n  requestId?: JsonRpcId;\n}\n\nexport type Handler = (params: unknown, ctx: HandlerContext) => unknown;\n\n// L2\nexport interface ToolSchema {\n  type: 'object';\n  properties?: Record<string, { type: 'string' | 'number' | 'boolean' }>;\n  required?: string[];\n}\n\nexport interface ToolDef {\n  name: string;\n  description: string;\n  inputSchema: ToolSchema;\n  handler: (args: Record<string, unknown>, ctx: HandlerContext) => string | Promise<string>;\n}\n\nexport interface ToolInfo {\n  name: string;\n  description: string;\n  inputSchema: ToolSchema;\n}\n\nexport interface ToolResult {\n  content: Array<{ type: 'text'; text: string }>;\n  isError: boolean;\n}\n\n// L3\nexport type BatchCall = { method: string; params?: unknown; notification?: boolean };\nexport type BatchResult = { ok: true; result: unknown } | { ok: false; error: JsonRpcError };\n\nexport class McpServer {\n  constructor() {\n    throw new Error('TODO: implement McpServer');\n  }\n\n  // L1\n  register(method: string, handler: Handler): void {\n    throw new Error('TODO');\n  }\n\n  async handle(raw: string): Promise<string | undefined> {\n    throw new Error('TODO');\n  }\n\n  listen(transport: Transport): void {\n    throw new Error('TODO');\n  }\n\n  // L2\n  tool(def: ToolDef): void {\n    throw new Error('TODO');\n  }\n\n  // L3\n  onNotification(method: string, fn: (params: unknown) => void): void {\n    throw new Error('TODO');\n  }\n}\n\nexport class McpClient {\n  constructor(transport: Transport) {\n    throw new Error('TODO: implement McpClient');\n  }\n\n  // L1 (L3 adds opts.signal)\n  request(method: string, params?: unknown, opts: { signal?: AbortSignal } = {}): Promise<unknown> {\n    throw new Error('TODO');\n  }\n\n  // L2\n  async listTools(): Promise<ToolInfo[]> {\n    throw new Error('TODO');\n  }\n\n  async callTool(name: string, args: Record<string, unknown> = {}): Promise<ToolResult> {\n    throw new Error('TODO');\n  }\n\n  // L3\n  notify(method: string, params?: unknown): void {\n    throw new Error('TODO');\n  }\n\n  batch(calls: BatchCall[]): Promise<BatchResult[]> {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

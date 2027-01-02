@@ -84,6 +84,7 @@ export function AiPanel() {
             mode: req.mode,
             questionId: context?.questionId ?? null,
             level: context?.level ?? null,
+            language: context?.language ?? null,
             message: req.message ?? '',
             hintStep: req.hintStep ?? 1,
             submissionId: req.submissionId ?? null,

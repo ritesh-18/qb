@@ -2,7 +2,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router';
 import { toast } from 'sonner';
 import { ChevronDown, Keyboard, Loader2, Mic, MicOff, Phone, Play, RotateCcw, Send, SkipForward } from 'lucide-react';
-import type { InterviewSession, InterviewTurn, Submission } from '@qbank/shared';
+import type { InterviewSession, InterviewTurn, Language, Submission } from '@qbank/shared';
+import { LanguagePicker } from '@/components/question/LanguagePicker';
+import { mainFile, rememberLanguage, starterFor } from '@/lib/languages';
 import { Button, ConfirmDialog, ErrorState, Skeleton, Textarea } from '@/components/ui';
 import { Markdown } from '@/components/Markdown';
 import { MultiFileEditor, type EditorFile } from '@/components/question/MultiFileEditor';
@@ -15,6 +17,8 @@ import { useVoice, voice, type Speech } from '@/lib/voice/engine';
 import { cn } from '@/lib/utils';
 
 type Status = 'idle' | 'thinking' | 'speaking';
+/** What the layout shares with the interviewer on each turn. */
+type RoomContext = { files: Record<string, string> | null; run: string | null; language?: Language | null };
 
 function clock(ms: number) {
   const s = Math.round(Math.abs(ms) / 1000);
@@ -73,7 +77,7 @@ function Room({ initial }: { initial: InterviewSession }) {
   const speech = useRef<Speech | null>(null);
   const abort = useRef<AbortController | null>(null);
   const autoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const getContext = useRef<() => { files: Record<string, string> | null; run: string | null }>(() => ({ files: null, run: null }));
+  const getContext = useRef<() => RoomContext>(() => ({ files: null, run: null }));
   const mutedRef = useRef(muted);
   mutedRef.current = muted;
   const sendRef = useRef<(m: string) => Promise<void>>(async () => {});
@@ -109,7 +113,7 @@ function Room({ initial }: { initial: InterviewSession }) {
     abort.current?.abort();
     await voice.stop();
     const ctx = getContext.current();
-    end.mutate(ctx.files, { onError: (e) => toast.error("Couldn't finish the interview", { description: errorMessage(e) }) });
+    end.mutate({ files: ctx.files, language: ctx.language ?? null }, { onError: (e) => toast.error("Couldn't finish the interview", { description: errorMessage(e) }) });
   }, [end]);
 
   /** Sends what the candidate said (or '' to open / retry) and plays the interviewer's reply. */
@@ -136,7 +140,7 @@ function Room({ initial }: { initial: InterviewSession }) {
         const ctx = getContext.current();
         await streamTurn(
           initial.id,
-          { message: text, files: ctx.files, run: ctx.run },
+          { message: text, files: ctx.files, run: ctx.run, language: ctx.language ?? null },
           (e) => {
             if (e.type === 'start') {
               saved = true;
@@ -463,44 +467,65 @@ function Conversation(p: {
 }
 
 /** Coding round: conversation on the left; problem, editor and test runs on the right. */
-function CodingLayout({ session, getContext, children }: { session: InterviewSession; getContext: React.RefObject<() => { files: Record<string, string> | null; run: string | null }>; children: React.ReactNode }) {
+function CodingLayout({ session, getContext, children }: { session: InterviewSession; getContext: React.RefObject<() => RoomContext>; children: React.ReactNode }) {
   const [track, slug] = [session.track ?? '', session.questionSlug ?? ''];
   const q = useQuestion(track, slug);
-  const storeKey = `qbank.interview.code.${session.id}`;
-  const [files, setFiles] = useState<Record<string, string> | null>(() => {
+  const languages = q.data?.languages?.length ? q.data.languages : (['ts'] as Language[]);
+  const [picked, setPicked] = useState<Language>(session.language ?? 'ts');
+  const language: Language = languages.includes(picked) ? picked : 'ts';
+  // One workspace per language, kept in localStorage (TypeScript keeps the original key).
+  const storeKey = (l: Language) => `qbank.interview.code.${session.id}${l === 'ts' ? '' : `.${l}`}`;
+  const load = (l: Language): Record<string, string> | null => {
     try {
-      return JSON.parse(localStorage.getItem(storeKey) ?? 'null') as Record<string, string> | null;
+      return JSON.parse(localStorage.getItem(storeKey(l)) ?? 'null') as Record<string, string> | null;
     } catch {
       return null;
     }
+  };
+  const [byLang, setByLang] = useState<Partial<Record<Language, Record<string, string>>>>(() => {
+    const l = session.language ?? 'ts';
+    const saved = load(l);
+    return saved ? { [l]: saved } : {};
   });
-  const current = files ?? q.data?.starterFiles ?? null;
-  const [active, setActive] = useState('src/index.ts');
+  const starter = q.data ? starterFor(q.data, language) : null;
+  const files = byLang[language] ?? load(language);
+  const current = files ?? starter;
+  const main = mainFile(language, Object.keys(current ?? {}));
+  const [activeChoice, setActive] = useState('src/index.ts');
   const [showProblem, setShowProblem] = useState(true);
   const [runId, setRunId] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
   const sub = useSubmission(runId);
   const done = sub.data && FINAL_STATUSES.has(sub.data.status) ? sub.data : null;
 
-  useEffect(() => {
-    if (files) localStorage.setItem(storeKey, JSON.stringify(files));
-  }, [files, storeKey]);
+  const setFiles = (next: Record<string, string>) => {
+    setByLang((m) => ({ ...m, [language]: next }));
+    localStorage.setItem(storeKey(language), JSON.stringify(next));
+  };
+  const switchLanguage = (l: Language) => {
+    setPicked(l);
+    rememberLanguage(q.data?.id ?? session.questionId ?? '', l);
+    setRunId(null);
+  };
 
-  getContext.current = () => ({ files: current, run: done ? summarise(done) : null });
+  getContext.current = () => ({ files: current, run: done ? summarise(done) : null, language });
 
   const editorFiles: EditorFile[] = useMemo(
     () => [
-      ...Object.entries(current ?? {}).map(([n, value]) => ({ path: `src/${n}`, value })),
+      ...Object.entries(current ?? {})
+        .sort(([a], [b]) => (a === main ? -1 : b === main ? 1 : a.localeCompare(b)))
+        .map(([n, value]) => ({ path: `src/${n}`, value })),
       ...Object.entries(q.data?.testFiles ?? {}).map(([n, value]) => ({ path: `tests/${n}`, value, readOnly: true })),
     ],
-    [current, q.data?.testFiles],
+    [current, q.data?.testFiles, main],
   );
+  const active = editorFiles.some((f) => f.path === activeChoice) ? activeChoice : `src/${main}`;
 
   const run = async () => {
     if (!q.data || !current) return;
     setStarting(true);
     try {
-      const s = await api.post<Submission>('/submissions', { questionId: q.data.id, mode: 'run', files: current, level: null });
+      const s = await api.post<Submission>('/submissions', { questionId: q.data.id, mode: 'run', files: current, level: null, language });
       setRunId(s.id);
     } catch (e) {
       toast.error("Couldn't run the tests", { description: errorMessage(e) });
@@ -520,18 +545,20 @@ function CodingLayout({ session, getContext, children }: { session: InterviewSes
           </button>
           {showProblem && <div className="px-5 pb-5">{q.data ? <Markdown track={track}>{q.data.readme}</Markdown> : <Skeleton className="h-24" />}</div>}
         </div>
-        <div className="flex shrink-0 gap-1 overflow-x-auto border-b border-border px-3 pt-2">
+        <div className="flex shrink-0 items-end gap-1 overflow-x-auto border-b border-border px-3 pt-2">
           {editorFiles.map((f) => (
             <button key={f.path} type="button" onClick={() => setActive(f.path)} className={cn('num rounded-t-[3px] border border-b-0 px-3 py-1.5 text-[12.5px]', active === f.path ? 'border-border bg-card' : 'border-transparent text-muted-foreground')}>
               {f.path.replace('src/', '')}
               {f.readOnly && ' · read only'}
             </button>
           ))}
+          <LanguagePicker languages={languages} value={language} onChange={switchLanguage} className="mb-1.5 ml-auto" />
         </div>
         <div className="min-h-0 flex-1">
           {current ? (
             <MultiFileEditor
-              root={`file:///iv/${session.id}/`}
+              key={language}
+              root={`file:///iv/${session.id}/${language}/`}
               files={editorFiles}
               active={active}
               onChange={(path, value) => {
@@ -573,7 +600,7 @@ function summarise(s: Submission): string {
 }
 
 /** System design round: conversation on the left, a notes pad on the right (shared with the interviewer). */
-function DesignLayout({ id, getContext, children }: { id: string; getContext: React.RefObject<() => { files: Record<string, string> | null; run: string | null }>; children: React.ReactNode }) {
+function DesignLayout({ id, getContext, children }: { id: string; getContext: React.RefObject<() => RoomContext>; children: React.ReactNode }) {
   const key = `qbank.interview.notes.${id}`;
   const [notes, setNotes] = useState(() => localStorage.getItem(key) ?? '');
   useEffect(() => {
@@ -601,7 +628,7 @@ function DesignLayout({ id, getContext, children }: { id: string; getContext: Re
 }
 
 /** Custom round: conversation on the left; the role and resume summary (and a notes pad) on the right. */
-function BriefLayout({ session, getContext, children }: { session: InterviewSession; getContext: React.RefObject<() => { files: Record<string, string> | null; run: string | null }>; children: React.ReactNode }) {
+function BriefLayout({ session, getContext, children }: { session: InterviewSession; getContext: React.RefObject<() => RoomContext>; children: React.ReactNode }) {
   const b = session.brief;
   const key = `qbank.interview.notes.${session.id}`;
   const [notes, setNotes] = useState(() => localStorage.getItem(key) ?? '');

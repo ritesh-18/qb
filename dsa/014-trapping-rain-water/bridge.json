@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "014-trapping-rain-water",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "trap": [
+   "L1",
+   "L2"
+  ],
+  "trapRainWater2D": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "trap",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "heights",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "long"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "trapRainWater2D",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "grid",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "trapRainWater2D"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1 (must be O(n) time and O(1) extra space for L2)\nexport function trap(heights: number[]): number {\n  throw new Error('TODO');\n}\n\n// L3\nexport function trapRainWater2D(grid: number[][]): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

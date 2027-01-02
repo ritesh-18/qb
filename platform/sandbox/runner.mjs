@@ -4,6 +4,7 @@
 import { spawn } from 'node:child_process';
 import { cp, mkdir, readFile, rm, symlink, writeFile, stat } from 'node:fs/promises';
 import { dirname, join, normalize } from 'node:path';
+import { prepare } from '/runner/bridge/prepare.mjs';
 
 const BANK = '/bank';
 const WORK = '/work/q';
@@ -30,8 +31,9 @@ function cleanError(text) {
   return text
     .replace(/\u001b\[[0-9;]*m/g, '')
     .split('\n')
-    .filter((l) => !l.includes('/node_modules/') && !l.includes('node:internal') && !l.startsWith('JSON report written'))
+    .filter((l) => !l.includes('/node_modules/') && !l.includes('node:internal') && !l.includes('/runner/bridge/') && !l.startsWith('JSON report written'))
     .join('\n')
+    .replaceAll('/work/q/native/', '')
     .replaceAll('/work/q/', '')
     .trim()
     .slice(0, 4000);
@@ -54,7 +56,9 @@ async function main() {
   } catch {
     return emit(errorResult(`Bad runner input (${raw.length} bytes)`));
   }
-  const { questionId, mode, files, tests: inlineTests, checks: inlineChecks, level } = input ?? {};
+  const { questionId, mode, files, tests: inlineTests, checks: inlineChecks, level, bridge } = input ?? {};
+  const language = input?.language ?? 'ts';
+  if (!['ts', 'js', 'python', 'java', 'cpp'].includes(language)) return emit(errorResult(`Unknown language: ${language}`));
   if (level != null && !/^L[123]$/.test(level)) return emit(errorResult('Invalid level'));
   if (typeof questionId !== 'string' || !/^(sde|ai|dsa|bug-squash)\/[0-9a-z][0-9a-z-]*$/.test(questionId)) {
     return emit(errorResult('Unknown question'));
@@ -84,8 +88,9 @@ async function main() {
       await writeFile(target, content);
     }
   };
+  let testTimeoutMs = 10_000;
   try {
-    await writeAll('src', files);
+    if (language === 'ts') await writeAll('src', files);
     if (inline) {
       await writeAll('tests', inlineTests);
       if (mode === 'check' && inlineChecks) await writeAll('checks', inlineChecks);
@@ -103,15 +108,34 @@ async function main() {
       }
     }
   }
+  if (language !== 'ts') {
+    const starter = bridge?.starter;
+    if (language !== 'js' && typeof starter !== 'string') return emit(errorResult('This question has no language bridge. Rebuild the content.'));
+    let prep;
+    try {
+      prep = await prepare({ lang: language, files, spec: bridge, starter, workDir: WORK, runtimeDir: '/runner/bridge', tsPath: join(BANK, 'node_modules/typescript') });
+    } catch (e) {
+      return emit(errorResult(`Could not prepare your ${language} code: ${e?.message ?? e}`));
+    }
+    if (!prep.ok) return emit({ ...errorResult(prep.error), durationMs: prep.compileMs ?? 0 });
+    testTimeoutMs = prep.testTimeoutMs;
+  }
   await symlink(join(BANK, 'node_modules'), '/work/node_modules').catch(() => {});
   // Vite writes a temp file next to the config while loading it, so the config must live in a writable dir.
   await cp('/runner/vitest.config.mjs', join(WORK, 'vitest.config.mjs'));
 
+  // A language that supports only some levels runs just those in a full run (the rest are TS/JS-only for now).
+  let levelPattern = level ? `^${level}\\b` : null;
+  if (!level && language !== 'ts' && language !== 'js' && bridge?.languages?.[language]?.levels) {
+    const all = [...new Set(Object.values(bridge.levels ?? {}).flat())];
+    const ok = bridge.languages[language].levels;
+    if (all.some((l) => !ok.includes(l))) levelPattern = `^(${ok.join('|')})\\b`;
+  }
   const started = Date.now();
   const child = spawn(
     process.execPath,
-    [join(BANK, 'node_modules/vitest/vitest.mjs'), 'run', '--config', join(WORK, 'vitest.config.mjs'), '--configLoader', 'native', '--root', WORK, ...(level ? ['--testNamePattern', `^${level}\\b`] : [])],
-    { env: { ...process.env, QB_MODE: mode === 'check' ? 'check' : 'run', FORCE_COLOR: '0', NO_COLOR: '1', CI: '1' }, stdio: ['ignore', 'pipe', 'pipe'] },
+    [join(BANK, 'node_modules/vitest/vitest.mjs'), 'run', '--config', join(WORK, 'vitest.config.mjs'), '--configLoader', 'native', '--root', WORK, ...(levelPattern ? ['--testNamePattern', levelPattern] : [])],
+    { env: { ...process.env, ...(language === 'python' || language === 'java' || language === 'cpp' ? { NODE_OPTIONS: '--max-old-space-size=640 --expose-gc' } : {}), QB_MODE: mode === 'check' ? 'check' : 'run', QB_TEST_TIMEOUT: String(testTimeoutMs), FORCE_COLOR: '0', NO_COLOR: '1', CI: '1' }, stdio: ['ignore', 'pipe', 'pipe'] },
   );
   let log = '';
   const take = (d) => {
@@ -167,10 +191,10 @@ async function main() {
       return { level, title, passed: inLevel.filter((t) => t.status === 'passed').length, total: inLevel.length };
     })
     // With a level filter the other levels are all skipped: leave them out.
-    .filter((l) => !level || l.total > 0);
+    .filter((l) => !levelPattern || l.total > 0);
 
   // A level run skips the other levels' tests on purpose: don't report them.
-  if (level) for (let i = tests.length - 1; i >= 0; i--) if (tests[i].status === 'skipped') tests.splice(i, 1);
+  if (levelPattern) for (let i = tests.length - 1; i >= 0; i--) if (tests[i].status === 'skipped' && !levelPattern.includes(tests[i].level)) tests.splice(i, 1);
   const passed = tests.filter((t) => t.status === 'passed').length;
   const failed = tests.filter((t) => t.status === 'failed').length;
   const total = passed + failed;

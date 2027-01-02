@@ -1,0 +1,137 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "131-max-subarray",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "maxSubarray": [
+   "L1",
+   "L2"
+  ],
+  "maxSubarrayRange": [
+   "L2"
+  ],
+  "maxCircularSubarray": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "maxSubarray",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "maxSubarrayRange",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "sum",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "start",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "end",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "function",
+   "name": "maxCircularSubarray",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "maxCircularSubarray",
+  "maxSubarray",
+  "maxSubarrayRange"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1\nexport function maxSubarray(nums: number[]): number {\n  throw new Error('TODO');\n}\n\n// L2: O(n) time, O(1) extra space, with indices and the tie-break rule\nexport function maxSubarrayRange(nums: number[]): { sum: number; start: number; end: number } {\n  throw new Error('TODO');\n}\n\n// L3: the array wraps around\nexport function maxCircularSubarray(nums: number[]): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

@@ -3,6 +3,7 @@ import { Queue, QueueEvents } from 'bullmq';
 import { and, desc, eq, inArray } from 'drizzle-orm';
 import { Redis } from 'ioredis';
 import {
+  LANGUAGE_LABELS,
   RUN_QUEUE,
   questionLevelIds,
   type Track,
@@ -15,8 +16,8 @@ import {
 } from '@qbank/shared';
 import { TooManyRequests, type UserRow } from '../common/http.js';
 import { config } from '../config.js';
-import { ContentService } from '../content/content.service.js';
-import { DB, type Db, progress, questions, submissions } from '../db/db.js';
+import { assertLanguage, assertLanguageFiles, ContentService } from '../content/content.service.js';
+import { DB, type Db, progress, questions, submissions, users } from '../db/db.js';
 import { EventsService } from '../events/events.service.js';
 import { RUN_Q } from '../jobs/queues.module.js';
 import { StreamService } from '../notifications/stream.service.js';
@@ -33,6 +34,7 @@ export function toSubmission(s: SRow, queuePosition?: number | null): Submission
     questionId: s.questionId,
     mode: s.mode,
     level: s.level ?? null,
+    language: s.language ?? 'ts',
     status: s.status,
     createdAt: s.createdAt.toISOString(),
     finishedAt: s.finishedAt?.toISOString() ?? null,
@@ -104,6 +106,19 @@ export class SubmissionsService implements OnModuleInit, OnModuleDestroy {
     if (input.level && !levelIds.includes(input.level)) {
       throw new BadRequestException({ statusCode: 400, message: `This question has no level ${input.level}.` });
     }
+    const language = input.language ?? 'ts';
+    assertLanguage(q, language);
+    if (language !== 'ts' && input.level) {
+      const supported = q.langLevels?.[language];
+      if (supported && !supported.includes(input.level)) {
+        const note = q.bridge?.languages?.[language]?.note;
+        throw new BadRequestException({
+          statusCode: 400,
+          message: `${input.level} can't be run in ${LANGUAGE_LABELS[language]}${supported.length ? ` (it supports ${supported.join(', ')})` : ''}.${typeof note === 'string' && note ? ` ${note}` : ''}`,
+        });
+      }
+    }
+    assertLanguageFiles(language, input.files);
 
     const pending = await this.db
       .select({ id: submissions.id })
@@ -113,19 +128,27 @@ export class SubmissionsService implements OnModuleInit, OnModuleDestroy {
 
     const [row] = await this.db
       .insert(submissions)
-      .values({ userId: user.id, questionId: q.id, mode: input.mode, level: input.level ?? null, status: 'queued', files: input.files, contentHash: q.contentHash })
+      .values({ userId: user.id, questionId: q.id, mode: input.mode, level: input.level ?? null, language, status: 'queued', files: input.files, contentHash: q.contentHash })
       .returning();
     const s = row!;
-    const job: RunJobData = { submissionId: s.id, questionId: q.id, mode: input.mode, files: input.files, level: input.level ?? null };
-    if (q.source === 'community') {
-      job.tests = q.testFiles;
-      if (input.mode === 'check') job.checks = q.checkFiles;
-    }
+    // Tests (and checks) always travel with the job, from the database: editing them needs no sandbox rebuild.
+    const job: RunJobData = {
+      submissionId: s.id,
+      questionId: q.id,
+      mode: input.mode,
+      language,
+      files: input.files,
+      level: input.level ?? null,
+      tests: q.testFiles,
+      ...(input.mode === 'check' ? { checks: q.checkFiles } : {}),
+      bridge: q.bridge ?? null,
+    };
     await this.queue.add('run', job, { jobId: s.id, attempts: 1, removeOnComplete: { age: 3600 }, removeOnFail: { age: 86_400 } });
     // Level mode keeps its own per-level drafts (saved by the editor); don't overwrite them with one level's files.
-    if (!input.level) await this.content.touch(user.id, q.id, { draftFiles: input.files });
+    if (!input.level) await this.content.saveLangDraft(user.id, q.id, language, input.files);
+    if (user.preferredLanguage !== language) await this.db.update(users).set({ preferredLanguage: language }).where(eq(users.id, user.id));
     await this.markAttempted(user.id, q.id);
-    await this.activity.record(user.id, 'run_submitted', q.id, { mode: input.mode });
+    await this.activity.record(user.id, 'run_submitted', q.id, { mode: input.mode, language });
     const position = await this.queue.getWaitingCount();
     return toSubmission(s, position);
   }
@@ -246,6 +269,7 @@ export class SubmissionsService implements OnModuleInit, OnModuleDestroy {
         questionTitle: questions.title,
         mode: submissions.mode,
         level: submissions.level,
+        language: submissions.language,
         status: submissions.status,
         passed: submissions.passed,
         total: submissions.total,

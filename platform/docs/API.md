@@ -35,8 +35,8 @@ The emails link to `/verify-email?token=...` and `/reset-password?token=...` on 
 | GET | `/tracks` | `{ tracks: (TrackInfo & TrackProgress & { sections: string[] })[] }` |
 | GET | `/questions?track=sde&q=lru&status=solved\|attempted\|todo&bookmarked=1&section=Caching` | `{ questions: QuestionSummary[] }`, sorted by number |
 | GET | `/questions/:track/:slug` | `QuestionDetail` |
-| GET | `/questions/:track/:slug/solution` | `SolutionPayload`. Records the reveal. |
-| PUT | `/questions/:track/:slug/draft` | body `{ files: FileMap \| null }` → `{ ok: true }`. Autosave the editor (debounce it); `null` clears the draft. |
+| GET | `/questions/:track/:slug/solution?language=python` | `SolutionPayload` `{ solutionMd, solutionFiles, language, fallback }`: the solution in `language` if the question has one, else the TypeScript one with `fallback: true`. Records the reveal. |
+| PUT | `/questions/:track/:slug/draft` | body `{ files: FileMap \| null, language?: Language }` → `{ ok: true }`. Autosave the editor (debounce it); `null` clears that language's draft. 400 if the question doesn't support the language or a file name doesn't fit it. |
 | PATCH | `/questions/:track/:slug/progress` | body `UpdateProgressSchema` → `QuestionProgress` |
 
 A question id is `track/slug`, for example `sde/001-lru-cache`. Web routes should use `/q/:track/:slug`.
@@ -48,11 +48,23 @@ A question id is `track/slug`, for example `sde/001-lru-cache`. Web routes shoul
 
 **Reading questions** (`kind: 'reading'`) have only `readme`, which contains `<details><summary>` blocks. They're marked solved by hand: `PATCH progress { status: 'solved' }`.
 
+### Languages
+
+`Language` is `'ts' | 'js' | 'python' | 'java' | 'cpp'` (`LANGUAGES` in `@qbank/shared`, with `LANGUAGE_LABELS` and `LANGUAGE_MONACO_IDS`). `QuestionDetail` adds:
+
+- `languages: Language[]`: always starts with `'ts'`; the others come from the question folder (see ARCHITECTURE.md).
+- `langLevels: { [lang]: LevelId[] }` and `langNotes: { [lang]: string }`: which levels a non-TS language supports, and why not (from `bridge.json`). A language missing from `langLevels` supports every level.
+- `langStarters: { [lang]: FileMap }`: starter files of the non-TS languages (`index.js`, `solution.py`, `Solution.java`, `solution.cpp`); TS uses `starterFiles`.
+- `progress.langDrafts: { [lang]: FileMap }`: drafts in the other languages (TS stays in `progress.draftFiles`). Level mode prefixes files with the level (`L1/solution.py`), as for TS.
+- `preferredLanguage`: the language of the user's last run (also on `User`).
+
+File names per language: ts `*.ts`, js `*.js`, python `*.py`, java `*.java`, cpp `*.cpp`, `*.h`, `*.hpp`; no `..`, no absolute paths.
+
 ## Submissions (running code)
 
 | Method | Path | Body | Response |
 | --- | --- | --- | --- |
-| POST | `/submissions` | `{ questionId, mode: 'run' \| 'check', files }` | `Submission` with `status: 'queued'` and `queuePosition` |
+| POST | `/submissions` | `{ questionId, mode: 'run' \| 'check', files, level?, language? }` (`language` defaults to `'ts'`) | `Submission` with `status: 'queued'` and `queuePosition`. 400 for a language the question doesn't support, a level that language doesn't support, or file names that don't fit the language. The run's language is stored (`Submission.language`, `SubmissionListItem.language`) and becomes the user's `preferredLanguage`. |
 | GET | `/submissions/:id` | | `Submission` |
 | GET | `/submissions?questionId=sde/001-lru-cache&limit=20` | | `{ submissions: SubmissionListItem[] }`. Without `questionId` it returns all of the user's submissions. |
 
@@ -140,10 +152,10 @@ Any logged-in user can create questions. Admins see and manage everyone's.
 | --- | --- | --- | --- |
 | GET | `/interviews/config` | | What the lobby needs: `enabled`, `kinds`, `durations`, `defaultDuration`, `dailyLimit`, `usedToday`, voice defaults, `autoSendMs`, `interviewerNames`, `model` |
 | GET | `/interviews` | | `InterviewSummary[]`: your last 50 |
-| POST | `/interviews` | `StartInterviewSchema`: `{ kind, track?, questionId?, durationMin, voice, resumeId?, jdId? }` (`kind: 'custom'` needs `resumeId`) | `InterviewSession`. A random question of the right kind when `questionId` is null. 429 past the daily limit. |
+| POST | `/interviews` | `StartInterviewSchema`: `{ kind, track?, questionId?, durationMin, voice, resumeId?, jdId?, language? }` (coding rounds: falls back to `'ts'` if the question doesn't support `language`; `InterviewSession.language`) (`kind: 'custom'` needs `resumeId`) | `InterviewSession`. A random question of the right kind when `questionId` is null. 429 past the daily limit. |
 | GET | `/interviews/:id` | | `InterviewSession` (turns, report, `questionSlug` for the coding editor). Owner only. |
-| POST | `/interviews/:id/turn` | `InterviewTurnSchema`: `{ message, files?, run? }` | Server-sent events: `start` (the saved candidate turn), `delta`, `done` (`{ turn, ended }`), `error`. `message: ''` opens the interview, or retries a reply that failed. `ended: true` means the interviewer wrapped up. |
-| POST | `/interviews/:id/end` | `{ files? }` | `InterviewSession` with `report` (status `completed`), or status `abandoned` with fewer than two answers |
+| POST | `/interviews/:id/turn` | `InterviewTurnSchema`: `{ message, files?, run?, language? }` (coding: switching language is stored and the interviewer is told) | Server-sent events: `start` (the saved candidate turn), `delta`, `done` (`{ turn, ended }`), `error`. `message: ''` opens the interview, or retries a reply that failed. `ended: true` means the interviewer wrapped up. |
+| POST | `/interviews/:id/end` | `{ files?, language? }` | `InterviewSession` with `report` (status `completed`), or status `abandoned` with fewer than two answers |
 | DELETE | `/interviews/:id` | | `{ ok: true }` |
 | GET | `/interviews/docs` | | Your saved resumes and job descriptions: `CandidateDoc[]` (parsed profile, no raw text) |
 | POST | `/interviews/docs` | `CreateDocSchema`: `{ kind: 'resume' \| 'jd', name, text }` | `CandidateDoc`. Pasted text; contact details removed, then parsed by the model. 10 a minute, 30 saved per person. |

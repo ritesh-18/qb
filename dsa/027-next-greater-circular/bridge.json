@@ -1,0 +1,96 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "027-next-greater-circular",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "nextGreaterCircular": [
+   "L1",
+   "L2"
+  ],
+  "secondGreater": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "nextGreaterCircular",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "long"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "long"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "secondGreater",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "int"
+    }
+   }
+  }
+ ],
+ "types": {},
+ "throws": [],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1 and L2: next strictly greater value, searching circularly. -1 if none.\nexport function nextGreaterCircular(nums: number[]): number[] {\n  throw new Error('TODO');\n}\n\n// L3: second strictly greater value to the right (not circular). -1 if none.\nexport function secondGreater(nums: number[]): number[] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

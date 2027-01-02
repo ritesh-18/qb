@@ -1,0 +1,594 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "094-doc-qa-eval-generator",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "buildPrompt": [
+   "L1"
+  ],
+  "generateQA": [
+   "L1"
+  ],
+  "normalizeQuestion": [
+   "L2"
+  ],
+  "jaccard": [
+   "L2"
+  ],
+  "filterPairs": [
+   "L2"
+  ],
+  "stats": [
+   "L3"
+  ],
+  "balance": [
+   "L3"
+  ],
+  "buildEvalSet": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "buildPrompt",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "chunk",
+     "type": {
+      "t": "ref",
+      "name": "Chunk"
+     }
+    },
+    {
+     "name": "n",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "parsePairs",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "raw",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "chunk",
+     "type": {
+      "t": "ref",
+      "name": "Chunk"
+     }
+    }
+   ],
+   "ret": {
+    "t": "nullable",
+    "of": {
+     "t": "array",
+     "of": {
+      "t": "ref",
+      "name": "QAPair"
+     }
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "generateQA",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "chunks",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Chunk"
+      }
+     }
+    },
+    {
+     "name": "llm",
+     "type": {
+      "t": "ref",
+      "name": "Complete"
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "perChunk",
+        "type": {
+         "t": "int"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "ret": {
+    "t": "promise",
+    "of": {
+     "t": "obj",
+     "fields": [
+      {
+       "name": "pairs",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "ref",
+         "name": "QAPair"
+        }
+       }
+      },
+      {
+       "name": "failures",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "string"
+        }
+       }
+      }
+     ]
+    }
+   },
+   "async": true
+  },
+  {
+   "kind": "function",
+   "name": "normalizeQuestion",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "jaccard",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "filterPairs",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "pairs",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "QAPair"
+      }
+     }
+    },
+    {
+     "name": "chunks",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Chunk"
+      }
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "FilterOptions"
+     },
+     "default": "{}"
+    }
+   ],
+   "ret": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "kept",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "QAPair"
+       }
+      }
+     },
+     {
+      "name": "rejected",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Rejection"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "function",
+   "name": "stats",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "pairs",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "QAPair"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "Stats"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "balance",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "pairs",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "QAPair"
+      }
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "perDoc",
+        "type": {
+         "t": "int"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "QAPair"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "buildEvalSet",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "chunks",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Chunk"
+      }
+     }
+    },
+    {
+     "name": "llm",
+     "type": {
+      "t": "ref",
+      "name": "Complete"
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "unknown",
+      "ts": "{ perChunk: number; perDoc: number } & FilterOptions"
+     }
+    }
+   ],
+   "ret": {
+    "t": "promise",
+    "of": {
+     "t": "obj",
+     "fields": [
+      {
+       "name": "pairs",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "ref",
+         "name": "QAPair"
+        }
+       }
+      },
+      {
+       "name": "rejected",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "ref",
+         "name": "Rejection"
+        }
+       }
+      },
+      {
+       "name": "failures",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "string"
+        }
+       }
+      },
+      {
+       "name": "stats",
+       "type": {
+        "t": "ref",
+        "name": "Stats"
+       }
+      }
+     ]
+    }
+   },
+   "async": true
+  }
+ ],
+ "types": {
+  "Chunk": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "docId",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  },
+  "QAPair": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "question",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "answer",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "chunkId",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "docId",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "difficulty",
+      "type": {
+       "t": "ref",
+       "name": "Difficulty"
+      }
+     }
+    ]
+   }
+  },
+  "Complete": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "prompt",
+      "type": {
+       "t": "string"
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "string"
+     }
+    }
+   }
+  },
+  "FilterOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "minQuestionWords",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "minGrounding",
+     "type": {
+      "t": "double"
+     },
+     "optional": true
+    },
+    {
+     "name": "dupThreshold",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "Rejection": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "pair",
+      "type": {
+       "t": "ref",
+       "name": "QAPair"
+      }
+     },
+     {
+      "name": "reason",
+      "type": {
+       "t": "ref",
+       "name": "RejectReason"
+      }
+     }
+    ]
+   }
+  },
+  "Stats": {
+   "kind": "alias",
+   "type": {
+    "t": "record",
+    "k": {
+     "t": "string"
+    },
+    "v": {
+     "t": "record",
+     "k": {
+      "t": "ref",
+      "name": "Difficulty"
+     },
+     "v": {
+      "t": "int"
+     }
+    }
+   }
+  },
+  "Difficulty": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "easy",
+     "medium",
+     "hard"
+    ]
+   }
+  },
+  "RejectReason": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "not-a-question",
+     "too-short",
+     "empty-answer",
+     "answer-in-question",
+     "ungrounded",
+     "duplicate"
+    ]
+   }
+  }
+ },
+ "throws": [
+  "balance"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Chunk = { id: string; docId: string; text: string };\nexport type Difficulty = 'easy' | 'medium' | 'hard';\nexport type QAPair = { question: string; answer: string; chunkId: string; docId: string; difficulty: Difficulty };\nexport type Complete = (prompt: string) => Promise<string>;\n\nexport type RejectReason = 'not-a-question' | 'too-short' | 'empty-answer' | 'answer-in-question' | 'ungrounded' | 'duplicate';\nexport type Rejection = { pair: QAPair; reason: RejectReason };\n\nexport interface FilterOptions {\n  minQuestionWords?: number; // default 4\n  minGrounding?: number; // default 0.5\n  dupThreshold?: number; // default 0.8\n}\n\nexport type Stats = Record<string, Record<Difficulty, number>>;\n\n// L1\nexport function buildPrompt(chunk: Chunk, n: number): string {\n  throw new Error('TODO');\n}\n\nexport function parsePairs(raw: string, chunk: Chunk): QAPair[] | null {\n  throw new Error('TODO');\n}\n\nexport async function generateQA(\n  chunks: Chunk[],\n  llm: Complete,\n  opts: { perChunk: number },\n): Promise<{ pairs: QAPair[]; failures: string[] }> {\n  throw new Error('TODO');\n}\n\n// L2\nexport function normalizeQuestion(text: string): string {\n  throw new Error('TODO');\n}\n\nexport function jaccard(a: string, b: string): number {\n  throw new Error('TODO');\n}\n\nexport function filterPairs(pairs: QAPair[], chunks: Chunk[], opts: FilterOptions = {}): { kept: QAPair[]; rejected: Rejection[] } {\n  throw new Error('TODO');\n}\n\n// L3\nexport function stats(pairs: QAPair[]): Stats {\n  throw new Error('TODO');\n}\n\nexport function balance(pairs: QAPair[], opts: { perDoc: number }): QAPair[] {\n  throw new Error('TODO');\n}\n\nexport async function buildEvalSet(\n  chunks: Chunk[],\n  llm: Complete,\n  opts: { perChunk: number; perDoc: number } & FilterOptions,\n): Promise<{ pairs: QAPair[]; rejected: Rejection[]; failures: string[]; stats: Stats }> {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

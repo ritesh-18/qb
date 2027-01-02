@@ -1,0 +1,104 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "033-koko-bananas",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "minEatingSpeed": [
+   "L1",
+   "L2"
+  ],
+  "minSpeedOnTime": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "minEatingSpeed",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "piles",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "h",
+     "type": {
+      "t": "long"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "minSpeedOnTime",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "dist",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "hour",
+     "type": {
+      "t": "double"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "minEatingSpeed"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n/** L1 (and L2: O(n log max)). Smallest integer speed that finishes all piles within h hours. */\nexport function minEatingSpeed(piles: number[], h: number): number {\n  throw new Error('TODO');\n}\n\n/** L3. Smallest integer train speed (up to 10^7) that arrives within `hour`, or -1. */\nexport function minSpeedOnTime(dist: number[], hour: number): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

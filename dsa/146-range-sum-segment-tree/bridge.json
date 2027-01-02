@@ -1,0 +1,213 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "146-range-sum-segment-tree",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "NumArray": [
+   "L1",
+   "L2"
+  ],
+  "RangeAddSum": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "NumArray",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "nums",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "length",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "update",
+     "mutates": true,
+     "params": [
+      {
+       "name": "index",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "val",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "sumRange",
+     "mutates": true,
+     "params": [
+      {
+       "name": "left",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "right",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "long"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "class",
+   "name": "RangeAddSum",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "nums",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "addRange",
+     "mutates": true,
+     "params": [
+      {
+       "name": "left",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "right",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "delta",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "sumRange",
+     "mutates": true,
+     "params": [
+      {
+       "name": "left",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "right",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "get",
+     "mutates": true,
+     "params": [
+      {
+       "name": "index",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {},
+ "throws": [
+  "NumArray",
+  "addRange",
+  "get",
+  "sumRange",
+  "update"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\nexport class NumArray {\n  constructor(nums: number[]) {\n    throw new Error('TODO');\n  }\n\n  get length(): number {\n    throw new Error('TODO');\n  }\n\n  update(index: number, val: number): void {\n    throw new Error('TODO');\n  }\n\n  sumRange(left: number, right: number): number {\n    throw new Error('TODO');\n  }\n}\n\n// L3\nexport class RangeAddSum {\n  constructor(nums: number[]) {\n    throw new Error('TODO');\n  }\n\n  addRange(left: number, right: number, delta: number): void {\n    throw new Error('TODO');\n  }\n\n  sumRange(left: number, right: number): number {\n    throw new Error('TODO');\n  }\n\n  get(index: number): number {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

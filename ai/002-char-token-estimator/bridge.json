@@ -1,0 +1,446 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "002-char-token-estimator",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "countWords": [
+   "L1"
+  ],
+  "estimateTokens": [
+   "L1",
+   "L2"
+  ],
+  "TokenBudget": [
+   "L2",
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "countWords",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "estimateTokens",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "method",
+     "type": {
+      "t": "ref",
+      "name": "EstimateMethod"
+     },
+     "default": "'max'"
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "class",
+   "name": "TokenBudget",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "models",
+      "type": {
+       "t": "record",
+       "k": {
+        "t": "string"
+       },
+       "v": {
+        "t": "ref",
+        "name": "ModelInfo"
+       }
+      }
+     },
+     {
+      "name": "opts",
+      "type": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "estimate",
+         "type": {
+          "t": "fn",
+          "params": [
+           {
+            "name": "text",
+            "type": {
+             "t": "string"
+            }
+           }
+          ],
+          "ret": {
+           "t": "int"
+          }
+         },
+         "optional": true
+        },
+        {
+         "name": "safetyMargin",
+         "type": {
+          "t": "double"
+         },
+         "optional": true
+        }
+       ]
+      },
+      "default": "{}"
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "promptTokens",
+     "mutates": true,
+     "params": [
+      {
+       "name": "prompt",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "check",
+     "mutates": true,
+     "params": [
+      {
+       "name": "model",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "prompt",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "maxOutputTokens",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "FitResult"
+     }
+    },
+    {
+     "name": "maxPromptTokens",
+     "mutates": true,
+     "params": [
+      {
+       "name": "model",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "maxOutputTokens",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "cost",
+     "mutates": true,
+     "params": [
+      {
+       "name": "model",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "usage",
+       "type": {
+        "t": "ref",
+        "name": "Usage"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "CostBreakdown"
+     }
+    },
+    {
+     "name": "worstCaseCost",
+     "mutates": true,
+     "params": [
+      {
+       "name": "model",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "prompt",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "maxOutputTokens",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "cheapestFitting",
+     "mutates": true,
+     "params": [
+      {
+       "name": "prompt",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "maxOutputTokens",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "nullable",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "EstimateMethod": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "chars",
+     "words",
+     "max"
+    ]
+   }
+  },
+  "ModelInfo": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "contextWindow",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "maxOutputTokens",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     },
+     {
+      "name": "inputPer1M",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "outputPer1M",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "cachedInputPer1M",
+      "type": {
+       "t": "double"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "FitResult": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "fits",
+      "type": {
+       "t": "bool"
+      }
+     },
+     {
+      "name": "reason",
+      "type": {
+       "t": "literal",
+       "values": [
+        "ok",
+        "context",
+        "output-limit"
+       ]
+      }
+     },
+     {
+      "name": "promptTokens",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "outputTokens",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "total",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "remaining",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  },
+  "Usage": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "inputTokens",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "outputTokens",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "cachedInputTokens",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "CostBreakdown": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "input",
+      "type": {
+       "t": "double"
+      }
+     },
+     {
+      "name": "cachedInput",
+      "type": {
+       "t": "double"
+      }
+     },
+     {
+      "name": "output",
+      "type": {
+       "t": "double"
+      }
+     },
+     {
+      "name": "total",
+      "type": {
+       "t": "double"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "TokenBudget",
+  "check",
+  "constructor",
+  "cost",
+  "model"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type EstimateMethod = 'chars' | 'words' | 'max';\n\nexport type ModelInfo = {\n  contextWindow: number;\n  maxOutputTokens?: number;\n  inputPer1M: number; // USD per 1M input tokens\n  outputPer1M: number; // USD per 1M output tokens\n  cachedInputPer1M?: number; // USD per 1M cached input tokens\n};\n\nexport type FitResult = {\n  fits: boolean;\n  reason: 'ok' | 'context' | 'output-limit';\n  promptTokens: number;\n  outputTokens: number;\n  total: number;\n  remaining: number;\n};\n\nexport type Usage = { inputTokens: number; outputTokens: number; cachedInputTokens?: number };\nexport type CostBreakdown = { input: number; cachedInput: number; output: number; total: number };\n\n// L1\nexport function countWords(text: string): number {\n  throw new Error('TODO');\n}\n\nexport function estimateTokens(text: string, method: EstimateMethod = 'max'): number {\n  throw new Error('TODO');\n}\n\nexport class TokenBudget {\n  // L2\n  constructor(\n    models: Record<string, ModelInfo>,\n    opts: { estimate?: (text: string) => number; safetyMargin?: number } = {},\n  ) {\n    throw new Error('TODO');\n  }\n\n  promptTokens(prompt: string): number {\n    throw new Error('TODO');\n  }\n\n  check(model: string, prompt: string, maxOutputTokens: number): FitResult {\n    throw new Error('TODO');\n  }\n\n  maxPromptTokens(model: string, maxOutputTokens: number): number {\n    throw new Error('TODO');\n  }\n\n  // L3\n  cost(model: string, usage: Usage): CostBreakdown {\n    throw new Error('TODO');\n  }\n\n  worstCaseCost(model: string, prompt: string, maxOutputTokens: number): number {\n    throw new Error('TODO');\n  }\n\n  cheapestFitting(prompt: string, maxOutputTokens: number): string | null {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

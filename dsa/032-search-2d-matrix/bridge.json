@@ -1,0 +1,185 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "032-search-2d-matrix",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "searchMatrix": [
+   "L1",
+   "L2"
+  ],
+  "locate": [
+   "L2"
+  ],
+  "searchMatrixII": [
+   "L3"
+  ],
+  "kthSmallest": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "searchMatrix",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "matrix",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    },
+    {
+     "name": "target",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "bool"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "locate",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "matrix",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    },
+    {
+     "name": "target",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "nullable",
+    "of": {
+     "t": "tuple",
+     "items": [
+      {
+       "t": "int"
+      },
+      {
+       "t": "int"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "searchMatrixII",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "matrix",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    },
+    {
+     "name": "target",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "bool"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "kthSmallest",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "matrix",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "kthSmallest"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n/** L1 (and L2: must be O(log(m*n))). Matrix rows are sorted and each row starts after the previous one ends. */\nexport function searchMatrix(matrix: number[][], target: number): boolean {\n  throw new Error('TODO');\n}\n\n/** L2. [row, col] of the target, or null. */\nexport function locate(matrix: number[][], target: number): [number, number] | null {\n  throw new Error('TODO');\n}\n\n/** L3. Rows sorted left to right, columns sorted top to bottom. O(m + n). */\nexport function searchMatrixII(matrix: number[][], target: number): boolean {\n  throw new Error('TODO');\n}\n\n/** L3. k-th smallest value (1-based) in a row- and column-sorted matrix. RangeError for a bad k. */\nexport function kthSmallest(matrix: number[][], k: number): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

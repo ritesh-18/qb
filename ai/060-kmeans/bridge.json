@@ -1,0 +1,379 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "060-kmeans",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "initRandom": [
+   "L1"
+  ],
+  "kmeans": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "initPlusPlus": [
+   "L2"
+  ],
+  "silhouetteScore": [
+   "L3"
+  ],
+  "elbowCurve": [
+   "L3"
+  ],
+  "chooseElbow": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "initRandom",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "points",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Point"
+      }
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "rng",
+     "type": {
+      "t": "fn",
+      "params": [],
+      "ret": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "int"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "kmeans",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "points",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Point"
+      }
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "KMeansOptions"
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "KMeansResult"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "initPlusPlus",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "points",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Point"
+      }
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "rng",
+     "type": {
+      "t": "fn",
+      "params": [],
+      "ret": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "int"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "silhouetteScore",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "points",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Point"
+      }
+     }
+    },
+    {
+     "name": "labels",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "elbowCurve",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "points",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Point"
+      }
+     }
+    },
+    {
+     "name": "ks",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "KMeansOptions"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "ElbowPoint"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "chooseElbow",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "curve",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "ElbowPoint"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  }
+ ],
+ "types": {
+  "Point": {
+   "kind": "alias",
+   "type": {
+    "t": "array",
+    "of": {
+     "t": "double"
+    }
+   }
+  },
+  "KMeansOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "rng",
+     "type": {
+      "t": "fn",
+      "params": [],
+      "ret": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "init",
+     "type": {
+      "t": "literal",
+      "values": [
+       "random",
+       "kmeans++"
+      ]
+     },
+     "optional": true
+    },
+    {
+     "name": "maxIter",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "tol",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "nInit",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "KMeansResult": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "centroids",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Point"
+      }
+     }
+    },
+    {
+     "name": "labels",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "inertia",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "iterations",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "converged",
+     "type": {
+      "t": "bool"
+     }
+    }
+   ]
+  },
+  "ElbowPoint": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "inertia",
+     "type": {
+      "t": "double"
+     }
+    }
+   ]
+  }
+ },
+ "throws": [
+  "chooseElbow",
+  "initPlusPlus",
+  "kmeans",
+  "seq",
+  "silhouetteScore",
+  "slice"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Point = number[];\n\nexport interface KMeansOptions {\n  /** Random number generator returning values in [0, 1). */\n  rng: () => number;\n  /** L2: 'kmeans++'. Default 'random'. */\n  init?: 'random' | 'kmeans++';\n  /** Default 100. */\n  maxIter?: number;\n  /** L2: stop when no centroid moves more than this (Euclidean). Default 0. */\n  tol?: number;\n  /** L2: run this many times and keep the lowest inertia. Default 1. */\n  nInit?: number;\n}\n\nexport interface KMeansResult {\n  centroids: Point[];\n  labels: number[];\n  inertia: number;\n  iterations: number;\n  converged: boolean;\n}\n\nexport interface ElbowPoint {\n  k: number;\n  inertia: number;\n}\n\n// L1\nexport function initRandom(points: Point[], k: number, rng: () => number): number[] {\n  throw new Error('TODO');\n}\n\n// L1 (init: 'kmeans++', tol and nInit: L2)\nexport function kmeans(points: Point[], k: number, opts: KMeansOptions): KMeansResult {\n  throw new Error('TODO');\n}\n\n// L2\nexport function initPlusPlus(points: Point[], k: number, rng: () => number): number[] {\n  throw new Error('TODO');\n}\n\n// L3\nexport function silhouetteScore(points: Point[], labels: number[]): number {\n  throw new Error('TODO');\n}\n\n// L3\nexport function elbowCurve(points: Point[], ks: number[], opts: KMeansOptions): ElbowPoint[] {\n  throw new Error('TODO');\n}\n\n// L3\nexport function chooseElbow(curve: ElbowPoint[]): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

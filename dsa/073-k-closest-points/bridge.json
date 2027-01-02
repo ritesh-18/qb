@@ -1,0 +1,155 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "073-k-closest-points",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "kClosest": [
+   "L1",
+   "L2"
+  ],
+  "KClosestTracker": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "kClosest",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "points",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Point"
+      }
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "Point"
+    }
+   }
+  },
+  {
+   "kind": "class",
+   "name": "KClosestTracker",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "k",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "origin",
+      "type": {
+       "t": "ref",
+       "name": "Point"
+      },
+      "default": "[0, 0]"
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "add",
+     "mutates": false,
+     "params": [
+      {
+       "name": "p",
+       "type": {
+        "t": "ref",
+        "name": "Point"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "closest",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Point"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "Point": {
+   "kind": "alias",
+   "type": {
+    "t": "tuple",
+    "items": [
+     {
+      "t": "int"
+     },
+     {
+      "t": "int"
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "KClosestTracker",
+  "constructor",
+  "kClosest"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// Given\nexport type Point = [number, number];\n\n// L1 and L2 (L2 = the same function, but O(n log k))\nexport function kClosest(points: Point[], k: number): Point[] {\n  throw new Error('TODO');\n}\n\n// L3\nexport class KClosestTracker {\n  constructor(k: number, origin: Point = [0, 0]) {\n    throw new Error('TODO: implement KClosestTracker');\n  }\n\n  add(p: Point): void {\n    throw new Error('TODO');\n  }\n\n  closest(): Point[] {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

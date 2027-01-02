@@ -1,0 +1,279 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "070-moderation-filter",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "ModerationFilter": [
+   "L1",
+   "L2",
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "ModerationFilter",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "FilterOptions"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "check",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "ModerationResult"
+     }
+    },
+    {
+     "name": "mask",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "string"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "FilterOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "terms",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "union",
+        "of": [
+         {
+          "t": "string"
+         },
+         {
+          "t": "ref",
+          "name": "TermConfig"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "name": "detectObfuscation",
+      "type": {
+       "t": "bool"
+      },
+      "optional": true
+     },
+     {
+      "name": "allowlist",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      },
+      "optional": true
+     },
+     {
+      "name": "blockAt",
+      "type": {
+       "t": "ref",
+       "name": "Severity"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "ModerationResult": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "flagged",
+      "type": {
+       "t": "bool"
+      }
+     },
+     {
+      "name": "action",
+      "type": {
+       "t": "literal",
+       "values": [
+        "allow",
+        "flag",
+        "block"
+       ]
+      }
+     },
+     {
+      "name": "maxSeverity",
+      "type": {
+       "t": "nullable",
+       "of": {
+        "t": "ref",
+        "name": "Severity"
+       }
+      }
+     },
+     {
+      "name": "categories",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "matches",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "ModerationMatch"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "TermConfig": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "term",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "category",
+      "type": {
+       "t": "string"
+      },
+      "optional": true
+     },
+     {
+      "name": "severity",
+      "type": {
+       "t": "ref",
+       "name": "Severity"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "Severity": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "low",
+     "medium",
+     "high"
+    ]
+   }
+  },
+  "ModerationMatch": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "term",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "category",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "severity",
+      "type": {
+       "t": "ref",
+       "name": "Severity"
+      }
+     },
+     {
+      "name": "start",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "end",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "ModerationFilter",
+  "constructor"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Severity = 'low' | 'medium' | 'high';\nexport type TermConfig = { term: string; category?: string; severity?: Severity };\nexport type ModerationMatch = {\n  term: string;\n  category: string;\n  severity: Severity;\n  start: number;\n  end: number;\n  text: string;\n};\nexport type ModerationResult = {\n  flagged: boolean;\n  action: 'allow' | 'flag' | 'block';\n  maxSeverity: Severity | null;\n  categories: string[];\n  matches: ModerationMatch[];\n};\nexport type FilterOptions = {\n  terms: Array<string | TermConfig>;\n  detectObfuscation?: boolean; // L2\n  allowlist?: string[]; // L3\n  blockAt?: Severity; // L3\n};\n\nexport class ModerationFilter {\n  constructor(opts: FilterOptions) {\n    throw new Error('TODO');\n  }\n\n  check(text: string): ModerationResult {\n    throw new Error('TODO');\n  }\n\n  mask(text: string): string {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

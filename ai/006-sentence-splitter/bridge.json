@@ -1,0 +1,159 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "006-sentence-splitter",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "splitSentences": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "SentenceSplitter": [
+   "L2",
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "const",
+   "name": "DEFAULT_ABBREVIATIONS",
+   "user": false
+  },
+  {
+   "kind": "class",
+   "name": "SentenceSplitter",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "abbreviations",
+         "type": {
+          "t": "array",
+          "of": {
+           "t": "string"
+          }
+         },
+         "optional": true
+        }
+       ]
+      },
+      "default": "{}"
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "split",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "splitWithOffsets",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "SentenceSpan"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "function",
+   "name": "splitSentences",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  }
+ ],
+ "types": {
+  "SentenceSpan": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "start",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "end",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type SentenceSpan = { text: string; start: number; end: number };\n\n// L2: used when no list is passed to the constructor. Matched case-insensitively.\nexport const DEFAULT_ABBREVIATIONS = [\n  'mr.', 'mrs.', 'ms.', 'dr.', 'prof.', 'sr.', 'jr.', 'st.', 'vs.', 'e.g.', 'i.e.', 'inc.', 'ltd.', 'co.', 'fig.',\n];\n\nexport class SentenceSplitter {\n  // L2: custom abbreviations\n  constructor(opts: { abbreviations?: string[] } = {}) {\n    throw new Error('TODO');\n  }\n\n  // L1 (and the L2 rules)\n  split(text: string): string[] {\n    throw new Error('TODO');\n  }\n\n  // L3\n  splitWithOffsets(text: string): SentenceSpan[] {\n    throw new Error('TODO');\n  }\n}\n\n// L1: convenience wrapper using the default options\nexport function splitSentences(text: string): string[] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

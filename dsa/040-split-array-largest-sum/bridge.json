@@ -1,0 +1,112 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "040-split-array-largest-sum",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "splitArray": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "splitArrayParts": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "splitArray",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "long"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "splitArrayParts",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "array",
+     "of": {
+      "t": "int"
+     }
+    }
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "splitArray",
+  "splitArrayParts"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n/** L1 (and L2: O(n log(sum))). Minimum possible largest sum when splitting nums into exactly k contiguous parts. */\nexport function splitArray(nums: number[], k: number): number {\n  throw new Error('TODO');\n}\n\n/** L3. Exactly k non-empty contiguous parts whose largest sum is optimal. */\nexport function splitArrayParts(nums: number[], k: number): number[][] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

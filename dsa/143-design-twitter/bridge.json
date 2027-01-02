@@ -1,0 +1,220 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "143-design-twitter",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "Twitter": [
+   "L1",
+   "L2",
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "Twitter",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": []
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "postTweet",
+     "mutates": true,
+     "params": [
+      {
+       "name": "userId",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "tweetId",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "getNewsFeed",
+     "mutates": true,
+     "params": [
+      {
+       "name": "userId",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "follow",
+     "mutates": true,
+     "params": [
+      {
+       "name": "followerId",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "followeeId",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "unfollow",
+     "mutates": true,
+     "params": [
+      {
+       "name": "followerId",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "followeeId",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "getFeed",
+     "mutates": true,
+     "params": [
+      {
+       "name": "userId",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "limit",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "cursor",
+       "type": {
+        "t": "nullable",
+        "of": {
+         "t": "int"
+        }
+       },
+       "default": "null"
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "FeedPage"
+     }
+    },
+    {
+     "name": "deleteTweet",
+     "mutates": true,
+     "params": [
+      {
+       "name": "userId",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "tweetId",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "FeedPage": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "tweetIds",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "nextCursor",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "throws": [
+  "getFeed"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L3\nexport interface FeedPage {\n  tweetIds: number[];\n  nextCursor: number | null;\n}\n\nexport class Twitter {\n  postTweet(userId: number, tweetId: number): void {\n    throw new Error('TODO');\n  }\n\n  getNewsFeed(userId: number): number[] {\n    throw new Error('TODO');\n  }\n\n  follow(followerId: number, followeeId: number): void {\n    throw new Error('TODO');\n  }\n\n  unfollow(followerId: number, followeeId: number): void {\n    throw new Error('TODO');\n  }\n\n  // L3\n  getFeed(userId: number, limit: number, cursor: number | null = null): FeedPage {\n    throw new Error('TODO');\n  }\n\n  deleteTweet(userId: number, tweetId: number): boolean {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

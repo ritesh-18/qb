@@ -1,16 +1,17 @@
 import { useState } from 'react';
 import { Eye, FileCode2, Lock } from 'lucide-react';
-import type { QuestionDetail } from '@qbank/shared';
+import { LANGUAGE_LABELS, languageOfPath, type Language, type QuestionDetail } from '@qbank/shared';
+import { FENCE } from '@/lib/languages';
 import { useQueryClient } from '@tanstack/react-query';
 import { keys, useSolution } from '@/lib/queries';
 import { trackEvent } from '@/lib/activity';
 import { Button, ConfirmDialog, EmptyState, ErrorState, Skeleton } from '@/components/ui';
 import { Markdown } from '@/components/Markdown';
 
-export function SolutionTab({ q }: { q: QuestionDetail }) {
+export function SolutionTab({ q, language = 'ts' }: { q: QuestionDetail; language?: Language }) {
   const [confirm, setConfirm] = useState(false);
   const [revealed, setRevealed] = useState(!!q.progress.revealedAt);
-  const s = useSolution(q.track, q.slug, revealed && q.hasSolution);
+  const s = useSolution(q.track, q.slug, language, revealed && q.hasSolution);
   const qc = useQueryClient();
 
   if (!q.hasSolution) return <EmptyState icon={FileCode2} title="No reference solution" description="This question doesn't ship with a solution yet." className="m-4" />;
@@ -58,18 +59,27 @@ export function SolutionTab({ q }: { q: QuestionDetail }) {
   if (s.isError) return <ErrorState error={s.error} title="Couldn't load the solution" onRetry={() => s.refetch()} className="m-4" />;
 
   const files = Object.entries(s.data.solutionFiles);
+  const shown: Language = s.data.language ?? 'ts';
+  const dir = shown === 'ts' ? 'solution' : `solutions/${shown}`;
   return (
     <div className="space-y-6 p-5">
       {s.data.solutionMd && <Markdown track={q.track}>{s.data.solutionMd}</Markdown>}
       {files.length > 0 && (
         <div className="space-y-3">
-          <h2 className="text-sm font-semibold">Reference files</h2>
+          <h2 className="flex items-center gap-2 text-sm font-semibold">
+            Reference files
+            {s.data.fallback && (
+              <span className="rounded-[2px] border border-border px-1.5 py-0.5 font-mono text-[11px] font-normal text-muted-foreground" title={`No ${LANGUAGE_LABELS[language]} reference solution yet`}>
+                shown in {LANGUAGE_LABELS[shown]}
+              </span>
+            )}
+          </h2>
           {files.map(([name, content]) => (
             <div key={name} className="overflow-hidden rounded-[3px] border border-border">
               <div className="flex items-center gap-2 border-b border-border bg-muted/50 px-3 py-1.5 font-mono text-xs text-muted-foreground">
-                <FileCode2 className="size-3.5" /> solution/{name}
+                <FileCode2 className="size-3.5" /> {dir}/{name}
               </div>
-              <Markdown className="[&_pre]:m-0 [&_pre]:rounded-none [&_pre]:border-0">{'```ts\n' + content.replace(/\n$/, '') + '\n```'}</Markdown>
+              <Markdown className="[&_pre]:m-0 [&_pre]:rounded-none [&_pre]:border-0">{'```' + FENCE[languageOfPath(name) ?? shown] + '\n' + content.replace(/\n$/, '') + '\n```'}</Markdown>
             </div>
           ))}
         </div>

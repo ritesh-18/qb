@@ -15,8 +15,8 @@ EC2 #2 db ─ PostgreSQL   EC2 #3 worker ─ Node + dockerode ─► one gVisor 
 
 | Data | Store | Notes |
 | --- | --- | --- |
-| Questions | **Git** (`practice/`), then synced to Postgres | The sync adds and updates; questions removed from Git are archived, not deleted. Tests are baked into the sandbox image. Hidden checks never reach the database or the browser. |
-| Community questions | Postgres (`source = 'community'`) | Their tests travel with each job to the sandbox. **Export** gives the Git layout. |
+| Questions | **Git** (`practice/`), then synced to Postgres | The sync adds and updates; questions removed from Git are archived, not deleted. Tests and hidden checks are stored in the database and sent with every run (editing tests needs no sandbox rebuild); hidden checks never reach the browser. |
+| Community questions | Postgres (`source = 'community'`) | TypeScript only. **Export** gives the Git layout. |
 | Users, invites, email tokens | Postgres | Passwords use argon2id. Email tokens are stored as SHA-256 hashes, are single-use and expire. |
 | Sessions | Redis `sess:<sha256>` | httpOnly cookie, 30-day sliding expiry. `usess:<user>` holds a user's sessions so they can all be revoked together. |
 | Submissions, progress, todos, notifications | Postgres | |
@@ -26,9 +26,19 @@ EC2 #2 db ─ PostgreSQL   EC2 #3 worker ─ Node + dockerode ─► one gVisor 
 
 No MongoDB: everything is relational, and JSONB covers the flexible parts (test results, settings, event payloads).
 
+## Languages
+
+A code question is always solvable in TypeScript (`src/`, `solution/`). Other languages come from optional files in the question folder, read by the sync (`apps/api/src/content/sync.ts`):
+
+- `bridge.json`: `{ "version": 1, "languages": { "python": { "levels": ["L1", "L2"], "note": "…" }, … }, …sandbox fields }`. The platform reads only `languages`; the whole object is stored (`questions.bridge`) and sent with each run for the sandbox.
+- `starters/`: `index.js` (js), `solution.py` (python), `Solution.java` (java), `solution.cpp` (cpp) → `questions.lang_starters`.
+- `solutions/<lang>/`: reference solutions → `questions.lang_solutions` (served by the reveal endpoint only).
+
+Supported languages (`questions.languages`) = `ts` + the `bridge.json` languages that have a starter; `questions.lang_levels` holds each one's levels. All of it is in the content hash, so a change re-syncs. Which tracks offer which languages comes only from these files (today: dsa → ts/js/python/java/cpp, ai → ts/js/python). The tests stay TypeScript; the sandbox bridges them to the learner's language (how it works, what crosses it, its limits and how to regenerate the content: [`sandbox/bridge/README.md`](../sandbox/bridge/README.md)). Drafts are per language (`progress.draft_files` for TS, `progress.lang_drafts` for the rest), `submissions.language` records each run's language and `users.preferred_language` the last one used. The AI assistant and the mock interviewer are told the learner's language and see their code in it.
+
 ## How a run works
 
-1. The browser sends `POST /api/submissions` with its files. The API checks the rate limit (12 a minute, at most 3 pending), inserts a `queued` row, adds a job with `jobId = submission id`, and saves the draft.
+1. The browser sends `POST /api/submissions` with its files and language. The API checks the rate limit (12 a minute, at most 3 pending), the language, level and file names, inserts a `queued` row, adds a job with `jobId = submission id`, and saves the draft. The job (`RunJobData`) carries `language`, the files, the question's `tests` (and `checks` in check mode) from the database, and `bridge`.
 2. The worker (which has **no database credentials**) takes the job and creates a container from `qbank-sandbox` with these settings:
    - `NetworkMode: none`
    - Read-only root filesystem, plus a 64 MB tmpfs for `/work` and `/tmp`

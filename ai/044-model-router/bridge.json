@@ -1,0 +1,376 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "044-model-router",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "ModelRouter": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "BudgetExceededError": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "const",
+   "name": "TIERS",
+   "user": false
+  },
+  {
+   "kind": "class",
+   "name": "BudgetExceededError",
+   "user": false,
+   "role": "object",
+   "extends": "Error",
+   "ctor": {
+    "params": [
+     {
+      "name": "message",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": []
+  },
+  {
+   "kind": "class",
+   "name": "ModelRouter",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "rules",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Rule"
+       }
+      }
+     },
+     {
+      "name": "defaultTier",
+      "type": {
+       "t": "ref",
+       "name": "Tier"
+      }
+     },
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "RouterOptions"
+      },
+      "default": "{}"
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "route",
+     "mutates": true,
+     "params": [
+      {
+       "name": "prompt",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "RouteDecision"
+     }
+    },
+    {
+     "name": "complete",
+     "mutates": true,
+     "params": [
+      {
+       "name": "prompt",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "models",
+       "type": {
+        "t": "ref",
+        "name": "Models"
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "ref",
+       "name": "CompletionResult"
+      }
+     },
+     "async": true
+    },
+    {
+     "name": "spentToday",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "double"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "Rule": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "name",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "tier",
+     "type": {
+      "t": "ref",
+      "name": "Tier"
+     }
+    },
+    {
+     "name": "when",
+     "type": {
+      "t": "ref",
+      "name": "RuleCondition"
+     }
+    }
+   ]
+  },
+  "Tier": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "small",
+     "medium",
+     "large"
+    ]
+   }
+  },
+  "RouterOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "minConfidence",
+     "type": {
+      "t": "double"
+     },
+     "optional": true
+    },
+    {
+     "name": "costPerCall",
+     "type": {
+      "t": "ref",
+      "name": "Partial"
+     },
+     "optional": true
+    },
+    {
+     "name": "dailyBudget",
+     "type": {
+      "t": "double"
+     },
+     "optional": true
+    },
+    {
+     "name": "now",
+     "type": {
+      "t": "fn",
+      "params": [],
+      "ret": {
+       "t": "int"
+      }
+     },
+     "optional": true
+    }
+   ]
+  },
+  "RouteDecision": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "tier",
+     "type": {
+      "t": "ref",
+      "name": "Tier"
+     }
+    },
+    {
+     "name": "rule",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ]
+  },
+  "Models": {
+   "kind": "alias",
+   "type": {
+    "t": "record",
+    "k": {
+     "t": "ref",
+     "name": "Tier"
+    },
+    "v": {
+     "t": "ref",
+     "name": "Model"
+    }
+   }
+  },
+  "CompletionResult": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "tier",
+     "type": {
+      "t": "ref",
+      "name": "Tier"
+     }
+    },
+    {
+     "name": "confidence",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "attempts",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Tier"
+      }
+     }
+    },
+    {
+     "name": "cost",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "budgetLimited",
+     "type": {
+      "t": "bool"
+     }
+    }
+   ]
+  },
+  "RuleCondition": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "minLength",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "maxLength",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "keywords",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     },
+     "optional": true
+    }
+   ]
+  },
+  "Partial": {
+   "kind": "external"
+  },
+  "Model": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "prompt",
+      "type": {
+       "t": "string"
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "ref",
+      "name": "ModelReply"
+     }
+    }
+   }
+  },
+  "ModelReply": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "confidence",
+     "type": {
+      "t": "int"
+     }
+    }
+   ]
+  }
+ },
+ "throws": [],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Tier = 'small' | 'medium' | 'large';\nexport const TIERS: readonly Tier[] = ['small', 'medium', 'large'];\n\nexport interface RuleCondition {\n  minLength?: number;\n  maxLength?: number;\n  keywords?: string[];\n}\n\nexport interface Rule {\n  name: string;\n  tier: Tier;\n  when: RuleCondition;\n}\n\nexport interface RouteDecision {\n  tier: Tier;\n  rule: string | null;\n}\n\nexport interface ModelReply {\n  text: string;\n  confidence: number;\n}\n\nexport type Model = (prompt: string) => Promise<ModelReply>;\nexport type Models = Record<Tier, Model>;\n\nexport interface CompletionResult {\n  text: string;\n  tier: Tier;\n  confidence: number;\n  attempts: Tier[];\n  cost: number;\n  budgetLimited: boolean;\n}\n\nexport interface RouterOptions {\n  /** L2: escalate when confidence is below this. Default 0.7. */\n  minConfidence?: number;\n  /** L3: dollars per call for each tier. Default: all 0. */\n  costPerCall?: Partial<Record<Tier, number>>;\n  /** L3: dollars per UTC day. Default Infinity. */\n  dailyBudget?: number;\n  /** L3: injected clock. Default Date.now. */\n  now?: () => number;\n}\n\n// L3\nexport class BudgetExceededError extends Error {\n  constructor(message: string) {\n    super(message);\n    this.name = 'BudgetExceededError';\n  }\n}\n\nexport class ModelRouter {\n  constructor(rules: Rule[], defaultTier: Tier, opts: RouterOptions = {}) {\n    throw new Error('TODO: implement ModelRouter');\n  }\n\n  // L1\n  route(prompt: string): RouteDecision {\n    throw new Error('TODO');\n  }\n\n  // L2 (L3 adds budget rules)\n  async complete(prompt: string, models: Models): Promise<CompletionResult> {\n    throw new Error('TODO');\n  }\n\n  // L3\n  spentToday(): number {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

@@ -1,0 +1,110 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "084-subsets-ii",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "subsetsWithDup": [
+   "L1",
+   "L2"
+  ],
+  "subsetsWithDupOfSize": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "subsetsWithDup",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "array",
+     "of": {
+      "t": "int"
+     }
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "subsetsWithDupOfSize",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "array",
+     "of": {
+      "t": "int"
+     }
+    }
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "subsetsWithDupOfSize"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1: every DISTINCT subset of nums (which may contain duplicates).\n// Each subset must be sorted in non-decreasing order; the list can be in any order.\n// L2: same function, but the work must be proportional to the number of distinct subsets\n// (60 numbers with only 3 different values must be instant).\nexport function subsetsWithDup(nums: number[]): number[][] {\n  throw new Error('TODO');\n}\n\n// L3: every distinct subset with exactly k elements, each sorted non-decreasing.\n// Throws RangeError if k is negative or not an integer. k > nums.length gives [].\nexport function subsetsWithDupOfSize(nums: number[], k: number): number[][] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

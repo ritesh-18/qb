@@ -1,0 +1,351 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "022-few-shot-selector",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "cosine": [
+   "L1"
+  ],
+  "FewShotSelector": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "formatExample": [
+   "L2"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "cosine",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "formatExample",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "e",
+     "type": {
+      "t": "ref",
+      "name": "Example"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "class",
+   "name": "FewShotSelector",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "examples",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Example"
+       }
+      }
+     },
+     {
+      "name": "embed",
+      "type": {
+       "t": "ref",
+       "name": "Embedder"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "size",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "select",
+     "mutates": true,
+     "params": [
+      {
+       "name": "query",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "k",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Example"
+      }
+     }
+    },
+    {
+     "name": "selectWithinBudget",
+     "mutates": true,
+     "params": [
+      {
+       "name": "query",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "opts",
+       "type": {
+        "t": "ref",
+        "name": "BudgetOptions"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Example"
+      }
+     }
+    },
+    {
+     "name": "selectDiverse",
+     "mutates": true,
+     "params": [
+      {
+       "name": "query",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "opts",
+       "type": {
+        "t": "ref",
+        "name": "DiverseOptions"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Example"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "Example": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "input",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "output",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "label",
+      "type": {
+       "t": "string"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "Embedder": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     }
+    ],
+    "ret": {
+     "t": "array",
+     "of": {
+      "t": "int"
+     }
+    }
+   }
+  },
+  "BudgetOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "k",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "maxTokens",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "countTokens",
+      "type": {
+       "t": "ref",
+       "name": "CountTokens"
+      }
+     }
+    ]
+   }
+  },
+  "DiverseOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "k",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "lambda",
+      "type": {
+       "t": "double"
+      },
+      "optional": true
+     },
+     {
+      "name": "maxPerLabel",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     },
+     {
+      "name": "maxTokens",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     },
+     {
+      "name": "countTokens",
+      "type": {
+       "t": "ref",
+       "name": "CountTokens"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "CountTokens": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     }
+    ],
+    "ret": {
+     "t": "int"
+    }
+   }
+  }
+ },
+ "throws": [
+  "FewShotSelector",
+  "constructor",
+  "cosine",
+  "ex",
+  "select",
+  "selectDiverse",
+  "selectWithinBudget"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Example = { id: string; input: string; output: string; label?: string };\nexport type Embedder = (text: string) => number[];\nexport type CountTokens = (text: string) => number;\n\nexport type BudgetOptions = { k: number; maxTokens: number; countTokens: CountTokens };\nexport type DiverseOptions = {\n  k: number;\n  lambda?: number; // default 0.5\n  maxPerLabel?: number; // default: no cap\n  maxTokens?: number; // default: no budget\n  countTokens?: CountTokens; // required when maxTokens is set\n};\n\n// L1\nexport function cosine(a: number[], b: number[]): number {\n  throw new Error('TODO');\n}\n\n// L2\nexport function formatExample(e: Example): string {\n  throw new Error('TODO');\n}\n\nexport class FewShotSelector {\n  constructor(examples: Example[], embed: Embedder) {\n    throw new Error('TODO: implement FewShotSelector');\n  }\n\n  get size(): number {\n    throw new Error('TODO');\n  }\n\n  // L1\n  select(query: string, k: number): Example[] {\n    throw new Error('TODO');\n  }\n\n  // L2\n  selectWithinBudget(query: string, opts: BudgetOptions): Example[] {\n    throw new Error('TODO');\n  }\n\n  // L3\n  selectDiverse(query: string, opts: DiverseOptions): Example[] {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

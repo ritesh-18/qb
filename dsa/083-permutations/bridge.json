@@ -1,0 +1,126 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "083-permutations",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "permute": [
+   "L1"
+  ],
+  "nextPermutation": [
+   "L2"
+  ],
+  "permuteUnique": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "permute",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "array",
+     "of": {
+      "t": "int"
+     }
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "nextPermutation",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "void"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "permuteUnique",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "array",
+     "of": {
+      "t": "int"
+     }
+    }
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "permute"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1: every permutation of distinct numbers. Throws RangeError if nums has a duplicate.\nexport function permute(nums: number[]): number[][] {\n  throw new Error('TODO');\n}\n\n// L2: rearrange nums into the next lexicographic permutation, IN PLACE, with O(1) extra\n// space. The last permutation wraps around to the first (ascending order).\n// Duplicates are allowed here.\nexport function nextPermutation(nums: number[]): void {\n  throw new Error('TODO');\n}\n\n// L3: every DISTINCT permutation when nums may contain duplicates.\nexport function permuteUnique(nums: number[]): number[][] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

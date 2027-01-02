@@ -1,0 +1,244 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "068-path-sum-ii",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "fromArray": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "pathSum": [
+   "L1",
+   "L2"
+  ],
+  "TreeNode": [
+   "L2"
+  ],
+  "countPathSums": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "TreeNode",
+   "user": false,
+   "role": "node",
+   "ctor": {
+    "params": [
+     {
+      "name": "val",
+      "type": {
+       "t": "int"
+      },
+      "default": "0"
+     },
+     {
+      "name": "left",
+      "type": {
+       "t": "nullable",
+       "of": {
+        "t": "ref",
+        "name": "TreeNode"
+       }
+      },
+      "default": "null"
+     },
+     {
+      "name": "right",
+      "type": {
+       "t": "nullable",
+       "of": {
+        "t": "ref",
+        "name": "TreeNode"
+       }
+      },
+      "default": "null"
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "val",
+     "type": {
+      "t": "long"
+     }
+    },
+    {
+     "name": "left",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "TreeNode"
+      }
+     }
+    },
+    {
+     "name": "right",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "TreeNode"
+      }
+     }
+    }
+   ],
+   "methods": []
+  },
+  {
+   "kind": "function",
+   "name": "fromArray",
+   "user": false,
+   "mutates": false,
+   "params": [
+    {
+     "name": "values",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "nullable",
+       "of": {
+        "t": "long"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "nullable",
+    "of": {
+     "t": "ref",
+     "name": "TreeNode"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "toArray",
+   "user": false,
+   "mutates": true,
+   "params": [
+    {
+     "name": "root",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "TreeNode"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int"
+     }
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "pathSum",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "root",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "TreeNode"
+      }
+     }
+    },
+    {
+     "name": "target",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "array",
+     "of": {
+      "t": "int"
+     }
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "countPathSums",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "root",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "TreeNode"
+      }
+     }
+    },
+    {
+     "name": "target",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "long"
+   }
+  }
+ ],
+ "types": {
+  "TreeNode": {
+   "kind": "class"
+  }
+ },
+ "throws": [],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// ── Given: tree helpers (finished code, shared by the tests and your solution) ──\n\n/** Given. A binary tree node. */\nexport class TreeNode {\n  val: number;\n  left: TreeNode | null;\n  right: TreeNode | null;\n  constructor(val = 0, left: TreeNode | null = null, right: TreeNode | null = null) {\n    this.val = val;\n    this.left = left;\n    this.right = right;\n  }\n}\n\n/** Given. Builds a tree from level-order values; `null` means \"no node here\" (LeetCode style). */\nexport function fromArray(values: readonly (number | null)[]): TreeNode | null {\n  const first = values[0];\n  if (first === undefined || first === null) return null;\n  const root = new TreeNode(first);\n  const queue: TreeNode[] = [root];\n  let head = 0;\n  let i = 1;\n  while (i < values.length && head < queue.length) {\n    const node = queue[head++]!;\n    const l = values[i++];\n    if (l !== undefined && l !== null) {\n      node.left = new TreeNode(l);\n      queue.push(node.left);\n    }\n    const r = values[i++];\n    if (r !== undefined && r !== null) {\n      node.right = new TreeNode(r);\n      queue.push(node.right);\n    }\n  }\n  return root;\n}\n\n/** Given. Level-order values with `null` for gaps, trailing nulls removed. Inverse of `fromArray`. */\nexport function toArray(root: TreeNode | null): (number | null)[] {\n  const out: (number | null)[] = [];\n  const queue: (TreeNode | null)[] = [root];\n  for (let h = 0; h < queue.length; h++) {\n    const node = queue[h] ?? null;\n    if (node === null) {\n      out.push(null);\n      continue;\n    }\n    out.push(node.val);\n    queue.push(node.left, node.right);\n  }\n  while (out.length > 0 && out[out.length - 1] === null) out.pop();\n  return out;\n}\n\n// ── Your code ──\n\n/** L1 + L2. Every root-to-leaf path whose values add up to `target`, left to right. L2: O(n + output), no recursion. */\nexport function pathSum(root: TreeNode | null, target: number): number[][] {\n  throw new Error('TODO');\n}\n\n/** L3. How many downward paths (any start node, any end node below it) add up to `target`. */\nexport function countPathSums(root: TreeNode | null, target: number): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

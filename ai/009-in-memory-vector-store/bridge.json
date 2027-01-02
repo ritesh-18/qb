@@ -1,0 +1,489 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "009-in-memory-vector-store",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "VectorStore": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "matchesFilter": [
+   "L2"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "matchesFilter",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "metadata",
+     "type": {
+      "t": "ref",
+      "name": "Metadata"
+     }
+    },
+    {
+     "name": "filter",
+     "type": {
+      "t": "ref",
+      "name": "Filter"
+     }
+    }
+   ],
+   "ret": {
+    "t": "bool"
+   }
+  },
+  {
+   "kind": "class",
+   "name": "VectorStore",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "dim",
+         "type": {
+          "t": "int"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "dim",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "methods": [
+    {
+     "name": "add",
+     "mutates": true,
+     "params": [
+      {
+       "name": "r",
+       "type": {
+        "t": "ref",
+        "name": "VectorRecord"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "count",
+     "mutates": true,
+     "params": [
+      {
+       "name": "namespace",
+       "type": {
+        "t": "string"
+       },
+       "default": "'default'"
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "search",
+     "mutates": false,
+     "params": [
+      {
+       "name": "vector",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "double"
+        }
+       }
+      },
+      {
+       "name": "k",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "opts",
+       "type": {
+        "t": "ref",
+        "name": "SearchOptions"
+       },
+       "default": "{}"
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "SearchResult"
+      }
+     }
+    },
+    {
+     "name": "get",
+     "mutates": true,
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "namespace",
+       "type": {
+        "t": "string"
+       },
+       "default": "'default'"
+      }
+     ],
+     "ret": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "VectorRecord"
+      },
+      "undef": true
+     }
+    },
+    {
+     "name": "upsert",
+     "mutates": true,
+     "params": [
+      {
+       "name": "r",
+       "type": {
+        "t": "ref",
+        "name": "VectorRecord"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "delete",
+     "mutates": true,
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "namespace",
+       "type": {
+        "t": "string"
+       },
+       "default": "'default'"
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "namespaces",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "toJSON",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "fromJSON",
+     "mutates": true,
+     "params": [
+      {
+       "name": "json",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "VectorStore"
+     },
+     "static": true
+    }
+   ]
+  }
+ ],
+ "types": {
+  "Metadata": {
+   "kind": "alias",
+   "type": {
+    "t": "record",
+    "k": {
+     "t": "string"
+    },
+    "v": {
+     "t": "ref",
+     "name": "Primitive"
+    }
+   }
+  },
+  "Filter": {
+   "kind": "alias",
+   "type": {
+    "t": "record",
+    "k": {
+     "t": "string"
+    },
+    "v": {
+     "t": "ref",
+     "name": "Condition"
+    }
+   }
+  },
+  "VectorRecord": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "vector",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "double"
+       }
+      }
+     },
+     {
+      "name": "metadata",
+      "type": {
+       "t": "ref",
+       "name": "Metadata"
+      },
+      "optional": true
+     },
+     {
+      "name": "namespace",
+      "type": {
+       "t": "string"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "SearchOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "filter",
+      "type": {
+       "t": "ref",
+       "name": "Filter"
+      },
+      "optional": true
+     },
+     {
+      "name": "minScore",
+      "type": {
+       "t": "double"
+      },
+      "optional": true
+     },
+     {
+      "name": "namespace",
+      "type": {
+       "t": "string"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "SearchResult": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "score",
+      "type": {
+       "t": "double"
+      }
+     },
+     {
+      "name": "metadata",
+      "type": {
+       "t": "ref",
+       "name": "Metadata"
+      }
+     }
+    ]
+   }
+  },
+  "VectorStore": {
+   "kind": "class"
+  },
+  "Primitive": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "string"
+     },
+     {
+      "t": "int"
+     },
+     {
+      "t": "bool"
+     }
+    ]
+   }
+  },
+  "Condition": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "ref",
+      "name": "Primitive"
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "$eq",
+        "type": {
+         "t": "ref",
+         "name": "Primitive"
+        },
+        "optional": true
+       },
+       {
+        "name": "$ne",
+        "type": {
+         "t": "ref",
+         "name": "Primitive"
+        },
+        "optional": true
+       },
+       {
+        "name": "$in",
+        "type": {
+         "t": "array",
+         "of": {
+          "t": "ref",
+          "name": "Primitive"
+         }
+        },
+        "optional": true
+       },
+       {
+        "name": "$gt",
+        "type": {
+         "t": "ref",
+         "name": "Primitive"
+        },
+        "optional": true
+       },
+       {
+        "name": "$gte",
+        "type": {
+         "t": "ref",
+         "name": "Primitive"
+        },
+        "optional": true
+       },
+       {
+        "name": "$lt",
+        "type": {
+         "t": "ref",
+         "name": "Primitive"
+        },
+        "optional": true
+       },
+       {
+        "name": "$lte",
+        "type": {
+         "t": "ref",
+         "name": "Primitive"
+        },
+        "optional": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "add",
+  "check",
+  "fromJSON",
+  "put",
+  "search"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Primitive = string | number | boolean;\nexport type Metadata = Record<string, Primitive>;\n\nexport type VectorRecord = { id: string; vector: number[]; metadata?: Metadata; namespace?: string };\n\nexport type Condition =\n  | Primitive\n  | { $eq?: Primitive; $ne?: Primitive; $in?: Primitive[]; $gt?: Primitive; $gte?: Primitive; $lt?: Primitive; $lte?: Primitive };\nexport type Filter = Record<string, Condition>;\n\nexport type SearchOptions = { filter?: Filter; minScore?: number; namespace?: string };\nexport type SearchResult = { id: string; score: number; metadata: Metadata };\n\n// L2\nexport function matchesFilter(metadata: Metadata, filter: Filter): boolean {\n  throw new Error('TODO');\n}\n\nexport class VectorStore {\n  readonly dim: number;\n\n  // L1\n  constructor(opts: { dim: number }) {\n    throw new Error('TODO');\n  }\n\n  add(r: VectorRecord): void {\n    throw new Error('TODO');\n  }\n\n  count(namespace = 'default'): number {\n    throw new Error('TODO');\n  }\n\n  // L1 (filter and minScore are L2, namespace is L3)\n  search(vector: number[], k: number, opts: SearchOptions = {}): SearchResult[] {\n    throw new Error('TODO');\n  }\n\n  // L3\n  get(id: string, namespace = 'default'): VectorRecord | undefined {\n    throw new Error('TODO');\n  }\n\n  upsert(r: VectorRecord): void {\n    throw new Error('TODO');\n  }\n\n  delete(id: string, namespace = 'default'): boolean {\n    throw new Error('TODO');\n  }\n\n  namespaces(): string[] {\n    throw new Error('TODO');\n  }\n\n  toJSON(): string {\n    throw new Error('TODO');\n  }\n\n  static fromJSON(json: string): VectorStore {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

@@ -1,0 +1,269 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "001-bpe-token-counter",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "BPETokenizer": [
+   "L1",
+   "L2",
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "BPETokenizer",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "merges",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "tuple",
+        "items": [
+         {
+          "t": "int"
+         },
+         {
+          "t": "int"
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "train",
+     "mutates": true,
+     "params": [
+      {
+       "name": "corpus",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "vocabSize",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "BPETokenizer"
+     },
+     "static": true
+    },
+    {
+     "name": "merges",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "tuple",
+       "items": [
+        {
+         "t": "int"
+        },
+        {
+         "t": "int"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "vocabSize",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "encode",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "decode",
+     "mutates": false,
+     "params": [
+      {
+       "name": "ids",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "int"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "count",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "countMessages",
+     "mutates": false,
+     "params": [
+      {
+       "name": "messages",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "ref",
+         "name": "Message"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "fitToBudget",
+     "mutates": false,
+     "params": [
+      {
+       "name": "messages",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "ref",
+         "name": "Message"
+        }
+       }
+      },
+      {
+       "name": "maxTokens",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Message"
+      }
+     }
+    },
+    {
+     "name": "cacheStats",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "hits",
+        "type": {
+         "t": "int"
+        }
+       },
+       {
+        "name": "misses",
+        "type": {
+         "t": "int"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "BPETokenizer": {
+   "kind": "class"
+  },
+  "Message": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "role",
+      "type": {
+       "t": "literal",
+       "values": [
+        "system",
+        "user",
+        "assistant"
+       ]
+      }
+     },
+     {
+      "name": "content",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "BPETokenizer",
+  "decode",
+  "fitToBudget",
+  "train"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Message = { role: 'system' | 'user' | 'assistant'; content: string };\n\nexport class BPETokenizer {\n  constructor(merges: Array<[number, number]>) {\n    throw new Error('TODO: implement BPETokenizer');\n  }\n\n  // L2\n  static train(corpus: string, vocabSize: number): BPETokenizer {\n    throw new Error('TODO');\n  }\n\n  get merges(): ReadonlyArray<readonly [number, number]> {\n    throw new Error('TODO');\n  }\n\n  get vocabSize(): number {\n    throw new Error('TODO');\n  }\n\n  // L1\n  encode(text: string): number[] {\n    throw new Error('TODO');\n  }\n\n  decode(ids: number[]): string {\n    throw new Error('TODO');\n  }\n\n  count(text: string): number {\n    throw new Error('TODO');\n  }\n\n  // L3\n  countMessages(messages: Message[]): number {\n    throw new Error('TODO');\n  }\n\n  fitToBudget(messages: Message[], maxTokens: number): Message[] {\n    throw new Error('TODO');\n  }\n\n  cacheStats(): { hits: number; misses: number } {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

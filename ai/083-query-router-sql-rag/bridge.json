@@ -1,0 +1,242 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "083-query-router-sql-rag",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "assertSelectOnly": [
+   "L1"
+  ],
+  "enforcePolicy": [
+   "L2"
+  ],
+  "injectTenantFilter": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "SqlGuardError",
+   "user": false,
+   "role": "object",
+   "extends": "Error",
+   "ctor": {
+    "params": [
+     {
+      "name": "code",
+      "type": {
+       "t": "ref",
+       "name": "GuardCode"
+      }
+     },
+     {
+      "name": "message",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "code",
+     "type": {
+      "t": "ref",
+      "name": "GuardCode"
+     }
+    }
+   ],
+   "methods": []
+  },
+  {
+   "kind": "function",
+   "name": "assertSelectOnly",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "sql",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "void"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "enforcePolicy",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "sql",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "policy",
+     "type": {
+      "t": "ref",
+      "name": "Policy"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "injectTenantFilter",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "sql",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "policy",
+     "type": {
+      "t": "ref",
+      "name": "Policy"
+     }
+    },
+    {
+     "name": "scope",
+     "type": {
+      "t": "ref",
+      "name": "TenantScope"
+     }
+    }
+   ],
+   "ret": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "sql",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "params",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "types": {
+  "GuardCode": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "PARSE",
+     "COMMENT",
+     "NOT_SELECT",
+     "MULTI_STATEMENT",
+     "FORBIDDEN_KEYWORD",
+     "UNSUPPORTED",
+     "TABLE_NOT_ALLOWED",
+     "COLUMN_NOT_ALLOWED",
+     "PARAM"
+    ]
+   }
+  },
+  "Policy": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "tables",
+      "type": {
+       "t": "record",
+       "k": {
+        "t": "string"
+       },
+       "v": {
+        "t": "array",
+        "of": {
+         "t": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "maxLimit",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  },
+  "TenantScope": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "column",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "tenantId",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "tables",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      },
+      "optional": true
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "assertSelectOnly",
+  "enforcePolicy",
+  "injectTenantFilter"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type GuardCode =\n  | 'PARSE'\n  | 'COMMENT'\n  | 'NOT_SELECT'\n  | 'MULTI_STATEMENT'\n  | 'FORBIDDEN_KEYWORD'\n  | 'UNSUPPORTED'\n  | 'TABLE_NOT_ALLOWED'\n  | 'COLUMN_NOT_ALLOWED'\n  | 'PARAM';\n\nexport class SqlGuardError extends Error {\n  constructor(readonly code: GuardCode, message: string) {\n    super(message);\n    this.name = 'SqlGuardError';\n  }\n}\n\n/** Allowed tables (lowercase) mapped to their allowed columns (lowercase). */\nexport type Policy = { tables: Record<string, string[]>; maxLimit: number };\n\nexport type TenantScope = { column: string; tenantId: string; tables?: string[] };\n\n// L1\nexport function assertSelectOnly(sql: string): void {\n  throw new Error('TODO');\n}\n\n// L2\nexport function enforcePolicy(sql: string, policy: Policy): string {\n  throw new Error('TODO');\n}\n\n// L3\nexport function injectTenantFilter(\n  sql: string,\n  policy: Policy,\n  scope: TenantScope,\n): { sql: string; params: string[] } {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

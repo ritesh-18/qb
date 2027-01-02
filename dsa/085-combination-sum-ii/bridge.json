@@ -1,0 +1,121 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "085-combination-sum-ii",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "combinationSum2": [
+   "L1",
+   "L2"
+  ],
+  "combinationSumK": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "combinationSum2",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "candidates",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "target",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "array",
+     "of": {
+      "t": "int"
+     }
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "combinationSumK",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "n",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "maxValue",
+     "type": {
+      "t": "int"
+     },
+     "default": "9"
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "array",
+     "of": {
+      "t": "int"
+     }
+    }
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "combinationSum2",
+  "combinationSumK"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1: distinct combinations of candidates that sum to target, using each ELEMENT at most\n// once. Candidates are positive integers and may repeat. Each combination non-decreasing.\n// Throws RangeError for a non-positive or non-integer candidate, or a negative or\n// non-integer target.\n// L2: the list in lexicographic order, and fast even with many repeated values.\nexport function combinationSum2(candidates: number[], target: number): number[][] {\n  throw new Error('TODO');\n}\n\n// L3: every set of k distinct numbers from 1..maxValue that sums to n.\n// Each combination ascending, the list in lexicographic order.\n// Throws RangeError if k < 1, maxValue < 1, or any argument is not an integer.\nexport function combinationSumK(k: number, n: number, maxValue = 9): number[][] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

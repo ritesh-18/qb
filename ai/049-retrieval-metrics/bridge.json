@@ -1,0 +1,513 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "049-retrieval-metrics",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "recallAtK": [
+   "L1"
+  ],
+  "precisionAtK": [
+   "L1"
+  ],
+  "reciprocalRank": [
+   "L2"
+  ],
+  "ndcgAtK": [
+   "L2"
+  ],
+  "evaluateRetriever": [
+   "L3"
+  ],
+  "compareSystems": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "recallAtK",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "retrieved",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "relevant",
+     "type": {
+      "t": "ref",
+      "name": "Relevance"
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "precisionAtK",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "retrieved",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "relevant",
+     "type": {
+      "t": "ref",
+      "name": "Relevance"
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "reciprocalRank",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "retrieved",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "relevant",
+     "type": {
+      "t": "ref",
+      "name": "Relevance"
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     },
+     "default": "Infinity"
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "ndcgAtK",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "retrieved",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "relevant",
+     "type": {
+      "t": "ref",
+      "name": "Relevance"
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "evaluateRetriever",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "dataset",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "QueryCase"
+      }
+     }
+    },
+    {
+     "name": "retrieve",
+     "type": {
+      "t": "ref",
+      "name": "Retriever"
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "promise",
+    "of": {
+     "t": "ref",
+     "name": "EvalResult"
+    }
+   },
+   "async": true
+  },
+  {
+   "kind": "function",
+   "name": "compareSystems",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "ref",
+      "name": "EvalResult"
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "ref",
+      "name": "EvalResult"
+     }
+    },
+    {
+     "name": "metric",
+     "type": {
+      "t": "ref",
+      "name": "Metric"
+     }
+    },
+    {
+     "name": "epsilon",
+     "type": {
+      "t": "int"
+     },
+     "default": "1e-9"
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "Comparison"
+   }
+  }
+ ],
+ "types": {
+  "Relevance": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "record",
+      "k": {
+       "t": "string"
+      },
+      "v": {
+       "t": "int"
+      }
+     },
+     {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  },
+  "QueryCase": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "id",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "query",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "relevant",
+     "type": {
+      "t": "record",
+      "k": {
+       "t": "string"
+      },
+      "v": {
+       "t": "int"
+      }
+     }
+    }
+   ]
+  },
+  "Retriever": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "query",
+      "type": {
+       "t": "string"
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   }
+  },
+  "EvalResult": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "perQuery",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "QueryScore"
+      }
+     }
+    },
+    {
+     "name": "mean",
+     "type": {
+      "t": "record",
+      "k": {
+       "t": "ref",
+       "name": "Metric"
+      },
+      "v": {
+       "t": "double"
+      }
+     }
+    },
+    {
+     "name": "skipped",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ]
+  },
+  "Metric": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "recall",
+     "precision",
+     "rr",
+     "ndcg"
+    ]
+   }
+  },
+  "Comparison": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "metric",
+     "type": {
+      "t": "ref",
+      "name": "Metric"
+     }
+    },
+    {
+     "name": "wins",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "losses",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "ties",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "meanDelta",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "diffs",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "QueryDiff"
+      }
+     }
+    }
+   ]
+  },
+  "QueryScore": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "id",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "recall",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "precision",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "rr",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "ndcg",
+     "type": {
+      "t": "double"
+     }
+    }
+   ]
+  },
+  "QueryDiff": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "id",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "a",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "delta",
+     "type": {
+      "t": "double"
+     }
+    }
+   ]
+  }
+ },
+ "throws": [
+  "compareSystems",
+  "precisionAtK",
+  "recallAtK"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\n/** Graded relevance: doc id → grade (0 = not relevant). A plain list means grade 1 for each id. */\nexport type Relevance = Record<string, number> | string[];\n\nexport interface QueryCase {\n  id: string;\n  query: string;\n  relevant: Record<string, number>;\n}\n\nexport type Retriever = (query: string) => Promise<string[]>;\n\nexport type Metric = 'recall' | 'precision' | 'rr' | 'ndcg';\n\nexport interface QueryScore {\n  id: string;\n  recall: number;\n  precision: number;\n  rr: number;\n  ndcg: number;\n}\n\nexport interface EvalResult {\n  k: number;\n  perQuery: QueryScore[];\n  mean: Record<Metric, number>;\n  skipped: string[];\n}\n\nexport interface QueryDiff {\n  id: string;\n  a: number;\n  b: number;\n  delta: number;\n}\n\nexport interface Comparison {\n  metric: Metric;\n  wins: string[];\n  losses: string[];\n  ties: string[];\n  meanDelta: number;\n  diffs: QueryDiff[];\n}\n\n// L1\nexport function recallAtK(retrieved: string[], relevant: Relevance, k: number): number {\n  throw new Error('TODO');\n}\n\nexport function precisionAtK(retrieved: string[], relevant: Relevance, k: number): number {\n  throw new Error('TODO');\n}\n\n// L2\nexport function reciprocalRank(retrieved: string[], relevant: Relevance, k = Infinity): number {\n  throw new Error('TODO');\n}\n\nexport function ndcgAtK(retrieved: string[], relevant: Relevance, k: number): number {\n  throw new Error('TODO');\n}\n\n// L3\nexport async function evaluateRetriever(dataset: QueryCase[], retrieve: Retriever, k: number): Promise<EvalResult> {\n  throw new Error('TODO');\n}\n\nexport function compareSystems(a: EvalResult, b: EvalResult, metric: Metric, epsilon = 1e-9): Comparison {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

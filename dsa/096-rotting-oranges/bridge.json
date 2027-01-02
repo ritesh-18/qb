@@ -1,0 +1,123 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "096-rotting-oranges",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "orangesRotting": [
+   "L1",
+   "L2"
+  ],
+  "rotTimeline": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "orangesRotting",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "grid",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "rotTimeline",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "grid",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    },
+    {
+     "name": "options",
+     "type": {
+      "t": "ref",
+      "name": "RotOptions"
+     },
+     "optional": true
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "array",
+     "of": {
+      "t": "int"
+     }
+    }
+   }
+  }
+ ],
+ "types": {
+  "RotOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "diagonal",
+     "type": {
+      "t": "bool"
+     },
+     "optional": true
+    }
+   ]
+  }
+ },
+ "throws": [],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// Cells: 0 = empty, 1 = fresh orange, 2 = rotten orange.\n\n// L1 and L2: minutes until no fresh orange is left, or -1 if some never rot.\n// Don't change the grid. L2 adds 1000 x 1000 grids that rot for ~2000 minutes.\nexport function orangesRotting(grid: number[][]): number {\n  throw new Error('TODO');\n}\n\nexport interface RotOptions {\n  /** When true, rot also spreads to the 4 diagonal neighbours. Default false. */\n  diagonal?: boolean;\n}\n\n// L3: the minute each cell becomes rotten (0 for oranges that start rotten),\n// or -1 for empty cells and oranges that never rot.\nexport function rotTimeline(grid: number[][], options?: RotOptions): number[][] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

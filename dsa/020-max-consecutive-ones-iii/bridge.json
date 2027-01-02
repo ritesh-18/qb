@@ -1,0 +1,160 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "020-max-consecutive-ones-iii",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "longestOnes": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "bestFlips": [
+   "L3"
+  ],
+  "OnesStream": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "longestOnes",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "bestFlips",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "int"
+    }
+   }
+  },
+  {
+   "kind": "class",
+   "name": "OnesStream",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "k",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "push",
+     "mutates": true,
+     "params": [
+      {
+       "name": "bit",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {},
+ "throws": [
+  "OnesStream",
+  "bestFlips",
+  "constructor",
+  "longestOnes",
+  "push"
+ ],
+ "skipTests": {
+  "python": [
+   "OnesStream handles 2,000,000 bits quickly"
+  ],
+  "java": [
+   "OnesStream handles 2,000,000 bits quickly"
+  ],
+  "cpp": [
+   "OnesStream handles 2,000,000 bits quickly"
+  ]
+ },
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1 (one pass and O(1) extra space for L2)\nexport function longestOnes(nums: number[], k: number): number {\n  throw new Error('TODO');\n}\n\n// L3\nexport function bestFlips(nums: number[], k: number): number[] {\n  throw new Error('TODO');\n}\n\n// L3\nexport class OnesStream {\n  constructor(k: number) {\n    throw new Error('TODO');\n  }\n\n  push(bit: number): number {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

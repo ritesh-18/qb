@@ -1,0 +1,147 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "094-pacific-atlantic",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "pacificAtlantic": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "drainsToAll": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "pacificAtlantic",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "heights",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "tuple",
+     "items": [
+      {
+       "t": "int"
+      },
+      {
+       "t": "int"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "drainsToAll",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "heights",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    },
+    {
+     "name": "oceans",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Edge"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "tuple",
+     "items": [
+      {
+       "t": "int"
+      },
+      {
+       "t": "int"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "types": {
+  "Edge": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "top",
+     "bottom",
+     "left",
+     "right"
+    ]
+   }
+  }
+ },
+ "throws": [
+  "drainsToAll"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\nexport type Edge = 'top' | 'bottom' | 'left' | 'right';\n\n// L1 and L2: cells whose water can reach both the Pacific (top or left edge)\n// and the Atlantic (bottom or right edge), as [row, col] pairs in row-major order.\n// L2 adds 500 x 500 grids, so it must be O(rows x cols).\nexport function pacificAtlantic(heights: number[][]): [number, number][] {\n  throw new Error('TODO');\n}\n\n// L3: any number of oceans, each made of one or more edges. Return the cells that\n// can drain into every ocean, in row-major order.\nexport function drainsToAll(heights: number[][], oceans: Edge[][]): [number, number][] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

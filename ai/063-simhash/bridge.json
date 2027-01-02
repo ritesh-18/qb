@@ -1,0 +1,278 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "063-simhash",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "fnv1a64": [
+   "L1"
+  ],
+  "tokenize": [
+   "L1"
+  ],
+  "simhash": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "hammingDistance": [
+   "L2"
+  ],
+  "isNearDuplicate": [
+   "L2"
+  ],
+  "SimHashIndex": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "fnv1a64",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "s",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "bigint"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "tokenize",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "simhash",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "bigint"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "hammingDistance",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "bigint"
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "bigint"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "isNearDuplicate",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "bigint"
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "bigint"
+     }
+    },
+    {
+     "name": "maxDistance",
+     "type": {
+      "t": "int"
+     },
+     "default": "3"
+    }
+   ],
+   "ret": {
+    "t": "bool"
+   }
+  },
+  {
+   "kind": "class",
+   "name": "SimHashIndex",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "maxDistance",
+      "type": {
+       "t": "int"
+      },
+      "default": "3"
+     },
+     {
+      "name": "blocks",
+      "type": {
+       "t": "int"
+      },
+      "default": "maxDistance + 1"
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "maxDistance",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "blocks",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "methods": [
+    {
+     "name": "size",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "lastQueryCandidates",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "add",
+     "mutates": true,
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "hash",
+       "type": {
+        "t": "bigint"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "query",
+     "mutates": true,
+     "params": [
+      {
+       "name": "hash",
+       "type": {
+        "t": "bigint"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Match"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "Match": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "distance",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "SimHashIndex",
+  "add",
+  "constructor",
+  "hammingDistance"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\n// ---------- L1 ----------\n\nexport function fnv1a64(s: string): bigint {\n  throw new Error('TODO');\n}\n\nexport function tokenize(text: string): string[] {\n  throw new Error('TODO');\n}\n\nexport function simhash(text: string): bigint {\n  throw new Error('TODO');\n}\n\n// ---------- L2 ----------\n\nexport function hammingDistance(a: bigint, b: bigint): number {\n  throw new Error('TODO');\n}\n\nexport function isNearDuplicate(a: bigint, b: bigint, maxDistance = 3): boolean {\n  throw new Error('TODO');\n}\n\n// ---------- L3 ----------\n\nexport type Match = { id: string; distance: number };\n\nexport class SimHashIndex {\n  readonly maxDistance: number = 0;\n  readonly blocks: number = 0;\n\n  constructor(maxDistance = 3, blocks = maxDistance + 1) {\n    throw new Error('TODO');\n  }\n\n  get size(): number {\n    throw new Error('TODO');\n  }\n\n  get lastQueryCandidates(): number {\n    throw new Error('TODO');\n  }\n\n  add(id: string, hash: bigint): void {\n    throw new Error('TODO');\n  }\n\n  query(hash: bigint): Match[] {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

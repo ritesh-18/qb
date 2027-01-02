@@ -1,0 +1,258 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "048-eval-rouge-bleu",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "tokenize": [
+   "L1"
+  ],
+  "lcsLength": [
+   "L1"
+  ],
+  "rougeL": [
+   "L1"
+  ],
+  "bleu": [
+   "L2",
+   "L3"
+  ],
+  "corpusBleu": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "tokenize",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "s",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "lcsLength",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "rougeL",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "candidate",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "reference",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "RougeScore"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "bleu",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "candidate",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "references",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "BleuOptions"
+     },
+     "default": "{}"
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "corpusBleu",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "pairs",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "CorpusPair"
+      }
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "BleuOptions"
+     },
+     "default": "{}"
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  }
+ ],
+ "types": {
+  "RougeScore": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "precision",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "recall",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "f1",
+     "type": {
+      "t": "double"
+     }
+    }
+   ]
+  },
+  "BleuOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "maxN",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "smoothing",
+     "type": {
+      "t": "ref",
+      "name": "Smoothing"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "CorpusPair": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "candidate",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "references",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ]
+  },
+  "Smoothing": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "none",
+     "add1"
+    ]
+   }
+  }
+ },
+ "throws": [
+  "bleu",
+  "corpusBleu"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport interface RougeScore {\n  precision: number;\n  recall: number;\n  f1: number;\n}\n\nexport type Smoothing = 'none' | 'add1';\n\nexport interface BleuOptions {\n  maxN?: number;\n  /** L3 */\n  smoothing?: Smoothing;\n}\n\nexport interface CorpusPair {\n  candidate: string;\n  references: string[];\n}\n\n// L1\nexport function tokenize(s: string): string[] {\n  throw new Error('TODO');\n}\n\nexport function lcsLength(a: string[], b: string[]): number {\n  throw new Error('TODO');\n}\n\nexport function rougeL(candidate: string, reference: string): RougeScore {\n  throw new Error('TODO');\n}\n\n// L2\nexport function bleu(candidate: string, references: string[], opts: BleuOptions = {}): number {\n  throw new Error('TODO');\n}\n\n// L3\nexport function corpusBleu(pairs: CorpusPair[], opts: BleuOptions = {}): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

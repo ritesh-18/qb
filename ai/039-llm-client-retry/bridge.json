@@ -1,0 +1,430 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "039-llm-client-retry",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "HttpError": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "TimeoutError": [
+   "L1",
+   "L2"
+  ],
+  "LlmUnavailableError": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "isRetryable": [
+   "L1"
+  ],
+  "ResilientLlmClient": [
+   "L1",
+   "L2",
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "HttpError",
+   "user": false,
+   "role": "object",
+   "extends": "Error",
+   "ctor": {
+    "params": [
+     {
+      "name": "status",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "message",
+      "type": {
+       "t": "string"
+      },
+      "default": "`HTTP ${status}`"
+     },
+     {
+      "name": "retryAfterMs",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "status",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "retryAfterMs",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "methods": []
+  },
+  {
+   "kind": "class",
+   "name": "TimeoutError",
+   "user": false,
+   "role": "object",
+   "extends": "Error",
+   "ctor": {
+    "params": [
+     {
+      "name": "ms",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": []
+  },
+  {
+   "kind": "class",
+   "name": "LlmUnavailableError",
+   "user": false,
+   "role": "object",
+   "extends": "Error",
+   "ctor": {
+    "params": [
+     {
+      "name": "errors",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Error"
+       }
+      }
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "errors",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Error"
+      }
+     }
+    }
+   ],
+   "methods": []
+  },
+  {
+   "kind": "function",
+   "name": "isRetryable",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "err",
+     "type": {
+      "t": "unknown",
+      "runtime": [
+       "obj",
+       "inst"
+      ]
+     }
+    }
+   ],
+   "ret": {
+    "t": "bool"
+   }
+  },
+  {
+   "kind": "class",
+   "name": "ResilientLlmClient",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "ClientOptions"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "backoffDelay",
+     "mutates": true,
+     "params": [
+      {
+       "name": "attempt",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "complete",
+     "mutates": true,
+     "params": [
+      {
+       "name": "prompt",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "ref",
+       "name": "CompletionResult"
+      }
+     },
+     "async": true
+    },
+    {
+     "name": "breakerState",
+     "mutates": true,
+     "params": [
+      {
+       "name": "name",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "BreakerState"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "Error": {
+   "kind": "external"
+  },
+  "ClientOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "providers",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Provider"
+      }
+     }
+    },
+    {
+     "name": "sleep",
+     "type": {
+      "t": "fn",
+      "params": [
+       {
+        "name": "ms",
+        "type": {
+         "t": "int"
+        }
+       }
+      ],
+      "ret": {
+       "t": "promise",
+       "of": {
+        "t": "void"
+       }
+      }
+     }
+    },
+    {
+     "name": "random",
+     "type": {
+      "t": "fn",
+      "params": [],
+      "ret": {
+       "t": "int"
+      }
+     },
+     "optional": true
+    },
+    {
+     "name": "maxRetries",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "baseDelayMs",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "maxDelayMs",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "timeoutMs",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "maxRetryAfterMs",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "now",
+     "type": {
+      "t": "fn",
+      "params": [],
+      "ret": {
+       "t": "int"
+      }
+     },
+     "optional": true
+    },
+    {
+     "name": "breaker",
+     "type": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "failureThreshold",
+        "type": {
+         "t": "int"
+        }
+       },
+       {
+        "name": "cooldownMs",
+        "type": {
+         "t": "int"
+        }
+       }
+      ]
+     },
+     "optional": true
+    }
+   ]
+  },
+  "CompletionResult": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "provider",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "attempts",
+     "type": {
+      "t": "int"
+     }
+    }
+   ]
+  },
+  "BreakerState": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "closed",
+     "open",
+     "half-open"
+    ]
+   }
+  },
+  "Provider": {
+   "kind": "interface",
+   "fields": [
+    {
+     "name": "name",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "methods": [
+    {
+     "name": "call",
+     "params": [
+      {
+       "name": "prompt",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "signal",
+       "type": {
+        "t": "ref",
+        "name": "AbortSignal"
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ]
+  },
+  "AbortSignal": {
+   "kind": "external"
+  }
+ },
+ "throws": [
+  "ResilientLlmClient",
+  "async",
+  "constructor"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\n// Given: the error a provider throws for an HTTP failure.\nexport class HttpError extends Error {\n  constructor(public readonly status: number, message = `HTTP ${status}`, public readonly retryAfterMs?: number) {\n    super(message);\n    this.name = 'HttpError';\n  }\n}\n\n// Given (used from L2): thrown when one attempt takes longer than timeoutMs.\nexport class TimeoutError extends Error {\n  constructor(ms: number) {\n    super(`timed out after ${ms}ms`);\n    this.name = 'TimeoutError';\n  }\n}\n\n// Given: thrown when every attempt on every provider failed.\nexport class LlmUnavailableError extends Error {\n  constructor(public readonly errors: Error[]) {\n    super(`all providers failed (${errors.length} errors)`);\n    this.name = 'LlmUnavailableError';\n  }\n}\n\nexport interface Provider {\n  name: string;\n  call(prompt: string, signal: AbortSignal): Promise<string>;\n}\n\nexport interface ClientOptions {\n  providers: Provider[];\n  sleep: (ms: number) => Promise<void>;\n  random?: () => number;\n  maxRetries?: number;\n  baseDelayMs?: number;\n  maxDelayMs?: number;\n  // L2\n  timeoutMs?: number;\n  maxRetryAfterMs?: number;\n  // L3\n  now?: () => number;\n  breaker?: { failureThreshold: number; cooldownMs: number };\n}\n\nexport interface CompletionResult {\n  text: string;\n  provider: string;\n  attempts: number;\n}\n\nexport type BreakerState = 'closed' | 'open' | 'half-open';\n\n// L1\nexport function isRetryable(err: unknown): boolean {\n  throw new Error('TODO');\n}\n\nexport class ResilientLlmClient {\n  constructor(opts: ClientOptions) {\n    throw new Error('TODO: implement ResilientLlmClient');\n  }\n\n  // L1\n  backoffDelay(attempt: number): number {\n    throw new Error('TODO');\n  }\n\n  // L1 (L2 adds retry-after and timeouts; L3 adds fallback and the breaker)\n  async complete(prompt: string): Promise<CompletionResult> {\n    throw new Error('TODO');\n  }\n\n  // L3\n  breakerState(name: string): BreakerState {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

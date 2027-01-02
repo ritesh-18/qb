@@ -1,0 +1,139 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "117-coin-change",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "coinChange": [
+   "L1",
+   "L2"
+  ],
+  "coinChangePlan": [
+   "L3"
+  ],
+  "countCombinations": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "coinChange",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "coins",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "amount",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "coinChangePlan",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "coins",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "amount",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "nullable",
+    "of": {
+     "t": "array",
+     "of": {
+      "t": "int"
+     }
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "countCombinations",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "coins",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "amount",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "coinChange"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1 (and L2: O(amount × coins) time)\nexport function coinChange(coins: number[], amount: number): number {\n  throw new Error('TODO');\n}\n\n// L3\nexport function coinChangePlan(coins: number[], amount: number): number[] | null {\n  throw new Error('TODO');\n}\n\n// L3\nexport function countCombinations(coins: number[], amount: number): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

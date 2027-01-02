@@ -1,0 +1,336 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "023-chat-history-truncation",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2"
+   ],
+   "note": "L3 is TypeScript/JavaScript-only in Python for now: its tests depend on JavaScript timers, promise timing, cancellation or concurrent calls, which don't cross the language bridge yet."
+  }
+ },
+ "levels": {
+  "BufferMemory": [
+   "L1"
+  ],
+  "MESSAGE_OVERHEAD": [
+   "L2"
+  ],
+  "TokenWindowMemory": [
+   "L2"
+  ],
+  "SUMMARY_PREFIX": [
+   "L3"
+  ],
+  "SummaryMemory": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "const",
+   "name": "MESSAGE_OVERHEAD",
+   "user": false
+  },
+  {
+   "kind": "const",
+   "name": "SUMMARY_PREFIX",
+   "user": false
+  },
+  {
+   "kind": "class",
+   "name": "BufferMemory",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "maxMessages",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "add",
+     "mutates": true,
+     "params": [
+      {
+       "name": "message",
+       "type": {
+        "t": "ref",
+        "name": "Message"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "getMessages",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Message"
+      }
+     }
+    },
+    {
+     "name": "clear",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "void"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "class",
+   "name": "TokenWindowMemory",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "TokenWindowOptions"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "cost",
+     "mutates": true,
+     "params": [
+      {
+       "name": "m",
+       "type": {
+        "t": "ref",
+        "name": "Message"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "add",
+     "mutates": true,
+     "params": [
+      {
+       "name": "message",
+       "type": {
+        "t": "ref",
+        "name": "Message"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "getMessages",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Message"
+      }
+     }
+    },
+    {
+     "name": "totalTokens",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "class",
+   "name": "SummaryMemory",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "SummaryOptions"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "add",
+     "mutates": true,
+     "params": [
+      {
+       "name": "message",
+       "type": {
+        "t": "ref",
+        "name": "Message"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "summaryCalls",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "currentSummary",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "nullable",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "getMessages",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Message"
+       }
+      }
+     },
+     "async": true
+    }
+   ]
+  }
+ ],
+ "types": {
+  "Message": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "role",
+      "type": {
+       "t": "ref",
+       "name": "Role"
+      }
+     },
+     {
+      "name": "content",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  },
+  "TokenWindowOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "maxTokens",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "countTokens",
+      "type": {
+       "t": "ref",
+       "name": "CountTokens"
+      }
+     }
+    ]
+   }
+  },
+  "SummaryOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "unknown",
+    "ts": "TokenWindowOptions & {\n  summarize: Summarize;\n  /** Tokens held back for the su"
+   }
+  },
+  "Role": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "system",
+     "user",
+     "assistant"
+    ]
+   }
+  },
+  "CountTokens": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     }
+    ],
+    "ret": {
+     "t": "int"
+    }
+   }
+  }
+ },
+ "throws": [
+  "BufferMemory",
+  "SummaryMemory",
+  "constructor",
+  "fakeSummarize",
+  "getMessages"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Role = 'system' | 'user' | 'assistant';\nexport type Message = { role: Role; content: string };\nexport type CountTokens = (text: string) => number;\n\n/** Fixed cost per message for role and separators (L2). */\nexport const MESSAGE_OVERHEAD = 4;\n/** Prefix of the summary message (L3). */\nexport const SUMMARY_PREFIX = 'Summary of the earlier conversation: ';\n\nexport type SummarizeInput = { previousSummary: string | null; messages: Message[] };\nexport type Summarize = (input: SummarizeInput) => Promise<string>;\n\n// ---------- L1 ----------\n\nexport class BufferMemory {\n  constructor(maxMessages: number) {\n    throw new Error('TODO: implement BufferMemory');\n  }\n\n  add(message: Message): void {\n    throw new Error('TODO');\n  }\n\n  getMessages(): Message[] {\n    throw new Error('TODO');\n  }\n\n  clear(): void {\n    throw new Error('TODO');\n  }\n}\n\n// ---------- L2 ----------\n\nexport type TokenWindowOptions = { maxTokens: number; countTokens: CountTokens };\n\nexport class TokenWindowMemory {\n  constructor(opts: TokenWindowOptions) {\n    throw new Error('TODO: implement TokenWindowMemory');\n  }\n\n  cost(m: Message): number {\n    throw new Error('TODO');\n  }\n\n  add(message: Message): void {\n    throw new Error('TODO');\n  }\n\n  getMessages(): Message[] {\n    throw new Error('TODO');\n  }\n\n  totalTokens(): number {\n    throw new Error('TODO');\n  }\n}\n\n// ---------- L3 ----------\n\nexport type SummaryOptions = TokenWindowOptions & {\n  summarize: Summarize;\n  /** Tokens held back for the summary message. */\n  summaryReserve: number;\n};\n\nexport class SummaryMemory {\n  constructor(opts: SummaryOptions) {\n    throw new Error('TODO: implement SummaryMemory');\n  }\n\n  add(message: Message): void {\n    throw new Error('TODO');\n  }\n\n  get summaryCalls(): number {\n    throw new Error('TODO');\n  }\n\n  get currentSummary(): string | null {\n    throw new Error('TODO');\n  }\n\n  async getMessages(): Promise<Message[]> {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

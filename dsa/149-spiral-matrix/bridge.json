@@ -1,0 +1,156 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "149-spiral-matrix",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "spiralOrder": [
+   "L1"
+  ],
+  "spiralCellAt": [
+   "L2"
+  ],
+  "generateSpiral": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "spiralOrder",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "matrix",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "int"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "spiralCellAt",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "rows",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "cols",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "long"
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "Cell"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "generateSpiral",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "rows",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "cols",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "array",
+     "of": {
+      "t": "int"
+     }
+    }
+   }
+  }
+ ],
+ "types": {
+  "Cell": {
+   "kind": "alias",
+   "type": {
+    "t": "tuple",
+    "items": [
+     {
+      "t": "int"
+     },
+     {
+      "t": "int"
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "generateSpiral",
+  "spiralCellAt",
+  "spiralOrder"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\nexport type Cell = [row: number, col: number];\n\nexport function spiralOrder<T>(matrix: T[][]): T[] {\n  throw new Error('TODO');\n}\n\n// L2\nexport function spiralCellAt(rows: number, cols: number, k: number): Cell {\n  throw new Error('TODO');\n}\n\n// L3\nexport function generateSpiral(rows: number, cols: number): number[][] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

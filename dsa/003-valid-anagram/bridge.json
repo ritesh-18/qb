@@ -1,0 +1,124 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "003-valid-anagram",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "isAnagram": [
+   "L1"
+  ],
+  "findAnagrams": [
+   "L2"
+  ],
+  "isAnagramUnicode": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "isAnagram",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "s",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "t",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "bool"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "findAnagrams",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "s",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "p",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "int"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "isAnagramUnicode",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "s",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "t",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "bool"
+   }
+  }
+ ],
+ "types": {},
+ "throws": [],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n/** L1: lowercase a-z only. */\nexport function isAnagram(s: string, t: string): boolean {\n  throw new Error('TODO');\n}\n\n/** L2: start indices of every anagram of p inside s, ascending. */\nexport function findAnagrams(s: string, p: string): number[] {\n  throw new Error('TODO');\n}\n\n/** L3: any Unicode text. NFC-normalise, then compare code points. */\nexport function isAnagramUnicode(s: string, t: string): boolean {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

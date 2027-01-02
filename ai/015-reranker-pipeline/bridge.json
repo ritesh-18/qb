@@ -1,0 +1,287 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "015-reranker-pipeline",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1"
+   ],
+   "note": "L2, L3 are TypeScript/JavaScript-only in Python for now: its tests depend on JavaScript timers, promise timing, cancellation or concurrent calls, which don't cross the language bridge yet."
+  }
+ },
+ "levels": {
+  "Reranker": [
+   "L1",
+   "L2",
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "Reranker",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "scorer",
+      "type": {
+       "t": "ref",
+       "name": "Scorer"
+      }
+     },
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "RerankerOptions"
+      },
+      "default": "{}"
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "rerank",
+     "mutates": false,
+     "params": [
+      {
+       "name": "query",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "candidates",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "ref",
+         "name": "Candidate"
+        }
+       }
+      },
+      {
+       "name": "topN",
+       "type": {
+        "t": "int"
+       },
+       "optional": true
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Ranked"
+       }
+      }
+     },
+     "async": true
+    },
+    {
+     "name": "rerankWithFallback",
+     "mutates": false,
+     "params": [
+      {
+       "name": "query",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "candidates",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "ref",
+         "name": "Candidate"
+        }
+       }
+      },
+      {
+       "name": "topN",
+       "type": {
+        "t": "int"
+       },
+       "optional": true
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "ref",
+       "name": "FallbackResult"
+      }
+     },
+     "async": true
+    },
+    {
+     "name": "cacheStats",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "hits",
+        "type": {
+         "t": "int"
+        }
+       },
+       {
+        "name": "misses",
+        "type": {
+         "t": "int"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "Scorer": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "query",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "texts",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   }
+  },
+  "RerankerOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "maxBatch",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     },
+     {
+      "name": "concurrency",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     },
+     {
+      "name": "timeoutMs",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "Candidate": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  },
+  "Ranked": {
+   "kind": "alias",
+   "type": {
+    "t": "unknown",
+    "ts": "Candidate & { score: number }"
+   }
+  },
+  "FallbackResult": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "items",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "unknown",
+        "ts": "Candidate & { score: number | null }"
+       }
+      }
+     },
+     {
+      "name": "fallback",
+      "type": {
+       "t": "bool"
+      }
+     },
+     {
+      "name": "reason",
+      "type": {
+       "t": "literal",
+       "values": [
+        "timeout",
+        "error"
+       ]
+      },
+      "optional": true
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "Reranker",
+  "constructor"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Candidate = { id: string; text: string };\nexport type Ranked = Candidate & { score: number };\n/** Scores each text against the query. Must return one number per text, in the same order. */\nexport type Scorer = (query: string, texts: string[]) => Promise<number[]>;\n\nexport type RerankerOptions = {\n  maxBatch?: number; // L2, default 32\n  concurrency?: number; // L2, default 4\n  timeoutMs?: number; // L3, used by rerankWithFallback\n};\n\nexport type FallbackResult = {\n  items: Array<Candidate & { score: number | null }>;\n  fallback: boolean;\n  reason?: 'timeout' | 'error';\n};\n\nexport class Reranker {\n  constructor(scorer: Scorer, opts: RerankerOptions = {}) {\n    throw new Error('TODO: implement Reranker');\n  }\n\n  // L1 (batching and concurrency are L2, the cache is L3)\n  async rerank(query: string, candidates: Candidate[], topN?: number): Promise<Ranked[]> {\n    throw new Error('TODO');\n  }\n\n  // L3\n  async rerankWithFallback(query: string, candidates: Candidate[], topN?: number): Promise<FallbackResult> {\n    throw new Error('TODO');\n  }\n\n  cacheStats(): { hits: number; misses: number } {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

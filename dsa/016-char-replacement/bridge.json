@@ -1,0 +1,127 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "016-char-replacement",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "characterReplacement": [
+   "L1",
+   "L2"
+  ],
+  "characterReplacementWindow": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "characterReplacement",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "s",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "characterReplacementWindow",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "s",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "nullable",
+    "of": {
+     "t": "ref",
+     "name": "ReplacementWindow"
+    }
+   }
+  }
+ ],
+ "types": {
+  "ReplacementWindow": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "start",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "length",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "letter",
+     "type": {
+      "t": "string"
+     }
+    }
+   ]
+  }
+ },
+ "throws": [
+  "characterReplacement",
+  "characterReplacementWindow"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1 (must be O(n) for L2)\nexport function characterReplacement(s: string, k: number): number {\n  throw new Error('TODO');\n}\n\n// L3\nexport interface ReplacementWindow {\n  start: number;\n  length: number;\n  letter: string;\n}\n\n// L3\nexport function characterReplacementWindow(s: string, k: number): ReplacementWindow | null {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

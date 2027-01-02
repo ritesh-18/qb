@@ -1,0 +1,331 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "013-hybrid-search-rrf",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "rrf": [
+   "L1"
+  ],
+  "minMaxNormalize": [
+   "L2"
+  ],
+  "weightedFusion": [
+   "L2"
+  ],
+  "cosine": [
+   "L3"
+  ],
+  "fuseAndDiversify": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "rrf",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "lists",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     },
+     "default": "60"
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "Scored"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "minMaxNormalize",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "results",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Scored"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "Scored"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "weightedFusion",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "lists",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "WeightedList"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "Scored"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "cosine",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "fuseAndDiversify",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "FuseAndDiversifyOptions"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "HybridHit"
+    }
+   }
+  }
+ ],
+ "types": {
+  "Scored": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "score",
+      "type": {
+       "t": "double"
+      }
+     }
+    ]
+   }
+  },
+  "WeightedList": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "results",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Scored"
+       }
+      }
+     },
+     {
+      "name": "weight",
+      "type": {
+       "t": "double"
+      }
+     }
+    ]
+   }
+  },
+  "FuseAndDiversifyOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "lists",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "array",
+        "of": {
+         "t": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "chunks",
+      "type": {
+       "t": "record",
+       "k": {
+        "t": "string"
+       },
+       "v": {
+        "t": "ref",
+        "name": "Chunk"
+       }
+      }
+     },
+     {
+      "name": "k",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "lambda",
+      "type": {
+       "t": "double"
+      },
+      "optional": true
+     },
+     {
+      "name": "rrfK",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "HybridHit": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "docId",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "score",
+      "type": {
+       "t": "double"
+      }
+     }
+    ]
+   }
+  },
+  "Chunk": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "docId",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "embedding",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "cosine",
+  "fuseAndDiversify",
+  "rrf",
+  "weightedFusion"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Scored = { id: string; score: number };\nexport type WeightedList = { results: Scored[]; weight: number };\nexport type Chunk = { docId: string; embedding: number[] };\nexport type HybridHit = { id: string; docId: string; score: number };\n\nexport type FuseAndDiversifyOptions = {\n  lists: string[][]; // ranked chunk ids, best first (e.g. BM25 and vector results)\n  chunks: Record<string, Chunk>;\n  k: number;\n  lambda?: number; // default 0.7\n  rrfK?: number; // default 60\n};\n\n// L1\nexport function rrf(lists: string[][], k = 60): Scored[] {\n  throw new Error('TODO');\n}\n\n// L2\nexport function minMaxNormalize(results: Scored[]): Scored[] {\n  throw new Error('TODO');\n}\n\nexport function weightedFusion(lists: WeightedList[]): Scored[] {\n  throw new Error('TODO');\n}\n\n// L3\nexport function cosine(a: number[], b: number[]): number {\n  throw new Error('TODO');\n}\n\nexport function fuseAndDiversify(opts: FuseAndDiversifyOptions): HybridHit[] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

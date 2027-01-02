@@ -1,0 +1,107 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "090-sudoku-solver",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "solveSudoku": [
+   "L1",
+   "L2"
+  ],
+  "countSolutions": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "solveSudoku",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "board",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "bool"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "countSolutions",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "board",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     }
+    },
+    {
+     "name": "limit",
+     "type": {
+      "t": "int"
+     },
+     "default": "2"
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "countSolutions",
+  "fromString",
+  "solveSudoku"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1 (and L2: the same function must also be fast on hard puzzles)\nexport function solveSudoku(board: string[][]): boolean {\n  throw new Error('TODO');\n}\n\n// L3\nexport function countSolutions(board: string[][], limit = 2): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

@@ -1,0 +1,303 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "067-pii-redactor",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "redact": [
+   "L1",
+   "L2"
+  ],
+  "detect": [
+   "L2"
+  ],
+  "luhnValid": [
+   "L2"
+  ],
+  "PiiVault": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "detect",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "types",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "PiiType"
+      }
+     },
+     "optional": true
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "PiiMatch"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "redact",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "types",
+        "type": {
+         "t": "array",
+         "of": {
+          "t": "ref",
+          "name": "PiiType"
+         }
+        },
+        "optional": true
+       }
+      ]
+     },
+     "default": "{}"
+    }
+   ],
+   "ret": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "found",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "PiiMatch"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "function",
+   "name": "luhnValid",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "input",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "bool"
+   }
+  },
+  {
+   "kind": "class",
+   "name": "PiiVault",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": []
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "tokenize",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "opts",
+       "type": {
+        "t": "obj",
+        "fields": [
+         {
+          "name": "types",
+          "type": {
+           "t": "array",
+           "of": {
+            "t": "ref",
+            "name": "PiiType"
+           }
+          },
+          "optional": true
+         }
+        ]
+       },
+       "default": "{}"
+      }
+     ],
+     "ret": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "restore",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "mappings",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "token",
+         "type": {
+          "t": "string"
+         }
+        },
+        {
+         "name": "type",
+         "type": {
+          "t": "ref",
+          "name": "PiiType"
+         }
+        },
+        {
+         "name": "value",
+         "type": {
+          "t": "string"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "size",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "clear",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "void"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "PiiType": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "EMAIL",
+     "PHONE",
+     "PAN",
+     "AADHAAR",
+     "CARD"
+    ]
+   }
+  },
+  "PiiMatch": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "type",
+      "type": {
+       "t": "ref",
+       "name": "PiiType"
+      }
+     },
+     {
+      "name": "value",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "start",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "end",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type PiiType = 'EMAIL' | 'PHONE' | 'PAN' | 'AADHAAR' | 'CARD'; // PAN, AADHAAR, CARD are L2\nexport type PiiMatch = { type: PiiType; value: string; start: number; end: number };\n\n// ---------- L1 (+ L2 types) ----------\n\nexport function detect(text: string, types?: PiiType[]): PiiMatch[] {\n  throw new Error('TODO');\n}\n\nexport function redact(text: string, opts: { types?: PiiType[] } = {}): { text: string; found: PiiMatch[] } {\n  throw new Error('TODO');\n}\n\n// ---------- L2 ----------\n\nexport function luhnValid(input: string): boolean {\n  throw new Error('TODO');\n}\n\n// ---------- L3 ----------\n\nexport class PiiVault {\n  tokenize(text: string, opts: { types?: PiiType[] } = {}): string {\n    throw new Error('TODO');\n  }\n\n  restore(text: string): string {\n    throw new Error('TODO');\n  }\n\n  mappings(): Array<{ token: string; type: PiiType; value: string }> {\n    throw new Error('TODO');\n  }\n\n  get size(): number {\n    throw new Error('TODO');\n  }\n\n  clear(): void {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

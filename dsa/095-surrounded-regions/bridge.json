@@ -1,0 +1,96 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "095-surrounded-regions",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "solve": [
+   "L1",
+   "L2"
+  ],
+  "countClosedRegions": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "solve",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "board",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "void"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "countClosedRegions",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "board",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  }
+ ],
+ "types": {},
+ "throws": [],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1 and L2: capture every region of 'O' cells that does not touch the border,\n// by changing it to 'X'. Change `board` in place and return nothing.\n// L2 adds 1000 x 1000 boards, so avoid deep recursion.\nexport function solve(board: string[][]): void {\n  throw new Error('TODO');\n}\n\n// L3: how many 'O' regions would be captured? Don't change the board.\nexport function countClosedRegions(board: readonly (readonly string[])[]): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

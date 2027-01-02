@@ -1,0 +1,118 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "025-car-fleet",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "carFleet": [
+   "L1",
+   "L2"
+  ],
+  "collisionTimes": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "carFleet",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "target",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "position",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "speed",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "collisionTimes",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "cars",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "tuple",
+       "items": [
+        {
+         "t": "int"
+        },
+        {
+         "t": "int"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "double"
+    }
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "carFleet"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1 and L2: number of fleets that arrive at `target`.\n// L2: throws RangeError for invalid input.\nexport function carFleet(target: number, position: number[], speed: number[]): number {\n  throw new Error('TODO');\n}\n\n// L3: cars[i] = [position, speed], sorted by position (strictly increasing).\n// Returns the time each car first collides with the car ahead, or -1.\nexport function collisionTimes(cars: Array<[number, number]>): number[] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

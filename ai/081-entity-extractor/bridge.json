@@ -1,0 +1,255 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "081-entity-extractor",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "extractEntities": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "normalizeDate": [
+   "L2"
+  ],
+  "parseAmount": [
+   "L2"
+  ],
+  "highlight": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "extractEntities",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "minConfidence",
+        "type": {
+         "t": "double"
+        },
+        "optional": true
+       }
+      ]
+     },
+     "default": "{}"
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "Entity"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "normalizeDate",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "raw",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "nullable",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "parseAmount",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "raw",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "nullable",
+    "of": {
+     "t": "ref",
+     "name": "Money"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "highlight",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "entities",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Entity"
+      }
+     }
+    },
+    {
+     "name": "render",
+     "type": {
+      "t": "fn",
+      "params": [
+       {
+        "name": "e",
+        "type": {
+         "t": "ref",
+         "name": "Entity"
+        }
+       }
+      ],
+      "ret": {
+       "t": "string"
+      }
+     },
+     "default": "(e) => `[[${e.type}:${e.text}]]`"
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  }
+ ],
+ "types": {
+  "Entity": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "type",
+     "type": {
+      "t": "ref",
+      "name": "EntityType"
+     }
+    },
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "start",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "end",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "normalized",
+     "type": {
+      "t": "union",
+      "of": [
+       {
+        "t": "string"
+       },
+       {
+        "t": "ref",
+        "name": "Money"
+       }
+      ]
+     }
+    },
+    {
+     "name": "confidence",
+     "type": {
+      "t": "double"
+     }
+    }
+   ]
+  },
+  "Money": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "currency",
+     "type": {
+      "t": "literal",
+      "values": [
+       "INR",
+       "USD"
+      ]
+     }
+    },
+    {
+     "name": "value",
+     "type": {
+      "t": "double"
+     }
+    }
+   ]
+  },
+  "EntityType": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "date",
+     "amount",
+     "email"
+    ]
+   }
+  }
+ },
+ "throws": [
+  "extractEntities",
+  "highlight",
+  "slice"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type EntityType = 'date' | 'amount' | 'email';\n\nexport interface Money {\n  currency: 'INR' | 'USD';\n  value: number;\n}\n\nexport interface Entity {\n  type: EntityType;\n  text: string;\n  /** UTF-16 offsets, so text.slice(start, end) === entity.text */\n  start: number;\n  end: number;\n  /** L2: ISO date, Money, or lowercased email. */\n  normalized: string | Money;\n  /** L3: how sure the rule is, 0..1. */\n  confidence: number;\n}\n\n// L1 (minConfidence is L3)\nexport function extractEntities(text: string, opts: { minConfidence?: number } = {}): Entity[] {\n  throw new Error('TODO');\n}\n\n// L2\nexport function normalizeDate(raw: string): string | null {\n  throw new Error('TODO');\n}\n\n// L2\nexport function parseAmount(raw: string): Money | null {\n  throw new Error('TODO');\n}\n\n// L3\nexport function highlight(\n  text: string,\n  entities: Entity[],\n  render: (e: Entity) => string = (e) => `[[${e.type}:${e.text}]]`,\n): string {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

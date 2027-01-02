@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "091-llm-response-cache-stream",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "StreamCache": [
+   "L1",
+   "L2",
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "StreamCache",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "source",
+         "type": {
+          "t": "ref",
+          "name": "StreamFn"
+         }
+        },
+        {
+         "name": "key",
+         "type": {
+          "t": "fn",
+          "params": [
+           {
+            "name": "prompt",
+            "type": {
+             "t": "string"
+            }
+           }
+          ],
+          "ret": {
+           "t": "string"
+          }
+         },
+         "optional": true
+        },
+        {
+         "name": "now",
+         "type": {
+          "t": "fn",
+          "params": [],
+          "ret": {
+           "t": "int"
+          }
+         },
+         "optional": true
+        },
+        {
+         "name": "ttlMs",
+         "type": {
+          "t": "int"
+         },
+         "optional": true
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "stream",
+     "mutates": true,
+     "params": [
+      {
+       "name": "prompt",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "iter",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "stats",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "ref",
+      "name": "CacheStats"
+     }
+    },
+    {
+     "name": "size",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "clear",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "void"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "StreamFn": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "prompt",
+      "type": {
+       "t": "string"
+      }
+     }
+    ],
+    "ret": {
+     "t": "iter",
+     "of": {
+      "t": "string"
+     }
+    }
+   }
+  },
+  "CacheStats": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "hits",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "misses",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "shared",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "failures",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type StreamFn = (prompt: string) => AsyncIterable<string>;\n\nexport type CacheStats = { hits: number; misses: number; shared: number; failures: number };\n\nexport class StreamCache {\n  constructor(opts: {\n    source: StreamFn;\n    key?: (prompt: string) => string;\n    now?: () => number; // L3\n    ttlMs?: number; // L3, default Infinity\n  }) {\n    throw new Error('TODO: implement StreamCache');\n  }\n\n  // L1 (L2: concurrent callers share one upstream stream; L3: failures and TTL)\n  stream(prompt: string): AsyncIterable<string> {\n    throw new Error('TODO');\n  }\n\n  stats(): CacheStats {\n    throw new Error('TODO');\n  }\n\n  // L3\n  size(): number {\n    throw new Error('TODO');\n  }\n\n  clear(): void {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

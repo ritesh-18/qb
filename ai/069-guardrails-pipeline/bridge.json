@@ -1,0 +1,482 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "069-guardrails-pipeline",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2"
+   ],
+   "note": "L3 is TypeScript/JavaScript-only in Python for now: its tests depend on JavaScript timers, promise timing, cancellation or concurrent calls, which don't cross the language bridge yet."
+  }
+ },
+ "levels": {
+  "GuardrailsPipeline": [
+   "L1",
+   "L2",
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "GuardrailsPipeline",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "checks",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Check"
+       }
+      }
+     },
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "PipelineOptions"
+      },
+      "default": "{}"
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "runInput",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "ref",
+       "name": "Report"
+      }
+     }
+    },
+    {
+     "name": "runOutput",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "ref",
+       "name": "Report"
+      }
+     }
+    },
+    {
+     "name": "guard",
+     "mutates": true,
+     "params": [
+      {
+       "name": "input",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "llm",
+       "type": {
+        "t": "fn",
+        "params": [
+         {
+          "name": "input",
+          "type": {
+           "t": "string"
+          }
+         }
+        ],
+        "ret": {
+         "t": "promise",
+         "of": {
+          "t": "string"
+         }
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "ref",
+       "name": "GuardResult"
+      }
+     },
+     "async": true
+    }
+   ]
+  }
+ ],
+ "types": {
+  "Check": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "name",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "stage",
+      "type": {
+       "t": "ref",
+       "name": "Stage"
+      }
+     },
+     {
+      "name": "run",
+      "type": {
+       "t": "fn",
+       "params": [
+        {
+         "name": "text",
+         "type": {
+          "t": "string"
+         }
+        },
+        {
+         "name": "ctx",
+         "type": {
+          "t": "ref",
+          "name": "CheckContext"
+         }
+        }
+       ],
+       "ret": {
+        "t": "union",
+        "of": [
+         {
+          "t": "ref",
+          "name": "CheckResult"
+         },
+         {
+          "t": "promise",
+          "of": {
+           "t": "ref",
+           "name": "CheckResult"
+          }
+         }
+        ]
+       }
+      }
+     },
+     {
+      "name": "severity",
+      "type": {
+       "t": "ref",
+       "name": "Severity"
+      },
+      "optional": true
+     },
+     {
+      "name": "timeoutMs",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     },
+     {
+      "name": "onTimeout",
+      "type": {
+       "t": "literal",
+       "values": [
+        "fail",
+        "pass"
+       ]
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "PipelineOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "now",
+      "type": {
+       "t": "fn",
+       "params": [],
+       "ret": {
+        "t": "int"
+       }
+      },
+      "optional": true
+     },
+     {
+      "name": "mode",
+      "type": {
+       "t": "literal",
+       "values": [
+        "sequential",
+        "parallel"
+       ]
+      },
+      "optional": true
+     },
+     {
+      "name": "defaultTimeoutMs",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "Report": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "stage",
+      "type": {
+       "t": "ref",
+       "name": "Stage"
+      }
+     },
+     {
+      "name": "allowed",
+      "type": {
+       "t": "bool"
+      }
+     },
+     {
+      "name": "blockedBy",
+      "type": {
+       "t": "nullable",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "warnings",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "results",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "CheckOutcome"
+       }
+      }
+     },
+     {
+      "name": "totalMs",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  },
+  "GuardResult": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "status",
+      "type": {
+       "t": "literal",
+       "values": [
+        "ok",
+        "blocked-input",
+        "blocked-output"
+       ]
+      }
+     },
+     {
+      "name": "output",
+      "type": {
+       "t": "nullable",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "inputReport",
+      "type": {
+       "t": "ref",
+       "name": "Report"
+      }
+     },
+     {
+      "name": "outputReport",
+      "type": {
+       "t": "nullable",
+       "of": {
+        "t": "ref",
+        "name": "Report"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "Stage": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "input",
+     "output"
+    ]
+   }
+  },
+  "CheckContext": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "signal",
+      "type": {
+       "t": "ref",
+       "name": "AbortSignal"
+      }
+     }
+    ]
+   }
+  },
+  "CheckResult": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "pass",
+      "type": {
+       "t": "bool"
+      }
+     },
+     {
+      "name": "reason",
+      "type": {
+       "t": "string"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "Severity": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "block",
+     "warn"
+    ]
+   }
+  },
+  "CheckOutcome": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "name",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "status",
+      "type": {
+       "t": "ref",
+       "name": "CheckStatus"
+      }
+     },
+     {
+      "name": "severity",
+      "type": {
+       "t": "ref",
+       "name": "Severity"
+      }
+     },
+     {
+      "name": "reason",
+      "type": {
+       "t": "string"
+      },
+      "optional": true
+     },
+     {
+      "name": "durationMs",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  },
+  "AbortSignal": {
+   "kind": "external"
+  },
+  "CheckStatus": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "pass",
+     "fail",
+     "error",
+     "timeout",
+     "skipped"
+    ]
+   }
+  }
+ },
+ "throws": [
+  "GuardrailsPipeline",
+  "constructor",
+  "pass"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Stage = 'input' | 'output';\nexport type Severity = 'block' | 'warn';\nexport type CheckResult = { pass: boolean; reason?: string };\nexport type CheckContext = { signal: AbortSignal };\n\nexport type Check = {\n  name: string;\n  stage: Stage;\n  run: (text: string, ctx: CheckContext) => CheckResult | Promise<CheckResult>;\n  severity?: Severity; // L2, default 'block'\n  timeoutMs?: number; // L3, default from pipeline options\n  onTimeout?: 'fail' | 'pass'; // L3, default 'fail'\n};\n\n// 'pass' | 'fail' are L1; 'error' | 'skipped' are L2; 'timeout' is L3\nexport type CheckStatus = 'pass' | 'fail' | 'error' | 'timeout' | 'skipped';\n\nexport type CheckOutcome = {\n  name: string;\n  status: CheckStatus;\n  severity: Severity;\n  reason?: string;\n  durationMs: number;\n};\n\nexport type Report = {\n  stage: Stage;\n  allowed: boolean;\n  blockedBy: string | null;\n  warnings: string[];\n  results: CheckOutcome[];\n  totalMs: number;\n};\n\nexport type GuardResult = {\n  status: 'ok' | 'blocked-input' | 'blocked-output';\n  output: string | null;\n  inputReport: Report;\n  outputReport: Report | null;\n};\n\nexport type PipelineOptions = {\n  now?: () => number;\n  mode?: 'sequential' | 'parallel'; // L3\n  defaultTimeoutMs?: number; // L3\n};\n\nexport class GuardrailsPipeline {\n  constructor(checks: Check[], opts: PipelineOptions = {}) {\n    throw new Error('TODO');\n  }\n\n  runInput(text: string): Promise<Report> {\n    throw new Error('TODO');\n  }\n\n  runOutput(text: string): Promise<Report> {\n    throw new Error('TODO');\n  }\n\n  async guard(input: string, llm: (input: string) => Promise<string>): Promise<GuardResult> {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

@@ -2,7 +2,7 @@ import { BadRequestException, ConflictException, ForbiddenException, Inject, Inj
 import { hash, verify } from '@node-rs/argon2';
 import { and, eq, gt, isNull } from 'drizzle-orm';
 import { createHash, randomBytes } from 'node:crypto';
-import { DEFAULT_REMINDER_PREFS, type SignupInput, type User } from '@qbank/shared';
+import { DEFAULT_REMINDER_PREFS, isLanguage, type SignupInput, type User } from '@qbank/shared';
 import type { UserRow } from '../common/http.js';
 import { config } from '../config.js';
 import { DB, type Db, emailTokens, invites, users } from '../db/db.js';
@@ -21,6 +21,7 @@ export function toUser(u: UserRow): User {
     reminderPrefs: { ...DEFAULT_REMINDER_PREFS, ...u.reminderPrefs },
     hasPassword: Boolean(u.passwordHash),
     googleLinked: Boolean(u.googleId),
+    preferredLanguage: u.preferredLanguage && isLanguage(u.preferredLanguage) ? u.preferredLanguage : null,
     createdAt: u.createdAt.toISOString(),
   };
 }

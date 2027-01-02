@@ -1,0 +1,360 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "085-context-packer",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "pack": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "buildContext": [
+   "L3"
+  ],
+  "resolveCitations": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "pack",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "chunks",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Chunk"
+      }
+     }
+    },
+    {
+     "name": "budget",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "PackOptions"
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "Packed"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "buildContext",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "chunks",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Chunk"
+      }
+     }
+    },
+    {
+     "name": "budget",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "PackOptions"
+     }
+    }
+   ],
+   "ret": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "citations",
+      "type": {
+       "t": "record",
+       "k": {
+        "t": "int"
+       },
+       "v": {
+        "t": "ref",
+        "name": "Citation"
+       }
+      }
+     },
+     {
+      "name": "usedTokens",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "function",
+   "name": "resolveCitations",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "answer",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "citations",
+     "type": {
+      "t": "record",
+      "k": {
+       "t": "int"
+      },
+      "v": {
+       "t": "ref",
+       "name": "Citation"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "cited",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Citation"
+       }
+      }
+     },
+     {
+      "name": "sources",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "unknown",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "types": {
+  "Chunk": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "source",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "score",
+      "type": {
+       "t": "double"
+      }
+     },
+     {
+      "name": "start",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "end",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  },
+  "PackOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "countTokens",
+      "type": {
+       "t": "fn",
+       "params": [
+        {
+         "name": "text",
+         "type": {
+          "t": "string"
+         }
+        }
+       ],
+       "ret": {
+        "t": "int"
+       }
+      }
+     },
+     {
+      "name": "dedupe",
+      "type": {
+       "t": "bool"
+      },
+      "optional": true
+     },
+     {
+      "name": "order",
+      "type": {
+       "t": "literal",
+       "values": [
+        "score",
+        "source",
+        "edges"
+       ]
+      },
+      "optional": true
+     },
+     {
+      "name": "overheadPerChunk",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "Packed": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "chunks",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Chunk"
+       }
+      }
+     },
+     {
+      "name": "usedTokens",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "dropped",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "Citation": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "source",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "start",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "end",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "chunk",
+  "pack"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\n/** A retrieved chunk. `start`/`end` are character offsets in the source document (end exclusive). */\nexport type Chunk = { id: string; source: string; text: string; score: number; start: number; end: number };\n\nexport type PackOptions = {\n  countTokens: (text: string) => number;\n  dedupe?: boolean; // L2\n  order?: 'score' | 'source' | 'edges'; // 'source' is L2, 'edges' is L3\n  overheadPerChunk?: number; // L3\n};\n\nexport type Packed = { chunks: Chunk[]; usedTokens: number; dropped: string[] };\n\nexport type Citation = { id: string; source: string; start: number; end: number };\n\n// L1 (L2 and L3 add options)\nexport function pack(chunks: Chunk[], budget: number, opts: PackOptions): Packed {\n  throw new Error('TODO');\n}\n\n// L3\nexport function buildContext(\n  chunks: Chunk[],\n  budget: number,\n  opts: PackOptions,\n): { text: string; citations: Record<number, Citation>; usedTokens: number } {\n  throw new Error('TODO');\n}\n\nexport function resolveCitations(\n  answer: string,\n  citations: Record<number, Citation>,\n): { cited: Citation[]; sources: string[]; unknown: number[] } {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

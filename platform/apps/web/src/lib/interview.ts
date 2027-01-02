@@ -10,6 +10,7 @@ import type {
   InterviewStreamEvent,
   InterviewSummary,
   InterviewTurnInput,
+  Language,
   InterviewVerdict,
   SpeechHealth,
   StartInterviewInput,
@@ -78,7 +79,7 @@ export function useStartInterview() {
 export function useEndInterview(id: string) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (files: Record<string, string> | null) => api.post<InterviewSession>(`/interviews/${id}/end`, { files }),
+    mutationFn: (body: { files: Record<string, string> | null; language?: Language | null }) => api.post<InterviewSession>(`/interviews/${id}/end`, body),
     onSuccess: (s) => {
       qc.setQueryData(ivKeys.one(id), s);
       void qc.invalidateQueries({ queryKey: ivKeys.list });

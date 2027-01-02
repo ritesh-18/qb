@@ -1,0 +1,241 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "054-beam-search",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "greedyDecode": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "beamSearch": [
+   "L2",
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "greedyDecode",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "model",
+     "type": {
+      "t": "ref",
+      "name": "NextTokenModel"
+     }
+    },
+    {
+     "name": "prompt",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "GreedyOptions"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "int"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "beamSearch",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "model",
+     "type": {
+      "t": "ref",
+      "name": "NextTokenModel"
+     }
+    },
+    {
+     "name": "prompt",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "BeamOptions"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "Hypothesis"
+    }
+   }
+  }
+ ],
+ "types": {
+  "NextTokenModel": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "tokens",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    ],
+    "ret": {
+     "t": "array",
+     "of": {
+      "t": "int"
+     }
+    }
+   }
+  },
+  "GreedyOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "maxTokens",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "eosId",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "stopSequences",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     },
+     "optional": true
+    }
+   ]
+  },
+  "BeamOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "beamWidth",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "lengthPenalty",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "numReturn",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "diversityPenalty",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "Hypothesis": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "tokens",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "logProb",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "length",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "score",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "finished",
+     "type": {
+      "t": "bool"
+     }
+    }
+   ]
+  }
+ },
+ "throws": [
+  "beamSearch",
+  "greedyDecode",
+  "trap"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\n/** Given the full sequence so far (prompt + generated), return a log-probability for every token id. */\nexport type NextTokenModel = (tokens: readonly number[]) => number[];\n\nexport interface GreedyOptions {\n  maxTokens: number;\n  eosId: number;\n  /** L3: stop when the output ends with one of these; the stop sequence is removed from the output. */\n  stopSequences?: number[][];\n}\n\nexport interface BeamOptions extends GreedyOptions {\n  beamWidth: number;\n  /** alpha in score = logProb / length^alpha. Default 1. 0 disables normalisation. */\n  lengthPenalty?: number;\n  /** L3: how many hypotheses to return (<= beamWidth). Default beamWidth. */\n  numReturn?: number;\n  /** L3: penalty per earlier pick in the same step that chose the same token. Default 0. */\n  diversityPenalty?: number;\n}\n\nexport interface Hypothesis {\n  /** Generated tokens, without the EOS token and without a matched stop sequence. */\n  tokens: number[];\n  /** Sum of log-probabilities of every generated token, including EOS / stop tokens. */\n  logProb: number;\n  /** Number of tokens the model generated for this hypothesis, including EOS / stop tokens. */\n  length: number;\n  score: number;\n  /** true if it ended with EOS or a stop sequence, false if it ran out of maxTokens. */\n  finished: boolean;\n}\n\n// L1 (stopSequences: L3)\nexport function greedyDecode(model: NextTokenModel, prompt: number[], opts: GreedyOptions): number[] {\n  throw new Error('TODO');\n}\n\n// L2 (stopSequences, numReturn, diversityPenalty and de-duplication: L3)\nexport function beamSearch(model: NextTokenModel, prompt: number[], opts: BeamOptions): Hypothesis[] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

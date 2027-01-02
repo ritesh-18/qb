@@ -1,0 +1,484 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "062-minhash-lsh",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "shingles": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "jaccard": [
+   "L1",
+   "L2"
+  ],
+  "EMPTY_SLOT": [
+   "L2"
+  ],
+  "MinHasher": [
+   "L2",
+   "L3"
+  ],
+  "LSHIndex": [
+   "L3"
+  ],
+  "findNearDuplicates": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "shingles",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     },
+     "default": "3"
+    }
+   ],
+   "ret": {
+    "t": "set",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "jaccard",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "set",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "set",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "const",
+   "name": "EMPTY_SLOT",
+   "user": false
+  },
+  {
+   "kind": "class",
+   "name": "MinHasher",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "numHashes",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "seed",
+      "type": {
+       "t": "int"
+      },
+      "default": "1"
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "numHashes",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "seed",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "methods": [
+    {
+     "name": "signature",
+     "mutates": true,
+     "params": [
+      {
+       "name": "set",
+       "type": {
+        "t": "set",
+        "of": {
+         "t": "string"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "long"
+      }
+     }
+    },
+    {
+     "name": "estimate",
+     "mutates": true,
+     "params": [
+      {
+       "name": "a",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "int"
+        }
+       }
+      },
+      {
+       "name": "b",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "int"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "double"
+     },
+     "static": true
+    }
+   ]
+  },
+  {
+   "kind": "class",
+   "name": "LSHIndex",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "bands",
+         "type": {
+          "t": "int"
+         }
+        },
+        {
+         "name": "rows",
+         "type": {
+          "t": "int"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "bands",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "rows",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "methods": [
+    {
+     "name": "size",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "add",
+     "mutates": false,
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "signature",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "int"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "candidates",
+     "mutates": false,
+     "params": [
+      {
+       "name": "signature",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "int"
+        }
+       }
+      },
+      {
+       "name": "excludeId",
+       "type": {
+        "t": "string"
+       },
+       "optional": true
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "threshold",
+     "mutates": true,
+     "params": [
+      {
+       "name": "bands",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "rows",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "double"
+     },
+     "static": true
+    },
+    {
+     "name": "probability",
+     "mutates": true,
+     "params": [
+      {
+       "name": "s",
+       "type": {
+        "t": "double"
+       }
+      },
+      {
+       "name": "bands",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "rows",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "double"
+     },
+     "static": true
+    },
+    {
+     "name": "chooseBandsRows",
+     "mutates": true,
+     "params": [
+      {
+       "name": "numHashes",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "target",
+       "type": {
+        "t": "double"
+       }
+      }
+     ],
+     "ret": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "bands",
+        "type": {
+         "t": "int"
+        }
+       },
+       {
+        "name": "rows",
+        "type": {
+         "t": "int"
+        }
+       }
+      ]
+     },
+     "static": true
+    }
+   ]
+  },
+  {
+   "kind": "function",
+   "name": "findNearDuplicates",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "docs",
+     "type": {
+      "t": "record",
+      "k": {
+       "t": "string"
+      },
+      "v": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "numHashes",
+        "type": {
+         "t": "int"
+        }
+       },
+       {
+        "name": "bands",
+        "type": {
+         "t": "int"
+        }
+       },
+       {
+        "name": "rows",
+        "type": {
+         "t": "int"
+        }
+       },
+       {
+        "name": "minSimilarity",
+        "type": {
+         "t": "double"
+        }
+       },
+       {
+        "name": "k",
+        "type": {
+         "t": "int"
+        },
+        "optional": true
+       },
+       {
+        "name": "seed",
+        "type": {
+         "t": "int"
+        },
+        "optional": true
+       }
+      ]
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "tuple",
+     "items": [
+      {
+       "t": "string"
+      },
+      {
+       "t": "string"
+      },
+      {
+       "t": "double"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "LSHIndex",
+  "MinHasher",
+  "add",
+  "bandKeys",
+  "chooseBandsRows",
+  "constructor",
+  "estimate",
+  "shingles"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\n// ---------- L1 ----------\n\nexport function shingles(text: string, k = 3): Set<string> {\n  throw new Error('TODO');\n}\n\nexport function jaccard(a: Set<string>, b: Set<string>): number {\n  throw new Error('TODO');\n}\n\n// ---------- L2 ----------\n\n/** Value of every slot in the signature of an empty set. */\nexport const EMPTY_SLOT = 0xffffffff;\n\nexport class MinHasher {\n  constructor(readonly numHashes: number, readonly seed = 1) {\n    throw new Error('TODO');\n  }\n\n  signature(set: Set<string>): number[] {\n    throw new Error('TODO');\n  }\n\n  static estimate(a: number[], b: number[]): number {\n    throw new Error('TODO');\n  }\n}\n\n// ---------- L3 ----------\n\nexport class LSHIndex {\n  readonly bands: number = 0;\n  readonly rows: number = 0;\n\n  constructor(opts: { bands: number; rows: number }) {\n    throw new Error('TODO');\n  }\n\n  get size(): number {\n    throw new Error('TODO');\n  }\n\n  add(id: string, signature: number[]): void {\n    throw new Error('TODO');\n  }\n\n  candidates(signature: number[], excludeId?: string): string[] {\n    throw new Error('TODO');\n  }\n\n  static threshold(bands: number, rows: number): number {\n    throw new Error('TODO');\n  }\n\n  static probability(s: number, bands: number, rows: number): number {\n    throw new Error('TODO');\n  }\n\n  static chooseBandsRows(numHashes: number, target: number): { bands: number; rows: number } {\n    throw new Error('TODO');\n  }\n}\n\nexport function findNearDuplicates(\n  docs: Record<string, string>,\n  opts: { numHashes: number; bands: number; rows: number; minSimilarity: number; k?: number; seed?: number },\n): Array<[string, string, number]> {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

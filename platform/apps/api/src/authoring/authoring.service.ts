@@ -208,7 +208,7 @@ export class AuthoringService implements OnModuleInit, OnModuleDestroy {
     const mode = Object.keys(q.checkFiles).length ? 'check' : 'run';
     const job = await this.queue.add(
       'verify',
-      { submissionId: `verify-${randomUUID()}`, questionId: q.id, mode, files, tests: q.testFiles, checks: q.checkFiles },
+      { submissionId: `verify-${randomUUID()}`, questionId: q.id, mode, language: 'ts', files, tests: q.testFiles, checks: q.checkFiles, bridge: null },
       { jobId: `verify-${randomUUID()}`, attempts: 1, removeOnComplete: { age: 600 }, removeOnFail: { age: 3600 } },
     );
     try {

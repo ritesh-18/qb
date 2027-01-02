@@ -1,0 +1,167 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "105-cheapest-flights-k-stops",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "findCheapestPrice": [
+   "L1",
+   "L2"
+  ],
+  "findCheapestPriceWithCoupons": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "findCheapestPrice",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "n",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "flights",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Flight"
+      }
+     }
+    },
+    {
+     "name": "src",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "dst",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "findCheapestPriceWithCoupons",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "n",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "flights",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Flight"
+      }
+     }
+    },
+    {
+     "name": "src",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "dst",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "coupons",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  }
+ ],
+ "types": {
+  "Flight": {
+   "kind": "alias",
+   "type": {
+    "t": "tuple",
+    "items": [
+     {
+      "t": "int"
+     },
+     {
+      "t": "int"
+     },
+     {
+      "t": "int"
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "findCheapestPrice",
+  "findCheapestPriceWithCoupons"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n/** [from, to, price] — a one-way flight. Cities are 0..n-1. */\nexport type Flight = [number, number, number];\n\n/** L1 + L2: cheapest price from src to dst using at most k stops (k + 1 flights), or -1. */\nexport function findCheapestPrice(n: number, flights: Flight[], src: number, dst: number, k: number): number {\n  throw new Error('TODO');\n}\n\n// L3: as above, but up to `coupons` flights may be paid at half price (rounded down).\nexport function findCheapestPriceWithCoupons(\n  n: number,\n  flights: Flight[],\n  src: number,\n  dst: number,\n  k: number,\n  coupons: number,\n): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

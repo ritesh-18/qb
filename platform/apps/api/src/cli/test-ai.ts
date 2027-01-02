@@ -224,6 +224,83 @@ check('extract: plain text passes through', txt.startsWith('Plain text resume.')
 const bin = await extractDocText(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0, 1, 2, 3, 4, 5, 6, 7, 0, 0, 1, 2, 3, 4, 5, 6])).then(() => 'accepted', (e: Error) => e.message);
 check('extract: images rejected', /PDF, DOCX or plain-text/.test(bin), bin);
 
+// Languages: content sync, file-name rules and prompts.
+{
+  const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { scanContent, readLanguages } = await import('../content/sync.js');
+  const { checkLanguageFiles, CreateSubmissionSchema } = await import('@qbank/shared');
+  const root = mkdtempSync(join(tmpdir(), 'qbank-lang-'));
+  try {
+    const put = (p: string, text: string) => {
+      mkdirSync(join(root, p, '..'), { recursive: true });
+      writeFileSync(join(root, p), text);
+    };
+    const q = 'dsa/001-two-sum';
+    put(`${q}/README.md`, '# 001 · Two Sum\n\n## L1 · Basic\n\n## L2 · Faster\n\n## L3 · Stream\n');
+    put(`${q}/src/index.ts`, 'export function twoSum() {}\n');
+    put(`${q}/tests/index.test.ts`, "import { it } from 'vitest';\n");
+    put(`${q}/tests/helpers.ts`, 'export const h = 1;\n');
+    put(`${q}/solution/index.ts`, 'export function twoSum() { return []; }\n');
+    put(`${q}/starters/solution.py`, 'def two_sum(nums, target):\n    pass\n');
+    put(`${q}/starters/Solution.java`, 'class Solution {}\n');
+    put(`${q}/solutions/python/solution.py`, 'def two_sum(nums, target):\n    return []\n');
+    put(`${q}/solutions/python/notes.md`, 'not code');
+    put(
+      `${q}/bridge.json`,
+      JSON.stringify({ version: 1, entry: 'twoSum', languages: { python: { levels: ['L1', 'L2', 'L9'], note: 'L3 uses a generator: TypeScript/JavaScript only' }, java: { levels: ['L1', 'L2', 'L3'] }, cpp: { levels: ['L1'] }, ruby: { levels: ['L1'] } } }),
+    );
+    put('bug-squash/01-ledger/README.md', '# 01 · Ledger\n');
+    put('bug-squash/01-ledger/src/index.ts', 'export {}\n');
+    put('bug-squash/01-ledger/tests/index.test.ts', "import { it } from 'vitest';\n");
+    put('bug-squash/01-ledger/checks/index.test.ts', "import { h } from '../tests/helpers';\n");
+    put('dsa/002-bad-bridge/README.md', '# 002 · Bad\n');
+    put('dsa/002-bad-bridge/bridge.json', '{ nope');
+    put('dsa/002-bad-bridge/starters/solution.py', 'pass\n');
+    const warnings: string[] = [];
+    const rows = scanContent(root, (m) => warnings.push(m));
+    const two = rows.find((r) => r.id === q)!;
+    check('sync: languages = ts + bridge languages that have a starter, in order', JSON.stringify(two.languages) === '["ts","python","java"]', JSON.stringify(two.languages));
+    check('sync: starters read by exact name', two.langStarters?.python?.['solution.py']?.startsWith('def two_sum') === true && !two.langStarters?.cpp, JSON.stringify(two.langStarters));
+    check('sync: solutions/<lang>/ read, only that language\'s files', Object.keys(two.langSolutions?.python ?? {}).join() === 'solution.py' && !two.langSolutions?.java, JSON.stringify(two.langSolutions));
+    check('sync: lang levels filtered to L1-L3', JSON.stringify(two.langLevels) === '{"python":["L1","L2"],"java":["L1","L2","L3"]}', JSON.stringify(two.langLevels));
+    check('sync: whole bridge.json stored', (two.bridge as { entry?: string } | null)?.entry === 'twoSum');
+    check('sync: tests (with helpers) stored for git questions', Object.keys(two.testFiles ?? {}).sort().join() === 'helpers.ts,index.test.ts', JSON.stringify(Object.keys(two.testFiles ?? {})));
+    const bug = rows.find((r) => r.id === 'bug-squash/01-ledger')!;
+    check('sync: bug-squash hidden checks stored', Object.keys(bug.checkFiles ?? {}).join() === 'index.test.ts' && bug.hasChecks === true, JSON.stringify(bug.checkFiles));
+    check('sync: no bridge.json -> TypeScript only', JSON.stringify(bug.languages) === '["ts"]' && bug.bridge === null);
+    const bad = rows.find((r) => r.id === 'dsa/002-bad-bridge')!;
+    check('sync: invalid bridge.json -> TypeScript only, with a warning', JSON.stringify(bad.languages) === '["ts"]' && warnings.some((w) => /invalid JSON/.test(w)), JSON.stringify(warnings));
+    const before = two.contentHash;
+    put(`${q}/starters/solution.py`, 'def two_sum(nums, target):\n    return None\n');
+    check('sync: a starter change changes the content hash', scanContent(root).find((r) => r.id === q)!.contentHash !== before);
+    check('sync: readLanguages without bridge.json', JSON.stringify(readLanguages(join(root, 'bug-squash/01-ledger')).languages) === '["ts"]');
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+  check('files: .py accepted for python', checkLanguageFiles('python', { 'solution.py': '' }) === null);
+  check('files: .ts rejected for python', /not a Python file/.test(checkLanguageFiles('python', { 'index.ts': '' }) ?? ''));
+  check('files: C++ headers accepted', checkLanguageFiles('cpp', { 'solution.cpp': '', 'util.h': '', 'x/y.hpp': '' }) === null);
+  check('files: .js rejected for ts', checkLanguageFiles('ts', { 'index.js': '' }) !== null);
+  check('files: level-prefixed names ok', checkLanguageFiles('java', { 'L1/Solution.java': '' }) === null);
+  check('files: ".." rejected', /Invalid file path/.test(checkLanguageFiles('python', { '../x.py': '' }) ?? ''));
+  const parsed = CreateSubmissionSchema.safeParse({ questionId: 'dsa/001-two-sum', files: { 'solution.py': 'x' } });
+  check('schema: language defaults to ts', parsed.success && parsed.data.language === 'ts', JSON.stringify(parsed));
+  check('schema: unknown language rejected', !CreateSubmissionSchema.safeParse({ questionId: 'x', files: { 'a.rb': 'x' }, language: 'ruby' }).success);
+
+  const { buildSystemPrompt } = await import('../ai/prompts.js');
+  const py = buildSystemPrompt({ mode: 'hint', hintStep: 1, question: { title: 'Two Sum', track: 'dsa', kind: 'code', readme: '# Two Sum' }, files: { 'solution.py': 'def two_sum(): pass' }, language: 'python' });
+  check('ai prompt: states the learner\'s language and forbids switching', /LEARNER'S LANGUAGE: Python/.test(py) && /Never switch them to TypeScript/.test(py));
+  check('ai prompt: includes the learner\'s code', py.includes('def two_sum(): pass'));
+  const { interviewerPrompt, reportPrompt } = await import('../interview/prompts.js');
+  const ip = interviewerPrompt({ kind: 'coding', voice: false, title: 'Two Sum', readme: '# x', elapsedMin: 1, durationMin: 30, files: { 'Solution.java': 'class Solution {}' }, run: null, language: 'java', name: 'Sam', extraInstructions: '' });
+  check('interviewer prompt: states the candidate\'s language', /CANDIDATE'S LANGUAGE: Java/.test(ip) && ip.includes('class Solution {}'));
+  const rp = reportPrompt('coding', 'Two Sum', null, 'CANDIDATE: hi', { 'solution.cpp': 'int main(){}' }, null, 'cpp');
+  check('scorecard prompt: states the candidate\'s language', /CANDIDATE'S LANGUAGE: C\+\+/.test(rp));
+  check('system design prompt: no language line', !/CANDIDATE'S LANGUAGE/.test(interviewerPrompt({ kind: 'system_design', voice: false, title: 'x', readme: null, elapsedMin: 0, durationMin: 30, files: null, run: null, language: 'python', name: 'S', extraInstructions: '' })));
+}
+
 server.close();
 console.log(failures ? `\n${failures} AI provider check(s) failed` : '\nAll AI provider checks passed');
 process.exit(failures ? 1 : 0);

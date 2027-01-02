@@ -1,0 +1,500 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "052-confusion-matrix",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "confusionMatrix": [
+   "L1"
+  ],
+  "accuracy": [
+   "L1",
+   "L2"
+  ],
+  "classificationReport": [
+   "L2"
+  ],
+  "thresholdSweep": [
+   "L3"
+  ],
+  "rocCurve": [
+   "L3"
+  ],
+  "rocAuc": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "confusionMatrix",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "yTrue",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Label"
+      }
+     }
+    },
+    {
+     "name": "yPred",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Label"
+      }
+     }
+    },
+    {
+     "name": "labels",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Label"
+      }
+     },
+     "optional": true
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "ConfusionMatrix"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "accuracy",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "yTrue",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Label"
+      }
+     }
+    },
+    {
+     "name": "yPred",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Label"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "classificationReport",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "yTrue",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Label"
+      }
+     }
+    },
+    {
+     "name": "yPred",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Label"
+      }
+     }
+    },
+    {
+     "name": "labels",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Label"
+      }
+     },
+     "optional": true
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "ClassificationReport"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "thresholdSweep",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "yTrue",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "scores",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    },
+    {
+     "name": "thresholds",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "SweepRow"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "rocCurve",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "yTrue",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "scores",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "RocCurve"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "rocAuc",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "yTrue",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "scores",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  }
+ ],
+ "types": {
+  "Label": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "string"
+     },
+     {
+      "t": "int"
+     }
+    ]
+   }
+  },
+  "ConfusionMatrix": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "labels",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Label"
+      }
+     }
+    },
+    {
+     "name": "matrix",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "ClassificationReport": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "perClass",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "ClassMetrics"
+      }
+     }
+    },
+    {
+     "name": "macro",
+     "type": {
+      "t": "ref",
+      "name": "Averages"
+     }
+    },
+    {
+     "name": "micro",
+     "type": {
+      "t": "ref",
+      "name": "Averages"
+     }
+    },
+    {
+     "name": "weighted",
+     "type": {
+      "t": "ref",
+      "name": "Averages"
+     }
+    },
+    {
+     "name": "accuracy",
+     "type": {
+      "t": "double"
+     }
+    }
+   ]
+  },
+  "SweepRow": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "threshold",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "tp",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "fp",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "tn",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "fn",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "precision",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "recall",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "fpr",
+     "type": {
+      "t": "double"
+     }
+    }
+   ]
+  },
+  "RocCurve": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "thresholds",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    },
+    {
+     "name": "fpr",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    },
+    {
+     "name": "tpr",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    }
+   ]
+  },
+  "ClassMetrics": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "label",
+     "type": {
+      "t": "ref",
+      "name": "Label"
+     }
+    },
+    {
+     "name": "precision",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "recall",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "f1",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "support",
+     "type": {
+      "t": "int"
+     }
+    }
+   ]
+  },
+  "Averages": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "precision",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "recall",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "f1",
+     "type": {
+      "t": "double"
+     }
+    }
+   ]
+  }
+ },
+ "throws": [
+  "accuracy",
+  "confusionMatrix",
+  "rocAuc",
+  "rocCurve",
+  "thresholdSweep"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Label = string | number;\n\nexport interface ConfusionMatrix {\n  labels: Label[];\n  /** matrix[i][j] = number of items whose TRUE label is labels[i] and PREDICTED label is labels[j]. */\n  matrix: number[][];\n}\n\nexport interface ClassMetrics {\n  label: Label;\n  precision: number;\n  recall: number;\n  f1: number;\n  support: number;\n}\n\nexport interface Averages {\n  precision: number;\n  recall: number;\n  f1: number;\n}\n\nexport interface ClassificationReport {\n  perClass: ClassMetrics[];\n  macro: Averages;\n  micro: Averages;\n  weighted: Averages;\n  accuracy: number;\n}\n\nexport interface SweepRow {\n  threshold: number;\n  tp: number;\n  fp: number;\n  tn: number;\n  fn: number;\n  precision: number;\n  recall: number;\n  fpr: number;\n}\n\nexport interface RocCurve {\n  thresholds: number[];\n  fpr: number[];\n  tpr: number[];\n}\n\n// L1\nexport function confusionMatrix(yTrue: Label[], yPred: Label[], labels?: Label[]): ConfusionMatrix {\n  throw new Error('TODO');\n}\n\n// L1\nexport function accuracy(yTrue: Label[], yPred: Label[]): number {\n  throw new Error('TODO');\n}\n\n// L2\nexport function classificationReport(yTrue: Label[], yPred: Label[], labels?: Label[]): ClassificationReport {\n  throw new Error('TODO');\n}\n\n// L3\nexport function thresholdSweep(yTrue: number[], scores: number[], thresholds: number[]): SweepRow[] {\n  throw new Error('TODO');\n}\n\n// L3\nexport function rocCurve(yTrue: number[], scores: number[]): RocCurve {\n  throw new Error('TODO');\n}\n\n// L3\nexport function rocAuc(yTrue: number[], scores: number[]): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

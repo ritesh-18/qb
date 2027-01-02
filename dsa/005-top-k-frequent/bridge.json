@@ -1,0 +1,190 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "005-top-k-frequent",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "topKFrequent": [
+   "L1",
+   "L2"
+  ],
+  "topKFrequentWords": [
+   "L3"
+  ],
+  "FrequencyTracker": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "topKFrequent",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "int"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "topKFrequentWords",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "words",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "class",
+   "name": "FrequencyTracker",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": []
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "add",
+     "mutates": true,
+     "params": [
+      {
+       "name": "item",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "remove",
+     "mutates": true,
+     "params": [
+      {
+       "name": "item",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "count",
+     "mutates": true,
+     "params": [
+      {
+       "name": "item",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "top",
+     "mutates": true,
+     "params": [
+      {
+       "name": "k",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "types": {},
+ "throws": [
+  "top",
+  "topKFrequent",
+  "topKFrequentWords"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n/** L1 (L2: must scale to 200k). Highest count first; ties -> smaller value first. */\nexport function topKFrequent(nums: number[], k: number): number[] {\n  throw new Error('TODO');\n}\n\n/** L3: highest count first; ties -> alphabetical (plain `<`). */\nexport function topKFrequentWords(words: string[], k: number): string[] {\n  throw new Error('TODO');\n}\n\n/** L3: live counts with top-k queries. */\nexport class FrequencyTracker {\n  add(item: string): void {\n    throw new Error('TODO');\n  }\n\n  remove(item: string): boolean {\n    throw new Error('TODO');\n  }\n\n  count(item: string): number {\n    throw new Error('TODO');\n  }\n\n  top(k: number): string[] {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

@@ -1,0 +1,372 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "077-feedback-store",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "FeedbackStore": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "normalizeInput": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "normalizeInput",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "s",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "class",
+   "name": "FeedbackStore",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "now",
+         "type": {
+          "t": "fn",
+          "params": [],
+          "ret": {
+           "t": "int"
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "registerResponse",
+     "mutates": true,
+     "params": [
+      {
+       "name": "r",
+       "type": {
+        "t": "ref",
+        "name": "ResponseRecord"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "record",
+     "mutates": true,
+     "params": [
+      {
+       "name": "f",
+       "type": {
+        "t": "ref",
+        "name": "FeedbackInput"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "counts",
+     "mutates": true,
+     "params": [
+      {
+       "name": "responseId",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "up",
+        "type": {
+         "t": "int"
+        }
+       },
+       {
+        "name": "down",
+        "type": {
+         "t": "int"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "byPromptVersion",
+     "mutates": true,
+     "params": [
+      {
+       "name": "opts",
+       "type": {
+        "t": "obj",
+        "fields": [
+         {
+          "name": "since",
+          "type": {
+           "t": "int"
+          },
+          "optional": true
+         }
+        ]
+       },
+       "default": "{}"
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "VersionStats"
+      }
+     }
+    },
+    {
+     "name": "evalCases",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "EvalCase"
+      }
+     }
+    },
+    {
+     "name": "createEvalCases",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "EvalCase"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "ResponseRecord": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "id",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "promptVersion",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "input",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "output",
+     "type": {
+      "t": "string"
+     }
+    }
+   ]
+  },
+  "FeedbackInput": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "responseId",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "userId",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "rating",
+     "type": {
+      "t": "ref",
+      "name": "Rating"
+     }
+    },
+    {
+     "name": "comment",
+     "type": {
+      "t": "string"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "VersionStats": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "promptVersion",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "responses",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "up",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "down",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "approvalRate",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "double"
+      }
+     }
+    }
+   ]
+  },
+  "EvalCase": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "id",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "input",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "badOutputs",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "comments",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "promptVersions",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "responseIds",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "downvotes",
+     "type": {
+      "t": "int"
+     }
+    }
+   ]
+  },
+  "Rating": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "up",
+     "down"
+    ]
+   }
+  }
+ },
+ "throws": [
+  "counts",
+  "record",
+  "registerResponse",
+  "resp"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n// node:crypto is available (for example createHash('sha256')).\n\nexport type Rating = 'up' | 'down';\n\nexport interface ResponseRecord {\n  id: string;\n  promptVersion: string;\n  input: string;\n  output: string;\n}\n\nexport interface FeedbackInput {\n  responseId: string;\n  userId: string;\n  rating: Rating;\n  comment?: string;\n}\n\nexport interface VersionStats {\n  promptVersion: string;\n  responses: number;\n  up: number;\n  down: number;\n  approvalRate: number | null;\n}\n\nexport interface EvalCase {\n  id: string;\n  input: string;\n  badOutputs: string[];\n  comments: string[];\n  promptVersions: string[];\n  responseIds: string[];\n  downvotes: number;\n}\n\n// L3\nexport function normalizeInput(s: string): string {\n  throw new Error('TODO');\n}\n\nexport class FeedbackStore {\n  constructor(opts: { now: () => number }) {\n    throw new Error('TODO: implement FeedbackStore');\n  }\n\n  // L1\n  registerResponse(r: ResponseRecord): void {\n    throw new Error('TODO');\n  }\n\n  record(f: FeedbackInput): void {\n    throw new Error('TODO');\n  }\n\n  counts(responseId: string): { up: number; down: number } {\n    throw new Error('TODO');\n  }\n\n  // L2\n  byPromptVersion(opts: { since?: number } = {}): VersionStats[] {\n    throw new Error('TODO');\n  }\n\n  // L3\n  evalCases(): EvalCase[] {\n    throw new Error('TODO');\n  }\n\n  createEvalCases(): EvalCase[] {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

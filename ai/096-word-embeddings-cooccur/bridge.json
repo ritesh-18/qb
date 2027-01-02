@@ -1,0 +1,544 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "096-word-embeddings-cooccur",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "tokenize": [
+   "L1"
+  ],
+  "CooccurrenceModel": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "cosine": [
+   "L3"
+  ],
+  "topSingular": [
+   "L3"
+  ],
+  "analogy": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "createRng",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "seed",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "fn",
+    "params": [],
+    "ret": {
+     "t": "int"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "tokenize",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "cosine",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "topSingular",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "matrix",
+     "type": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "iterations",
+        "type": {
+         "t": "int"
+        },
+        "optional": true
+       },
+       {
+        "name": "seed",
+        "type": {
+         "t": "int"
+        },
+        "optional": true
+       }
+      ]
+     },
+     "default": "{}"
+    }
+   ],
+   "ret": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "values",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "double"
+       }
+      }
+     },
+     {
+      "name": "U",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "array",
+        "of": {
+         "t": "double"
+        }
+       }
+      }
+     },
+     {
+      "name": "V",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "array",
+        "of": {
+         "t": "double"
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "function",
+   "name": "analogy",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "vectors",
+     "type": {
+      "t": "map",
+      "k": {
+       "t": "string"
+      },
+      "v": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    },
+    {
+     "name": "a",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "c",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     },
+     "default": "1"
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "class",
+   "name": "CooccurrenceModel",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": []
+   },
+   "fields": [
+    {
+     "name": "vocab",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ],
+   "methods": [
+    {
+     "name": "fromText",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "opts",
+       "type": {
+        "t": "obj",
+        "fields": [
+         {
+          "name": "window",
+          "type": {
+           "t": "int"
+          }
+         },
+         {
+          "name": "minCount",
+          "type": {
+           "t": "int"
+          },
+          "optional": true
+         }
+        ]
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "CooccurrenceModel"
+     },
+     "static": true
+    },
+    {
+     "name": "indexOf",
+     "mutates": true,
+     "params": [
+      {
+       "name": "word",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "count",
+     "mutates": true,
+     "params": [
+      {
+       "name": "a",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "b",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "matrix",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    },
+    {
+     "name": "ppmi",
+     "mutates": true,
+     "params": [
+      {
+       "name": "opts",
+       "type": {
+        "t": "obj",
+        "fields": [
+         {
+          "name": "alpha",
+          "type": {
+           "t": "double"
+          },
+          "optional": true
+         }
+        ]
+       },
+       "default": "{}"
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Matrix"
+     }
+    },
+    {
+     "name": "embed",
+     "mutates": true,
+     "params": [
+      {
+       "name": "dim",
+       "type": {
+        "t": "int"
+       }
+      },
+      {
+       "name": "opts",
+       "type": {
+        "t": "obj",
+        "fields": [
+         {
+          "name": "iterations",
+          "type": {
+           "t": "int"
+          },
+          "optional": true
+         },
+         {
+          "name": "seed",
+          "type": {
+           "t": "int"
+          },
+          "optional": true
+         },
+         {
+          "name": "alpha",
+          "type": {
+           "t": "int"
+          },
+          "optional": true
+         }
+        ]
+       },
+       "default": "{}"
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "vector",
+     "mutates": true,
+     "params": [
+      {
+       "name": "word",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "double"
+      }
+     }
+    },
+    {
+     "name": "vectorsMap",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "map",
+      "k": {
+       "t": "string"
+      },
+      "v": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    },
+    {
+     "name": "similarity",
+     "mutates": true,
+     "params": [
+      {
+       "name": "a",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "b",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "mostSimilar",
+     "mutates": true,
+     "params": [
+      {
+       "name": "word",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "k",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "word",
+         "type": {
+          "t": "string"
+         }
+        },
+        {
+         "name": "score",
+         "type": {
+          "t": "double"
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "Matrix": {
+   "kind": "alias",
+   "type": {
+    "t": "array",
+    "of": {
+     "t": "array",
+     "of": {
+      "t": "double"
+     }
+    }
+   }
+  },
+  "CooccurrenceModel": {
+   "kind": "class"
+  }
+ },
+ "throws": [
+  "analogy",
+  "cosine",
+  "fromText",
+  "topSingular",
+  "vector"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Matrix = number[][];\n\n/** Seeded PRNG returning floats in [0, 1). Use it to initialise power iteration (L3). */\nexport function createRng(seed: number): () => number {\n  throw new Error('TODO');\n}\n\n// L1\nexport function tokenize(text: string): string[] {\n  throw new Error('TODO');\n}\n\n// L3\nexport function cosine(a: number[], b: number[]): number {\n  throw new Error('TODO');\n}\n\n// L3\nexport function topSingular(\n  matrix: Matrix,\n  k: number,\n  opts: { iterations?: number; seed?: number } = {},\n): { values: number[]; U: number[][]; V: number[][] } {\n  throw new Error('TODO');\n}\n\n// L3\nexport function analogy(vectors: Map<string, number[]>, a: string, b: string, c: string, k = 1): string[] {\n  throw new Error('TODO');\n}\n\nexport class CooccurrenceModel {\n  readonly vocab: string[] = [];\n\n  // L1\n  static fromText(text: string, opts: { window: number; minCount?: number }): CooccurrenceModel {\n    throw new Error('TODO');\n  }\n\n  indexOf(word: string): number {\n    throw new Error('TODO');\n  }\n\n  count(a: string, b: string): number {\n    throw new Error('TODO');\n  }\n\n  matrix(): Matrix {\n    throw new Error('TODO');\n  }\n\n  // L2\n  ppmi(opts: { alpha?: number } = {}): Matrix {\n    throw new Error('TODO');\n  }\n\n  // L3\n  embed(dim: number, opts: { iterations?: number; seed?: number; alpha?: number } = {}): void {\n    throw new Error('TODO');\n  }\n\n  vector(word: string): number[] {\n    throw new Error('TODO');\n  }\n\n  vectorsMap(): Map<string, number[]> {\n    throw new Error('TODO');\n  }\n\n  similarity(a: string, b: string): number {\n    throw new Error('TODO');\n  }\n\n  mostSimilar(word: string, k: number): Array<{ word: string; score: number }> {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

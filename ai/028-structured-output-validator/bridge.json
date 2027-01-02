@@ -1,0 +1,508 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "028-structured-output-validator",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "formatPath": [
+   "L1"
+  ],
+  "validate": [
+   "L1"
+  ],
+  "parse": [
+   "L2"
+  ],
+  "formatErrors": [
+   "L3"
+  ],
+  "FEEDBACK_HEADER": [
+   "L3"
+  ],
+  "StructuredOutputError": [
+   "L3"
+  ],
+  "generateStructured": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "formatPath",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "path",
+     "type": {
+      "t": "ref",
+      "name": "Path"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "validate",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "value",
+     "type": {
+      "t": "unknown",
+      "runtime": [
+       "arr",
+       "obj"
+      ]
+     }
+    },
+    {
+     "name": "schema",
+     "type": {
+      "t": "ref",
+      "name": "Schema"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "ValidationError"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "parse",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "value",
+     "type": {
+      "t": "unknown",
+      "runtime": [
+       "obj"
+      ]
+     }
+    },
+    {
+     "name": "schema",
+     "type": {
+      "t": "ref",
+      "name": "Schema"
+     }
+    },
+    {
+     "name": "options",
+     "type": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "coerce",
+        "type": {
+         "t": "bool"
+        },
+        "optional": true
+       }
+      ]
+     },
+     "default": "{}"
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "ParseResult"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "formatErrors",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "errors",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "ValidationError"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "const",
+   "name": "FEEDBACK_HEADER",
+   "user": false
+  },
+  {
+   "kind": "const",
+   "name": "FEEDBACK_FOOTER",
+   "user": false
+  },
+  {
+   "kind": "class",
+   "name": "StructuredOutputError",
+   "user": false,
+   "role": "object",
+   "extends": "Error",
+   "ctor": {
+    "params": [
+     {
+      "name": "attempts",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "errors",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "ValidationError"
+       }
+      }
+     },
+     {
+      "name": "lastOutput",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "attempts",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "errors",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "ValidationError"
+      }
+     }
+    },
+    {
+     "name": "lastOutput",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "methods": []
+  },
+  {
+   "kind": "function",
+   "name": "generateStructured",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "GenerateOptions"
+     }
+    }
+   ],
+   "ret": {
+    "t": "promise",
+    "of": {
+     "t": "obj",
+     "fields": [
+      {
+       "name": "data",
+       "type": {
+        "t": "unknown",
+        "runtime": [
+         "obj"
+        ]
+       }
+      },
+      {
+       "name": "attempts",
+       "type": {
+        "t": "int"
+       }
+      }
+     ]
+    }
+   },
+   "async": true
+  }
+ ],
+ "types": {
+  "Path": {
+   "kind": "alias",
+   "type": {
+    "t": "array",
+    "of": {
+     "t": "union",
+     "of": [
+      {
+       "t": "string"
+      },
+      {
+       "t": "int"
+      }
+     ]
+    }
+   }
+  },
+  "Schema": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "unknown",
+      "ts": "{ type: 'string'; minLength?: number; maxLength?: number; pattern?: string; enum"
+     },
+     {
+      "t": "unknown",
+      "ts": "{ type: 'number' | 'integer'; minimum?: number; maximum?: number; enum?: number["
+     },
+     {
+      "t": "unknown",
+      "ts": "{ type: 'boolean' } & Common"
+     },
+     {
+      "t": "unknown",
+      "ts": "{ type: 'array'; items: Schema; minItems?: number; maxItems?: number } & Common"
+     },
+     {
+      "t": "unknown",
+      "ts": "{\n      type: 'object';\n      properties: Record<string, Schema>;\n      required"
+     }
+    ]
+   }
+  },
+  "ValidationError": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "path",
+      "type": {
+       "t": "ref",
+       "name": "Path"
+      }
+     },
+     {
+      "name": "code",
+      "type": {
+       "t": "ref",
+       "name": "ErrorCode"
+      }
+     },
+     {
+      "name": "message",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  },
+  "ParseResult": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "ok",
+        "type": {
+         "t": "bool"
+        }
+       },
+       {
+        "name": "data",
+        "type": {
+         "t": "unknown",
+         "runtime": [
+          "obj"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "ok",
+        "type": {
+         "t": "bool"
+        }
+       },
+       {
+        "name": "errors",
+        "type": {
+         "t": "array",
+         "of": {
+          "t": "ref",
+          "name": "ValidationError"
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "GenerateOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "llm",
+      "type": {
+       "t": "ref",
+       "name": "LLM"
+      }
+     },
+     {
+      "name": "schema",
+      "type": {
+       "t": "ref",
+       "name": "Schema"
+      }
+     },
+     {
+      "name": "messages",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "ChatMessage"
+       }
+      }
+     },
+     {
+      "name": "maxAttempts",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     },
+     {
+      "name": "coerce",
+      "type": {
+       "t": "bool"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "ErrorCode": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "type",
+     "required",
+     "enum",
+     "too_short",
+     "too_long",
+     "too_small",
+     "too_big",
+     "pattern",
+     "unknown_property",
+     "invalid_json"
+    ]
+   }
+  },
+  "LLM": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "messages",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "ChatMessage"
+       }
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "string"
+     }
+    }
+   }
+  },
+  "ChatMessage": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "role",
+      "type": {
+       "t": "literal",
+       "values": [
+        "system",
+        "user",
+        "assistant"
+       ]
+      }
+     },
+     {
+      "name": "content",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\ntype Common = { default?: unknown; nullable?: boolean };\nexport type Schema =\n  | ({ type: 'string'; minLength?: number; maxLength?: number; pattern?: string; enum?: string[] } & Common)\n  | ({ type: 'number' | 'integer'; minimum?: number; maximum?: number; enum?: number[] } & Common)\n  | ({ type: 'boolean' } & Common)\n  | ({ type: 'array'; items: Schema; minItems?: number; maxItems?: number } & Common)\n  | ({\n      type: 'object';\n      properties: Record<string, Schema>;\n      required?: string[];\n      additionalProperties?: boolean;\n    } & Common);\n\nexport type Path = Array<string | number>;\nexport type ErrorCode =\n  | 'type'\n  | 'required'\n  | 'enum'\n  | 'too_short'\n  | 'too_long'\n  | 'too_small'\n  | 'too_big'\n  | 'pattern'\n  | 'unknown_property'\n  | 'invalid_json';\nexport type ValidationError = { path: Path; code: ErrorCode; message: string };\nexport type ParseResult<T = unknown> = { ok: true; data: T } | { ok: false; errors: ValidationError[] };\n\n// ---------- L1 ----------\n\nexport function formatPath(path: Path): string {\n  throw new Error('TODO');\n}\n\nexport function validate(value: unknown, schema: Schema): ValidationError[] {\n  throw new Error('TODO');\n}\n\n// ---------- L2 ----------\n\nexport function parse<T = unknown>(value: unknown, schema: Schema, options: { coerce?: boolean } = {}): ParseResult<T> {\n  throw new Error('TODO');\n}\n\n// ---------- L3 ----------\n\nexport function formatErrors(errors: ValidationError[]): string {\n  throw new Error('TODO');\n}\n\nexport type ChatMessage = { role: 'system' | 'user' | 'assistant'; content: string };\nexport type LLM = (messages: ChatMessage[]) => Promise<string>;\n\nexport const FEEDBACK_HEADER = 'Your reply did not match the required JSON schema. Problems:';\nexport const FEEDBACK_FOOTER = 'Reply again with only the corrected JSON.';\n\nexport class StructuredOutputError extends Error {\n  constructor(\n    readonly attempts: number,\n    readonly errors: ValidationError[],\n    readonly lastOutput: string,\n  ) {\n    super(`no valid output after ${attempts} attempts`);\n    this.name = 'StructuredOutputError';\n  }\n}\n\nexport type GenerateOptions = {\n  llm: LLM;\n  schema: Schema;\n  messages: ChatMessage[];\n  maxAttempts?: number; // default 3\n  coerce?: boolean; // default true\n};\n\nexport async function generateStructured<T = unknown>(opts: GenerateOptions): Promise<{ data: T; attempts: number }> {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

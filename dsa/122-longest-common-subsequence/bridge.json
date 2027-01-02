@@ -1,0 +1,159 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "122-longest-common-subsequence",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "lcsLength": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "lcsString": [
+   "L3"
+  ],
+  "diffLines": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "lcsLength",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "lcsString",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "diffLines",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "DiffOp"
+    }
+   }
+  }
+ ],
+ "types": {
+  "DiffOp": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "type",
+      "type": {
+       "t": "literal",
+       "values": [
+        "keep",
+        "delete",
+        "insert"
+       ]
+      }
+     },
+     {
+      "name": "line",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\nexport type DiffOp = { type: 'keep' | 'delete' | 'insert'; line: string };\n\n// L1 (and L2: must handle 5000-character strings with O(min(m, n)) extra memory)\nexport function lcsLength(a: string, b: string): number {\n  throw new Error('TODO');\n}\n\n// L3: one actual longest common subsequence.\nexport function lcsString(a: string, b: string): string {\n  throw new Error('TODO');\n}\n\n// L3: a minimal line diff that turns `a` into `b`.\nexport function diffLines(a: string[], b: string[]): DiffOp[] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

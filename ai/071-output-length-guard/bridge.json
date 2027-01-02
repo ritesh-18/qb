@@ -1,0 +1,376 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "071-output-length-guard",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "truncateAtSentence": [
+   "L1"
+  ],
+  "stripStopSequences": [
+   "L2"
+  ],
+  "fixDanglingMarkdown": [
+   "L2"
+  ],
+  "cleanOutput": [
+   "L2"
+  ],
+  "enforceFormat": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "truncateAtSentence",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "maxChars",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "stripStopSequences",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "stops",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "stopped",
+      "type": {
+       "t": "nullable",
+       "of": {
+        "t": "string"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "function",
+   "name": "fixDanglingMarkdown",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "input",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "fixes",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "MarkdownFix"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "function",
+   "name": "cleanOutput",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "stopSequences",
+        "type": {
+         "t": "array",
+         "of": {
+          "t": "string"
+         }
+        },
+        "optional": true
+       },
+       {
+        "name": "maxChars",
+        "type": {
+         "t": "int"
+        },
+        "optional": true
+       }
+      ]
+     },
+     "default": "{}"
+    }
+   ],
+   "ret": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "fixes",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "CleanFix"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "function",
+   "name": "enforceFormat",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "spec",
+     "type": {
+      "t": "ref",
+      "name": "FormatSpec"
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "FormatReport"
+   }
+  }
+ ],
+ "types": {
+  "MarkdownFix": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "removed-empty-bullet",
+     "removed-incomplete-link",
+     "removed-dangling-bold",
+     "removed-dangling-backtick",
+     "closed-code-fence"
+    ]
+   }
+  },
+  "CleanFix": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "ref",
+      "name": "MarkdownFix"
+     },
+     {
+      "t": "literal",
+      "values": [
+       "stripped-stop-sequence"
+      ]
+     },
+     {
+      "t": "literal",
+      "values": [
+       "truncated"
+      ]
+     }
+    ]
+   }
+  },
+  "FormatSpec": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "kind",
+        "type": {
+         "t": "literal",
+         "values": [
+          "bullets"
+         ]
+        }
+       },
+       {
+        "name": "min",
+        "type": {
+         "t": "int"
+        },
+        "optional": true
+       },
+       {
+        "name": "max",
+        "type": {
+         "t": "int"
+        },
+        "optional": true
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "kind",
+        "type": {
+         "t": "literal",
+         "values": [
+          "json"
+         ]
+        }
+       },
+       {
+        "name": "requiredKeys",
+        "type": {
+         "t": "array",
+         "of": {
+          "t": "string"
+         }
+        }
+       },
+       {
+        "name": "allowExtraKeys",
+        "type": {
+         "t": "bool"
+        },
+        "optional": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "FormatReport": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "ok",
+      "type": {
+       "t": "bool"
+      }
+     },
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "fixes",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "problems",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "enforceFormat",
+  "truncateAtSentence"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\n// ---------- L1 ----------\n\nexport function truncateAtSentence(text: string, maxChars: number): string {\n  throw new Error('TODO');\n}\n\n// ---------- L2 ----------\n\nexport function stripStopSequences(text: string, stops: string[]): { text: string; stopped: string | null } {\n  throw new Error('TODO');\n}\n\nexport type MarkdownFix =\n  | 'removed-empty-bullet'\n  | 'removed-incomplete-link'\n  | 'removed-dangling-bold'\n  | 'removed-dangling-backtick'\n  | 'closed-code-fence';\n\nexport function fixDanglingMarkdown(input: string): { text: string; fixes: MarkdownFix[] } {\n  throw new Error('TODO');\n}\n\nexport type CleanFix = MarkdownFix | 'stripped-stop-sequence' | 'truncated';\n\nexport function cleanOutput(\n  text: string,\n  opts: { stopSequences?: string[]; maxChars?: number } = {},\n): { text: string; fixes: CleanFix[] } {\n  throw new Error('TODO');\n}\n\n// ---------- L3 ----------\n\nexport type FormatSpec =\n  | { kind: 'bullets'; min?: number; max?: number }\n  | { kind: 'json'; requiredKeys: string[]; allowExtraKeys?: boolean };\n\nexport type FormatReport = { ok: boolean; text: string; fixes: string[]; problems: string[] };\n\nexport function enforceFormat(text: string, spec: FormatSpec): FormatReport {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

@@ -1,0 +1,317 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "004-recursive-splitter",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "splitRecursive": [
+   "L1"
+  ],
+  "mergeSplits": [
+   "L2"
+  ],
+  "RecursiveSplitter": [
+   "L2"
+  ],
+  "segmentBlocks": [
+   "L3"
+  ],
+  "splitDocument": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "const",
+   "name": "DEFAULT_SEPARATORS",
+   "user": false
+  },
+  {
+   "kind": "function",
+   "name": "splitRecursive",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "maxSize",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "separators",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     },
+     "default": "DEFAULT_SEPARATORS"
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "mergeSplits",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "splits",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "separator",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "chunkSize",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "chunkOverlap",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "class",
+   "name": "RecursiveSplitter",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "SplitterOptions"
+      }
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "chunkSize",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "chunkOverlap",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "separators",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ],
+   "methods": [
+    {
+     "name": "splitText",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "function",
+   "name": "segmentBlocks",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "obj",
+     "fields": [
+      {
+       "name": "kind",
+       "type": {
+        "t": "ref",
+        "name": "ChunkKind"
+       }
+      },
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "splitDocument",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "unknown",
+      "ts": "SplitterOptions & { metadata?: Record<string, unknown> }"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "DocChunk"
+    }
+   }
+  }
+ ],
+ "types": {
+  "SplitterOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "chunkSize",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "chunkOverlap",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     },
+     {
+      "name": "separators",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "ChunkKind": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "text",
+     "code",
+     "table"
+    ]
+   }
+  },
+  "DocChunk": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "metadata",
+      "type": {
+       "t": "unknown",
+       "ts": "Record<string, unknown> & { index: number; kind: ChunkKind; oversized: boolean }"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "RecursiveSplitter",
+  "constructor",
+  "splitRecursive"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport const DEFAULT_SEPARATORS = ['\\n\\n', '\\n', ' ', ''];\n\nexport type SplitterOptions = { chunkSize: number; chunkOverlap?: number; separators?: string[] };\n\nexport type ChunkKind = 'text' | 'code' | 'table';\nexport type DocChunk = {\n  text: string;\n  metadata: Record<string, unknown> & { index: number; kind: ChunkKind; oversized: boolean };\n};\n\n// L1\nexport function splitRecursive(text: string, maxSize: number, separators: string[] = DEFAULT_SEPARATORS): string[] {\n  throw new Error('TODO');\n}\n\n// L2\nexport function mergeSplits(splits: string[], separator: string, chunkSize: number, chunkOverlap: number): string[] {\n  throw new Error('TODO');\n}\n\nexport class RecursiveSplitter {\n  readonly chunkSize: number;\n  readonly chunkOverlap: number;\n  readonly separators: string[];\n\n  constructor(opts: SplitterOptions) {\n    throw new Error('TODO');\n  }\n\n  splitText(text: string): string[] {\n    throw new Error('TODO');\n  }\n}\n\n// L3\nexport function segmentBlocks(text: string): Array<{ kind: ChunkKind; text: string }> {\n  throw new Error('TODO');\n}\n\nexport function splitDocument(\n  text: string,\n  opts: SplitterOptions & { metadata?: Record<string, unknown> },\n): DocChunk[] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

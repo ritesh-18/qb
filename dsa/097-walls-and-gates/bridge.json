@@ -1,0 +1,156 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "097-walls-and-gates",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "INF": [
+   "L1"
+  ],
+  "wallsAndGates": [
+   "L1",
+   "L2"
+  ],
+  "nearestGate": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "const",
+   "name": "INF",
+   "user": false
+  },
+  {
+   "kind": "const",
+   "name": "WALL",
+   "user": false
+  },
+  {
+   "kind": "const",
+   "name": "GATE",
+   "user": false
+  },
+  {
+   "kind": "function",
+   "name": "wallsAndGates",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "rooms",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "void"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "nearestGate",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "rooms",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "NearestGate"
+   }
+  }
+ ],
+ "types": {
+  "NearestGate": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "distance",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    },
+    {
+     "name": "gate",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "nullable",
+        "of": {
+         "t": "tuple",
+         "items": [
+          {
+           "t": "int"
+          },
+          {
+           "t": "int"
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "throws": [],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n/** Given. An empty room that no gate can reach keeps this value. */\nexport const INF = 2147483647;\nexport const WALL = -1;\nexport const GATE = 0;\n\n// L1 and L2: fill every empty room (INF) with the number of steps to its nearest gate.\n// Change `rooms` in place. L2 adds grids with hundreds of gates.\nexport function wallsAndGates(rooms: number[][]): void {\n  throw new Error('TODO');\n}\n\nexport interface NearestGate {\n  /** Same values wallsAndGates would write: -1 wall, 0 gate, steps, or INF. */\n  distance: number[][];\n  /** [row, col] of the nearest gate (ties: smallest row, then smallest column), or null for walls and unreachable rooms. */\n  gate: ([number, number] | null)[][];\n}\n\n// L3: distances AND which gate is nearest. Don't change `rooms`.\nexport function nearestGate(rooms: number[][]): NearestGate {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

@@ -1,0 +1,156 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "088-letter-combinations",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "letterCombinations": [
+   "L1"
+  ],
+  "countLetterCombinations": [
+   "L2"
+  ],
+  "letterCombinationAt": [
+   "L2"
+  ],
+  "KEYPAD": [
+   "L3"
+  ],
+  "validWords": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "const",
+   "name": "KEYPAD",
+   "user": false
+  },
+  {
+   "kind": "function",
+   "name": "letterCombinations",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "digits",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "countLetterCombinations",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "digits",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "long"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "letterCombinationAt",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "digits",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "long"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "validWords",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "digits",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "dictionary",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "string"
+    }
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "letterCombinationAt",
+  "letterCombinations",
+  "validWords"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// Given: the phone keypad mapping.\nexport const KEYPAD: Readonly<Record<string, string>> = {\n  '2': 'abc',\n  '3': 'def',\n  '4': 'ghi',\n  '5': 'jkl',\n  '6': 'mno',\n  '7': 'pqrs',\n  '8': 'tuv',\n  '9': 'wxyz',\n};\n\n// L1\nexport function letterCombinations(digits: string): string[] {\n  throw new Error('TODO');\n}\n\n// L2\nexport function countLetterCombinations(digits: string): number {\n  throw new Error('TODO');\n}\n\n// L2\nexport function letterCombinationAt(digits: string, k: number): string {\n  throw new Error('TODO');\n}\n\n// L3\nexport function validWords(digits: string, dictionary: string[]): string[] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

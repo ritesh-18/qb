@@ -1,0 +1,506 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "019-metadata-filter-engine",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "FilterError": [
+   "L1"
+  ],
+  "evaluate": [
+   "L1"
+  ],
+  "compile": [
+   "L2",
+   "L3"
+  ],
+  "toSql": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "FilterError",
+   "user": false,
+   "role": "object",
+   "extends": "Error",
+   "ctor": {
+    "params": []
+   },
+   "fields": [
+    {
+     "name": "name",
+     "type": {
+      "t": "unknown"
+     }
+    }
+   ],
+   "methods": []
+  },
+  {
+   "kind": "function",
+   "name": "evaluate",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "filter",
+     "type": {
+      "t": "ref",
+      "name": "Filter"
+     }
+    },
+    {
+     "name": "meta",
+     "type": {
+      "t": "ref",
+      "name": "Metadata"
+     }
+    }
+   ],
+   "ret": {
+    "t": "bool"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "compile",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "filter",
+     "type": {
+      "t": "ref",
+      "name": "Filter"
+     }
+    },
+    {
+     "name": "schema",
+     "type": {
+      "t": "ref",
+      "name": "Schema"
+     },
+     "optional": true
+    }
+   ],
+   "ret": {
+    "t": "ref",
+    "name": "Predicate"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "toSql",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "filter",
+     "type": {
+      "t": "ref",
+      "name": "Filter"
+     }
+    },
+    {
+     "name": "schema",
+     "type": {
+      "t": "ref",
+      "name": "Schema"
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "SqlOptions"
+     },
+     "default": "{}"
+    }
+   ],
+   "ret": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "sql",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "params",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "unknown",
+        "runtime": [
+         "int",
+         "str",
+         "bool",
+         "arr"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "types": {
+  "Filter": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "and",
+        "type": {
+         "t": "array",
+         "of": {
+          "t": "ref",
+          "name": "Filter"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "or",
+        "type": {
+         "t": "array",
+         "of": {
+          "t": "ref",
+          "name": "Filter"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "not",
+        "type": {
+         "t": "ref",
+         "name": "Filter"
+        }
+       }
+      ]
+     },
+     {
+      "t": "ref",
+      "name": "Comparison"
+     }
+    ]
+   }
+  },
+  "Metadata": {
+   "kind": "alias",
+   "type": {
+    "t": "record",
+    "k": {
+     "t": "string"
+    },
+    "v": {
+     "t": "unknown",
+     "runtime": [
+      "int",
+      "str",
+      "bool"
+     ]
+    }
+   }
+  },
+  "Schema": {
+   "kind": "alias",
+   "type": {
+    "t": "record",
+    "k": {
+     "t": "string"
+    },
+    "v": {
+     "t": "ref",
+     "name": "FieldType"
+    }
+   }
+  },
+  "Predicate": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "meta",
+      "type": {
+       "t": "ref",
+       "name": "Metadata"
+      }
+     }
+    ],
+    "ret": {
+     "t": "bool"
+    }
+   }
+  },
+  "SqlOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "column",
+      "type": {
+       "t": "string"
+      },
+      "optional": true
+     },
+     {
+      "name": "startIndex",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "Comparison": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "eq",
+        "type": {
+         "t": "tuple",
+         "items": [
+          {
+           "t": "string"
+          },
+          {
+           "t": "ref",
+           "name": "Scalar"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "ne",
+        "type": {
+         "t": "tuple",
+         "items": [
+          {
+           "t": "string"
+          },
+          {
+           "t": "ref",
+           "name": "Scalar"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "gt",
+        "type": {
+         "t": "tuple",
+         "items": [
+          {
+           "t": "string"
+          },
+          {
+           "t": "union",
+           "of": [
+            {
+             "t": "int"
+            },
+            {
+             "t": "string"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "gte",
+        "type": {
+         "t": "tuple",
+         "items": [
+          {
+           "t": "string"
+          },
+          {
+           "t": "union",
+           "of": [
+            {
+             "t": "int"
+            },
+            {
+             "t": "string"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "lt",
+        "type": {
+         "t": "tuple",
+         "items": [
+          {
+           "t": "string"
+          },
+          {
+           "t": "union",
+           "of": [
+            {
+             "t": "int"
+            },
+            {
+             "t": "string"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "lte",
+        "type": {
+         "t": "tuple",
+         "items": [
+          {
+           "t": "string"
+          },
+          {
+           "t": "union",
+           "of": [
+            {
+             "t": "int"
+            },
+            {
+             "t": "string"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "in",
+        "type": {
+         "t": "tuple",
+         "items": [
+          {
+           "t": "string"
+          },
+          {
+           "t": "array",
+           "of": {
+            "t": "ref",
+            "name": "Scalar"
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "FieldType": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "string",
+     "number",
+     "boolean"
+    ]
+   }
+  },
+  "Scalar": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "string"
+     },
+     {
+      "t": "int"
+     },
+     {
+      "t": "bool"
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "bad",
+  "compile",
+  "evaluate",
+  "toSql"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Scalar = string | number | boolean;\nexport type Comparison =\n  | { eq: [string, Scalar] }\n  | { ne: [string, Scalar] }\n  | { gt: [string, number | string] }\n  | { gte: [string, number | string] }\n  | { lt: [string, number | string] }\n  | { lte: [string, number | string] }\n  | { in: [string, Scalar[]] };\nexport type Filter = { and: Filter[] } | { or: Filter[] } | { not: Filter } | Comparison;\n\nexport type FieldType = 'string' | 'number' | 'boolean';\nexport type Schema = Record<string, FieldType>;\nexport type Metadata = Record<string, unknown>;\nexport type Predicate = (meta: Metadata) => boolean;\nexport type SqlOptions = { column?: string; startIndex?: number };\n\n// Given to you: throw this for every invalid filter.\nexport class FilterError extends Error {\n  override name = 'FilterError';\n}\n\n// L1\nexport function evaluate(filter: Filter, meta: Metadata): boolean {\n  throw new Error('TODO');\n}\n\n// L2\nexport function compile(filter: Filter, schema?: Schema): Predicate {\n  throw new Error('TODO');\n}\n\n// L3\nexport function toSql(filter: Filter, schema: Schema, opts: SqlOptions = {}): { sql: string; params: unknown[] } {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

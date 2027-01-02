@@ -1,0 +1,216 @@
+{
+ "_about": "Exceptions found by running the reference solutions through the language bridge. dropLevels: those levels stay TypeScript/JavaScript-only for that language (the reason is shown to learners). skipTests: single tests skipped for that language (too many calls for a process bridge). '*' = every bridged language.",
+ "dsa/020-max-consecutive-ones-iii": {
+  "*": {
+   "skipTests": [
+    "OnesStream handles 2,000,000 bits quickly"
+   ]
+  }
+ },
+ "ai/015-reranker-pipeline": {
+  "python": {
+   "dropLevels": [
+    "L2",
+    "L3"
+   ],
+   "reason": "its tests depend on JavaScript timers, promise timing, cancellation or concurrent calls, which don't cross the language bridge yet."
+  }
+ },
+ "ai/023-chat-history-truncation": {
+  "python": {
+   "dropLevels": [
+    "L3"
+   ],
+   "reason": "its tests depend on JavaScript timers, promise timing, cancellation or concurrent calls, which don't cross the language bridge yet."
+  }
+ },
+ "ai/024-conversation-tree": {
+  "python": {
+   "dropLevels": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "reason": "its tests check that results are frozen JavaScript objects."
+  }
+ },
+ "ai/026-partial-json-parser": {
+  "python": {
+   "dropLevels": [
+    "L2"
+   ],
+   "reason": "its tests tell null and undefined apart, and Python has only None."
+  }
+ },
+ "ai/029-tool-registry": {
+  "python": {
+   "dropLevels": [
+    "L3"
+   ],
+   "reason": "its tests depend on JavaScript timers, promise timing, cancellation or concurrent calls, which don't cross the language bridge yet."
+  }
+ },
+ "ai/030-tool-calling-loop": {
+  "python": {
+   "dropLevels": [
+    "L2",
+    "L3"
+   ],
+   "reason": "its tests depend on JavaScript timers, promise timing, cancellation or concurrent calls, which don't cross the language bridge yet."
+  }
+ },
+ "ai/035-plan-and-execute": {
+  "python": {
+   "dropLevels": [
+    "L3"
+   ],
+   "reason": "its tests depend on JavaScript timers, promise timing, cancellation or concurrent calls, which don't cross the language bridge yet."
+  }
+ },
+ "ai/038-mcp-jsonrpc": {
+  "python": {
+   "dropLevels": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "reason": "its tests depend on JavaScript timers, promise timing, cancellation or concurrent calls, which don't cross the language bridge yet."
+  }
+ },
+ "ai/039-llm-client-retry": {
+  "python": {
+   "dropLevels": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "reason": "its tests depend on JavaScript timers, promise timing, cancellation or concurrent calls, which don't cross the language bridge yet."
+  }
+ },
+ "ai/040-rate-limiter-rpm-tpm": {
+  "python": {
+   "dropLevels": [
+    "L3"
+   ],
+   "reason": "its tests depend on JavaScript timers, promise timing, cancellation or concurrent calls, which don't cross the language bridge yet."
+  }
+ },
+ "ai/041-llm-request-batcher": {
+  "python": {
+   "dropLevels": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "reason": "its tests depend on JavaScript timers, promise timing, cancellation or concurrent calls, which don't cross the language bridge yet."
+  }
+ },
+ "ai/068-prompt-injection-detector": {
+  "python": {
+   "dropLevels": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "reason": "its tests pass JavaScript regular expressions, which Python can't run exactly."
+  }
+ },
+ "ai/069-guardrails-pipeline": {
+  "python": {
+   "dropLevels": [
+    "L3"
+   ],
+   "reason": "its tests depend on JavaScript timers, promise timing, cancellation or concurrent calls, which don't cross the language bridge yet."
+  }
+ },
+ "ai/072-streaming-backpressure": {
+  "python": {
+   "dropLevels": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "reason": "it is built on JavaScript async iterators and backpressure."
+  }
+ },
+ "ai/073-async-iterator-utils": {
+  "python": {
+   "dropLevels": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "reason": "it is built on JavaScript async iterators."
+  }
+ },
+ "ai/074-tracing-spans": {
+  "python": {
+   "dropLevels": [
+    "L1",
+    "L2"
+   ],
+   "reason": "its tests tell null and undefined apart, and Python has only None."
+  }
+ },
+ "ai/087-job-queue-ingestion": {
+  "python": {
+   "dropLevels": [
+    "L1",
+    "L3"
+   ],
+   "reason": "its tests depend on JavaScript timers, promise timing, cancellation or concurrent calls, which don't cross the language bridge yet."
+  }
+ },
+ "ai/088-webhook-async-jobs": {
+  "python": {
+   "dropLevels": [
+    "L3"
+   ],
+   "reason": "its tests depend on JavaScript timers, promise timing, cancellation or concurrent calls, which don't cross the language bridge yet."
+  }
+ },
+ "ai/091-llm-response-cache-stream": {
+  "python": {
+   "dropLevels": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "reason": "it is built on JavaScript async streams."
+  }
+ },
+ "ai/092-speculative-fallback": {
+  "python": {
+   "dropLevels": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "reason": "its tests depend on JavaScript timers, promise timing, cancellation or concurrent calls, which don't cross the language bridge yet."
+  }
+ },
+ "ai/093-conversation-summarizer": {
+  "python": {
+   "dropLevels": [
+    "L2"
+   ],
+   "reason": "its tests depend on JavaScript timers, promise timing, cancellation or concurrent calls, which don't cross the language bridge yet."
+  }
+ },
+ "ai/100-ai-gateway": {
+  "python": {
+   "dropLevels": [
+    "L2"
+   ],
+   "reason": "its tests depend on JavaScript timers, promise timing, cancellation or concurrent calls, which don't cross the language bridge yet."
+  }
+ },
+ "dsa/008-encode-decode-strings": {
+  "cpp": {
+   "dropLevels": [
+    "L3"
+   ],
+   "reason": "its tests split text in the middle of an emoji (a lone UTF-16 surrogate), which a C++ std::string cannot hold."
+  }
+ }
+}

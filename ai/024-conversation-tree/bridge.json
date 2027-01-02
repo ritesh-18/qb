@@ -1,0 +1,400 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "024-conversation-tree",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "ConversationTree": [
+   "L1",
+   "L2",
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "ConversationTree",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "TreeOptions"
+      },
+      "default": "{}"
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "add",
+     "mutates": true,
+     "params": [
+      {
+       "name": "parentId",
+       "type": {
+        "t": "nullable",
+        "of": {
+         "t": "string"
+        }
+       }
+      },
+      {
+       "name": "role",
+       "type": {
+        "t": "ref",
+        "name": "Role"
+       }
+      },
+      {
+       "name": "content",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "ChatNode"
+     }
+    },
+    {
+     "name": "get",
+     "mutates": true,
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "ChatNode"
+      },
+      "undef": true
+     }
+    },
+    {
+     "name": "children",
+     "mutates": true,
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "nullable",
+        "of": {
+         "t": "string"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "ChatNode"
+      }
+     }
+    },
+    {
+     "name": "pathTo",
+     "mutates": true,
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "ChatNode"
+      }
+     }
+    },
+    {
+     "name": "edit",
+     "mutates": true,
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "content",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "ChatNode"
+     }
+    },
+    {
+     "name": "switchTo",
+     "mutates": true,
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "activePath",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "ChatNode"
+      }
+     }
+    },
+    {
+     "name": "siblingInfo",
+     "mutates": true,
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "index",
+        "type": {
+         "t": "int"
+        }
+       },
+       {
+        "name": "total",
+        "type": {
+         "t": "int"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "exportThread",
+     "mutates": true,
+     "params": [
+      {
+       "name": "leafId",
+       "type": {
+        "t": "string"
+       },
+       "optional": true
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "role",
+         "type": {
+          "t": "ref",
+          "name": "Role"
+         }
+        },
+        {
+         "name": "content",
+         "type": {
+          "t": "string"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "prune",
+     "mutates": true,
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "stats",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "ref",
+      "name": "TreeStats"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "TreeOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "idGen",
+      "type": {
+       "t": "fn",
+       "params": [],
+       "ret": {
+        "t": "string"
+       }
+      },
+      "optional": true
+     },
+     {
+      "name": "now",
+      "type": {
+       "t": "fn",
+       "params": [],
+       "ret": {
+        "t": "int"
+       }
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "Role": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "system",
+     "user",
+     "assistant"
+    ]
+   }
+  },
+  "ChatNode": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "parentId",
+      "type": {
+       "t": "nullable",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "role",
+      "type": {
+       "t": "ref",
+       "name": "Role"
+      }
+     },
+     {
+      "name": "content",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "createdAt",
+      "type": {
+       "t": "long"
+      }
+     }
+    ]
+   }
+  },
+  "TreeStats": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "nodes",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "leaves",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "branchPoints",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "maxDepth",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "add",
+  "children",
+  "edit",
+  "must",
+  "pathTo",
+  "prune"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Role = 'system' | 'user' | 'assistant';\nexport type ChatNode = {\n  readonly id: string;\n  readonly parentId: string | null;\n  readonly role: Role;\n  readonly content: string;\n  readonly createdAt: number;\n};\nexport type TreeOptions = { idGen?: () => string; now?: () => number };\nexport type TreeStats = { nodes: number; leaves: number; branchPoints: number; maxDepth: number };\n\nexport class ConversationTree {\n  constructor(opts: TreeOptions = {}) {\n    throw new Error('TODO: implement ConversationTree');\n  }\n\n  // ---------- L1 ----------\n\n  add(parentId: string | null, role: Role, content: string): ChatNode {\n    throw new Error('TODO');\n  }\n\n  get(id: string): ChatNode | undefined {\n    throw new Error('TODO');\n  }\n\n  children(id: string | null): ChatNode[] {\n    throw new Error('TODO');\n  }\n\n  pathTo(id: string): ChatNode[] {\n    throw new Error('TODO');\n  }\n\n  // ---------- L2 ----------\n\n  edit(id: string, content: string): ChatNode {\n    throw new Error('TODO');\n  }\n\n  switchTo(id: string): void {\n    throw new Error('TODO');\n  }\n\n  activePath(): ChatNode[] {\n    throw new Error('TODO');\n  }\n\n  siblingInfo(id: string): { index: number; total: number } {\n    throw new Error('TODO');\n  }\n\n  // ---------- L3 ----------\n\n  exportThread(leafId?: string): Array<{ role: Role; content: string }> {\n    throw new Error('TODO');\n  }\n\n  prune(id: string): number {\n    throw new Error('TODO');\n  }\n\n  stats(): TreeStats {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

@@ -1,0 +1,345 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "087-job-queue-ingestion",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L2"
+   ],
+   "note": "L1, L3 are TypeScript/JavaScript-only in Python for now: its tests depend on JavaScript timers, promise timing, cancellation or concurrent calls, which don't cross the language bridge yet."
+  }
+ },
+ "levels": {
+  "IngestionQueue": [
+   "L1",
+   "L2",
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "IngestionQueue",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "QueueOptions"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "enqueue",
+     "mutates": true,
+     "params": [
+      {
+       "name": "doc",
+       "type": {
+        "t": "ref",
+        "name": "Doc"
+       }
+      }
+     ],
+     "ret": {
+      "t": "literal",
+      "values": [
+       "queued",
+       "duplicate"
+      ]
+     }
+    },
+    {
+     "name": "drain",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "void"
+      }
+     }
+    },
+    {
+     "name": "deadLetters",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "DeadLetter"
+      }
+     }
+    },
+    {
+     "name": "retryDeadLetters",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "progress",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "ref",
+      "name": "Progress"
+     }
+    },
+    {
+     "name": "onProgress",
+     "mutates": true,
+     "params": [
+      {
+       "name": "listener",
+       "type": {
+        "t": "fn",
+        "params": [
+         {
+          "name": "p",
+          "type": {
+           "t": "ref",
+           "name": "Progress"
+          }
+         }
+        ],
+        "ret": {
+         "t": "void"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "fn",
+      "params": [],
+      "ret": {
+       "t": "void"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "QueueOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "process",
+      "type": {
+       "t": "fn",
+       "params": [
+        {
+         "name": "doc",
+         "type": {
+          "t": "ref",
+          "name": "Doc"
+         }
+        },
+        {
+         "name": "attempt",
+         "type": {
+          "t": "int"
+         }
+        }
+       ],
+       "ret": {
+        "t": "promise",
+        "of": {
+         "t": "void"
+        }
+       }
+      }
+     },
+     {
+      "name": "concurrency",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "maxAttempts",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     },
+     {
+      "name": "backoffMs",
+      "type": {
+       "t": "fn",
+       "params": [
+        {
+         "name": "attempt",
+         "type": {
+          "t": "int"
+         }
+        }
+       ],
+       "ret": {
+        "t": "int"
+       }
+      },
+      "optional": true
+     },
+     {
+      "name": "sleep",
+      "type": {
+       "t": "fn",
+       "params": [
+        {
+         "name": "ms",
+         "type": {
+          "t": "int"
+         }
+        }
+       ],
+       "ret": {
+        "t": "promise",
+        "of": {
+         "t": "void"
+        }
+       }
+      },
+      "optional": true
+     },
+     {
+      "name": "hash",
+      "type": {
+       "t": "fn",
+       "params": [
+        {
+         "name": "content",
+         "type": {
+          "t": "string"
+         }
+        }
+       ],
+       "ret": {
+        "t": "string"
+       }
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "Doc": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "content",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  },
+  "DeadLetter": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "doc",
+      "type": {
+       "t": "ref",
+       "name": "Doc"
+      }
+     },
+     {
+      "name": "error",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "attempts",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  },
+  "Progress": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "total",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "queued",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "inFlight",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "succeeded",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "failed",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "skipped",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "IngestionQueue",
+  "async",
+  "constructor"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Doc = { id: string; content: string };\nexport type DeadLetter = { doc: Doc; error: string; attempts: number };\nexport type Progress = {\n  total: number;\n  queued: number;\n  inFlight: number;\n  succeeded: number;\n  failed: number;\n  skipped: number;\n};\n\nexport type QueueOptions = {\n  process: (doc: Doc, attempt: number) => Promise<void>;\n  concurrency: number;\n  maxAttempts?: number; // L2, default 3\n  backoffMs?: (attempt: number) => number; // L2, default 100 * 2^(attempt-1)\n  sleep?: (ms: number) => Promise<void>; // L2, default: real setTimeout\n  hash?: (content: string) => string; // L3, default: sha256 hex\n};\n\nexport class IngestionQueue {\n  constructor(opts: QueueOptions) {\n    throw new Error('TODO: implement IngestionQueue');\n  }\n\n  // L1 (L3: may return 'duplicate')\n  enqueue(doc: Doc): 'queued' | 'duplicate' {\n    throw new Error('TODO');\n  }\n\n  drain(): Promise<void> {\n    throw new Error('TODO');\n  }\n\n  // L2\n  deadLetters(): DeadLetter[] {\n    throw new Error('TODO');\n  }\n\n  retryDeadLetters(): number {\n    throw new Error('TODO');\n  }\n\n  // L3\n  progress(): Progress {\n    throw new Error('TODO');\n  }\n\n  onProgress(listener: (p: Progress) => void): () => void {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

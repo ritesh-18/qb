@@ -1,0 +1,129 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "099-course-schedule-ii",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "findOrder": [
+   "L1",
+   "L2"
+  ],
+  "scheduleBySemester": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "findOrder",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "numCourses",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "prerequisites",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "tuple",
+       "items": [
+        {
+         "t": "int"
+        },
+        {
+         "t": "int"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "int"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "scheduleBySemester",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "numCourses",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "prerequisites",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "tuple",
+       "items": [
+        {
+         "t": "int"
+        },
+        {
+         "t": "int"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "array",
+     "of": {
+      "t": "int"
+     }
+    }
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "findOrder"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// A prerequisite [a, b] means: you must take course b before course a.\n\n// L1 and L2: any order that takes every course after its prerequisites,\n// or [] if no such order exists. Throws RangeError for ids outside 0..numCourses-1.\n// L2 adds 100,000 courses, so avoid deep recursion.\nexport function findOrder(numCourses: number, prerequisites: [number, number][]): number[] {\n  throw new Error('TODO');\n}\n\n// L3: group courses into semesters. Each course goes in the earliest semester after all its\n// prerequisites; each semester is sorted ascending. Returns [] if there is a cycle.\nexport function scheduleBySemester(numCourses: number, prerequisites: [number, number][]): number[][] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

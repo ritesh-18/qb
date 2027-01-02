@@ -1,0 +1,376 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "016-rag-pipeline",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "REFUSAL": [
+   "L1",
+   "L3"
+  ],
+  "buildPrompt": [
+   "L1"
+  ],
+  "RagPipeline": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "parseCitations": [
+   "L2"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "const",
+   "name": "REFUSAL",
+   "user": false
+  },
+  {
+   "kind": "function",
+   "name": "buildPrompt",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "question",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "chunks",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Chunk"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "parseCitations",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "answer",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "chunks",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Chunk"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "citations",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Citation"
+       }
+      }
+     },
+     {
+      "name": "invalidCitations",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "class",
+   "name": "RagPipeline",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "RagOptions"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "answer",
+     "mutates": true,
+     "params": [
+      {
+       "name": "question",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "ref",
+       "name": "RagAnswer"
+      }
+     },
+     "async": true
+    },
+    {
+     "name": "answerJSON",
+     "mutates": true,
+     "params": [
+      {
+       "name": "question",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "string"
+      }
+     },
+     "async": true
+    }
+   ]
+  }
+ ],
+ "types": {
+  "Chunk": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "score",
+      "type": {
+       "t": "double"
+      }
+     }
+    ]
+   }
+  },
+  "Citation": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "n",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "chunkId",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  },
+  "RagOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "retriever",
+      "type": {
+       "t": "ref",
+       "name": "Retriever"
+      }
+     },
+     {
+      "name": "llm",
+      "type": {
+       "t": "ref",
+       "name": "Llm"
+      }
+     },
+     {
+      "name": "k",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     },
+     {
+      "name": "minScore",
+      "type": {
+       "t": "double"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "RagAnswer": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "answer",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "chunks",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Chunk"
+       }
+      }
+     },
+     {
+      "name": "citations",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Citation"
+       }
+      }
+     },
+     {
+      "name": "invalidCitations",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     },
+     {
+      "name": "grounded",
+      "type": {
+       "t": "bool"
+      }
+     },
+     {
+      "name": "refused",
+      "type": {
+       "t": "bool"
+      }
+     }
+    ]
+   }
+  },
+  "Retriever": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "query",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "k",
+      "type": {
+       "t": "int"
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Chunk"
+      }
+     }
+    }
+   }
+  },
+  "Llm": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "prompt",
+      "type": {
+       "t": "string"
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "string"
+     }
+    }
+   }
+  }
+ },
+ "throws": [
+  "RagPipeline",
+  "constructor",
+  "llmSaying",
+  "retrieverOf"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Chunk = { id: string; text: string; score: number };\nexport type Retriever = (query: string, k: number) => Promise<Chunk[]>;\nexport type Llm = (prompt: string) => Promise<string>;\nexport type Citation = { n: number; chunkId: string };\n\nexport type RagAnswer = {\n  answer: string;\n  chunks: Chunk[]; // the chunks shown to the LLM, numbered [1]..[n] in this order\n  citations: Citation[]; // L2\n  invalidCitations: number[]; // L2\n  grounded: boolean; // L2\n  refused: boolean; // L3\n};\n\nexport type RagOptions = { retriever: Retriever; llm: Llm; k?: number; minScore?: number /* L3 */ };\n\nexport const REFUSAL = \"I don't know based on the provided sources.\";\n\n// L1\nexport function buildPrompt(question: string, chunks: Chunk[]): string {\n  throw new Error('TODO');\n}\n\n// L2\nexport function parseCitations(answer: string, chunks: Chunk[]): { citations: Citation[]; invalidCitations: number[] } {\n  throw new Error('TODO');\n}\n\nexport class RagPipeline {\n  constructor(opts: RagOptions) {\n    throw new Error('TODO: implement RagPipeline');\n  }\n\n  // L1, extended in L2 (citations) and L3 (refusal)\n  async answer(question: string): Promise<RagAnswer> {\n    throw new Error('TODO');\n  }\n\n  // L3\n  async answerJSON(question: string): Promise<string> {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

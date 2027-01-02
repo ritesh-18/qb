@@ -4,6 +4,7 @@ import type { Response } from 'express';
 import { Redis } from 'ioredis';
 import type { z } from 'zod';
 import {
+  isLanguage,
   questionLevelIds,
   type AiChatSchema,
   type AiMessage,
@@ -19,7 +20,7 @@ import type { UserRow } from '../common/http.js';
 import { TooManyRequests } from '../common/http.js';
 import { localDate } from '../common/time.js';
 import { config } from '../config.js';
-import { ContentService } from '../content/content.service.js';
+import { ContentService, questionLanguages } from '../content/content.service.js';
 import { aiMessages, aiThreads, DB, type Db, progress, submissions, users } from '../db/db.js';
 import { EventsService } from '../events/events.service.js';
 import { rateLimit, REDIS } from '../redis/redis.module.js';
@@ -149,6 +150,8 @@ export class AiService {
       level: level && levelIds.includes(level) ? level : null,
       levelSection: q && level ? levelSection(q.readme, level) : null,
       files: run ? run.files : input.files,
+      // Debug / review talk about the run, so its language wins; otherwise what the editor says.
+      language: run ? (isLanguage(run.language) ? run.language : 'ts') : q && q.kind !== 'reading' ? (input.language && questionLanguages(q).includes(input.language) ? input.language : 'ts') : null,
       run: run
         ? { status: run.status, passed: run.passed ?? 0, total: run.total ?? 0, error: run.error, tests: run.tests ?? [], stdout: run.stdout ?? '' }
         : null,

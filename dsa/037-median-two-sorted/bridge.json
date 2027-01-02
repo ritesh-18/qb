@@ -1,0 +1,117 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "037-median-two-sorted",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "findMedianSortedArrays": [
+   "L1",
+   "L2"
+  ],
+  "kthOfTwoSorted": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "findMedianSortedArrays",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "kthOfTwoSorted",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "findMedianSortedArrays",
+  "kthOfTwoSorted"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n/** L1 (and L2: O(log(min(m, n)))). Median of the two sorted arrays combined. RangeError if both are empty. */\nexport function findMedianSortedArrays(a: number[], b: number[]): number {\n  throw new Error('TODO');\n}\n\n/** L3. k-th smallest (1-based) of the two sorted arrays combined. RangeError for a bad k. */\nexport function kthOfTwoSorted(a: number[], b: number[], k: number): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

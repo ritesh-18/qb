@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "028-decode-string",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "decodeString": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "decodedLength": [
+   "L2"
+  ],
+  "charAtDecoded": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "decodeString",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "s",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "decodedLength",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "s",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "long"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "charAtDecoded",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "s",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "long"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "charAtDecoded"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1: expand k[...] groups. Input is always well-formed.\nexport function decodeString(s: string): string {\n  throw new Error('TODO');\n}\n\n// L2: length of the decoded string, without building it.\nexport function decodedLength(s: string): number {\n  throw new Error('TODO');\n}\n\n// L3: the character at 0-based index k of the decoded string, without building it.\n// Throws RangeError if k is out of range.\nexport function charAtDecoded(s: string, k: number): string {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

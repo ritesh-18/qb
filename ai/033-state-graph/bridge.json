@@ -1,0 +1,620 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "033-state-graph",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "START": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "END": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "StateGraph": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "GraphRecursionError": [
+   "L2"
+  ],
+  "appendReducer": [
+   "L2",
+   "L3"
+  ],
+  "MemoryCheckpointer": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "const",
+   "name": "START",
+   "user": false
+  },
+  {
+   "kind": "const",
+   "name": "END",
+   "user": false
+  },
+  {
+   "kind": "class",
+   "name": "GraphRecursionError",
+   "user": false,
+   "role": "object",
+   "extends": "Error",
+   "ctor": {
+    "params": [
+     {
+      "name": "limit",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": []
+  },
+  {
+   "kind": "function",
+   "name": "appendReducer",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "current",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "unknown",
+        "runtime": [
+         "int",
+         "str"
+        ]
+       }
+      },
+      "undef": true
+     }
+    },
+    {
+     "name": "update",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "unknown",
+        "runtime": [
+         "int",
+         "str"
+        ]
+       }
+      },
+      "undef": true
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "unknown",
+     "runtime": [
+      "int",
+      "str"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "class",
+   "name": "MemoryCheckpointer",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": []
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "put",
+     "mutates": true,
+     "params": [
+      {
+       "name": "threadId",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "cp",
+       "type": {
+        "t": "ref",
+        "name": "Checkpoint"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "list",
+     "mutates": true,
+     "params": [
+      {
+       "name": "threadId",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Checkpoint"
+      }
+     }
+    },
+    {
+     "name": "clear",
+     "mutates": true,
+     "params": [
+      {
+       "name": "threadId",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    }
+   ],
+   "generic": [
+    "S"
+   ]
+  },
+  {
+   "kind": "class",
+   "name": "StateGraph",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "reducers",
+         "type": {
+          "t": "ref",
+          "name": "Reducers"
+         },
+         "optional": true
+        }
+       ]
+      },
+      "default": "{}"
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "addNode",
+     "mutates": true,
+     "params": [
+      {
+       "name": "name",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "fn",
+       "type": {
+        "t": "ref",
+        "name": "NodeFn"
+       }
+      }
+     ],
+     "ret": {
+      "t": "this"
+     }
+    },
+    {
+     "name": "addEdge",
+     "mutates": true,
+     "params": [
+      {
+       "name": "from",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "to",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "this"
+     }
+    },
+    {
+     "name": "addConditionalEdges",
+     "mutates": true,
+     "params": [
+      {
+       "name": "from",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "router",
+       "type": {
+        "t": "ref",
+        "name": "Router"
+       }
+      },
+      {
+       "name": "pathMap",
+       "type": {
+        "t": "record",
+        "k": {
+         "t": "string"
+        },
+        "v": {
+         "t": "string"
+        }
+       },
+       "optional": true
+      }
+     ],
+     "ret": {
+      "t": "this"
+     }
+    },
+    {
+     "name": "compile",
+     "mutates": true,
+     "params": [
+      {
+       "name": "opts",
+       "type": {
+        "t": "obj",
+        "fields": [
+         {
+          "name": "checkpointer",
+          "type": {
+           "t": "ref",
+           "name": "Checkpointer"
+          },
+          "optional": true
+         },
+         {
+          "name": "maxSteps",
+          "type": {
+           "t": "int"
+          },
+          "optional": true
+         }
+        ]
+       },
+       "default": "{}"
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "CompiledGraph"
+     }
+    }
+   ],
+   "generic": [
+    "S"
+   ]
+  },
+  {
+   "kind": "class",
+   "name": "CompiledGraph",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": []
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "invoke",
+     "mutates": true,
+     "params": [
+      {
+       "name": "input",
+       "type": {
+        "t": "unknown",
+        "runtime": [
+         "obj"
+        ]
+       }
+      },
+      {
+       "name": "opts",
+       "type": {
+        "t": "obj",
+        "fields": [
+         {
+          "name": "threadId",
+          "type": {
+           "t": "string"
+          },
+          "optional": true
+         }
+        ]
+       },
+       "default": "{}"
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "unknown",
+       "runtime": [
+        "obj"
+       ]
+      }
+     },
+     "async": true
+    },
+    {
+     "name": "resume",
+     "mutates": true,
+     "params": [
+      {
+       "name": "threadId",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "opts",
+       "type": {
+        "t": "obj",
+        "fields": [
+         {
+          "name": "fromStep",
+          "type": {
+           "t": "int"
+          },
+          "optional": true
+         }
+        ]
+       },
+       "default": "{}"
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "unknown",
+       "runtime": [
+        "obj"
+       ]
+      }
+     },
+     "async": true
+    },
+    {
+     "name": "getHistory",
+     "mutates": true,
+     "params": [
+      {
+       "name": "threadId",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Checkpoint"
+      }
+     }
+    }
+   ],
+   "generic": [
+    "S"
+   ]
+  }
+ ],
+ "types": {
+  "Checkpoint": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "step",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "state",
+      "type": {
+       "t": "unknown",
+       "runtime": [
+        "obj"
+       ]
+      }
+     },
+     {
+      "name": "next",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  },
+  "Reducers": {
+   "kind": "alias",
+   "type": {
+    "t": "unknown",
+    "ts": "{ [K in keyof S]?: Reducer<S[K]> }"
+   }
+  },
+  "NodeFn": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "state",
+      "type": {
+       "t": "unknown"
+      }
+     }
+    ],
+    "ret": {
+     "t": "union",
+     "of": [
+      {
+       "t": "ref",
+       "name": "Partial"
+      },
+      {
+       "t": "promise",
+       "of": {
+        "t": "ref",
+        "name": "Partial"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "Router": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "state",
+      "type": {
+       "t": "unknown"
+      }
+     }
+    ],
+    "ret": {
+     "t": "string"
+    }
+   }
+  },
+  "Checkpointer": {
+   "kind": "interface",
+   "fields": [],
+   "methods": [
+    {
+     "name": "put",
+     "params": [
+      {
+       "name": "threadId",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "cp",
+       "type": {
+        "t": "ref",
+        "name": "Checkpoint"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "list",
+     "params": [
+      {
+       "name": "threadId",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Checkpoint"
+      }
+     }
+    },
+    {
+     "name": "clear",
+     "params": [
+      {
+       "name": "threadId",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    }
+   ]
+  },
+  "CompiledGraph": {
+   "kind": "class"
+  },
+  "Partial": {
+   "kind": "external"
+  }
+ },
+ "throws": [
+  "addEdge",
+  "addNode",
+  "compile",
+  "nextAfter",
+  "requireCheckpointer",
+  "setEdge"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport const START = '__start__';\nexport const END = '__end__';\n\nexport type NodeFn<S> = (state: S) => Partial<S> | Promise<Partial<S>>;\nexport type Reducer<V> = (current: V, update: V) => V;\nexport type Reducers<S> = { [K in keyof S]?: Reducer<S[K]> };\nexport type Router<S> = (state: S) => string;\n\nexport class GraphRecursionError extends Error {\n  constructor(limit: number) {\n    super(`Graph exceeded maxSteps (${limit}) without reaching END`);\n    this.name = 'GraphRecursionError';\n  }\n}\n\n// L2\nexport function appendReducer<T>(current: T[] | undefined, update: T[] | undefined): T[] {\n  throw new Error('TODO');\n}\n\n// ---------- L3: checkpoints ----------\n\nexport type Checkpoint<S> = { step: number; state: S; next: string };\n\nexport interface Checkpointer<S> {\n  put(threadId: string, cp: Checkpoint<S>): void;\n  list(threadId: string): Checkpoint<S>[];\n  clear(threadId: string): void;\n}\n\n// L3\nexport class MemoryCheckpointer<S> implements Checkpointer<S> {\n  put(threadId: string, cp: Checkpoint<S>): void {\n    throw new Error('TODO');\n  }\n\n  list(threadId: string): Checkpoint<S>[] {\n    throw new Error('TODO');\n  }\n\n  clear(threadId: string): void {\n    throw new Error('TODO');\n  }\n}\n\nexport class StateGraph<S extends object> {\n  constructor(opts: { reducers?: Reducers<S> } = {}) { // reducers: L2\n    throw new Error('TODO');\n  }\n\n  addNode(name: string, fn: NodeFn<S>): this {\n    throw new Error('TODO');\n  }\n\n  addEdge(from: string, to: string): this {\n    throw new Error('TODO');\n  }\n\n  // L2\n  addConditionalEdges(from: string, router: Router<S>, pathMap?: Record<string, string>): this {\n    throw new Error('TODO');\n  }\n\n  // checkpointer: L3\n  compile(opts: { checkpointer?: Checkpointer<S>; maxSteps?: number } = {}): CompiledGraph<S> {\n    throw new Error('TODO');\n  }\n}\n\nexport class CompiledGraph<S extends object> {\n  // threadId: L3\n  async invoke(input: S, opts: { threadId?: string } = {}): Promise<S> {\n    throw new Error('TODO');\n  }\n\n  // L3\n  async resume(threadId: string, opts: { fromStep?: number } = {}): Promise<S> {\n    throw new Error('TODO');\n  }\n\n  // L3\n  getHistory(threadId: string): Checkpoint<S>[] {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

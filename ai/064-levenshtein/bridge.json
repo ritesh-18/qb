@@ -1,0 +1,265 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "064-levenshtein",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "levenshtein": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "damerauLevenshtein": [
+   "L2"
+  ],
+  "similarity": [
+   "L2"
+  ],
+  "boundedLevenshtein": [
+   "L3"
+  ],
+  "fuzzyMatch": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "levenshtein",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "damerauLevenshtein",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "similarity",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "SimilarityOptions"
+     },
+     "default": "{}"
+    }
+   ],
+   "ret": {
+    "t": "double"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "boundedLevenshtein",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "a",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "b",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "maxDistance",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "nullable",
+    "of": {
+     "t": "int"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "fuzzyMatch",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "query",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "candidates",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "opts",
+     "type": {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "maxDistance",
+        "type": {
+         "t": "int"
+        }
+       },
+       {
+        "name": "limit",
+        "type": {
+         "t": "int"
+        },
+        "optional": true
+       },
+       {
+        "name": "caseInsensitive",
+        "type": {
+         "t": "bool"
+        },
+        "optional": true
+       }
+      ]
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "FuzzyMatch"
+    }
+   }
+  }
+ ],
+ "types": {
+  "SimilarityOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "damerau",
+      "type": {
+       "t": "bool"
+      },
+      "optional": true
+     },
+     {
+      "name": "caseInsensitive",
+      "type": {
+       "t": "bool"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "FuzzyMatch": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "candidate",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "index",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "distance",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "boundedLevenshtein",
+  "fuzzyMatch"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\n// ---------- L1 ----------\n\nexport function levenshtein(a: string, b: string): number {\n  throw new Error('TODO');\n}\n\n// ---------- L2 ----------\n\nexport function damerauLevenshtein(a: string, b: string): number {\n  throw new Error('TODO');\n}\n\nexport type SimilarityOptions = { damerau?: boolean; caseInsensitive?: boolean };\n\nexport function similarity(a: string, b: string, opts: SimilarityOptions = {}): number {\n  throw new Error('TODO');\n}\n\n// ---------- L3 ----------\n\nexport function boundedLevenshtein(a: string, b: string, maxDistance: number): number | null {\n  throw new Error('TODO');\n}\n\nexport type FuzzyMatch = { candidate: string; index: number; distance: number };\n\nexport function fuzzyMatch(\n  query: string,\n  candidates: string[],\n  opts: { maxDistance: number; limit?: number; caseInsensitive?: boolean },\n): FuzzyMatch[] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

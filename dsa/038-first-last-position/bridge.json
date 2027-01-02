@@ -1,0 +1,118 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "038-first-last-position",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "searchRange": [
+   "L1",
+   "L2"
+  ],
+  "countInRange": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "searchRange",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "target",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "tuple",
+    "items": [
+     {
+      "t": "int"
+     },
+     {
+      "t": "int"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "function",
+   "name": "countInRange",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "lo",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "hi",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "countInRange"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n/** L1 (and L2: O(log n) even for long runs). [first, last] index of target, or [-1, -1]. */\nexport function searchRange(nums: number[], target: number): [number, number] {\n  throw new Error('TODO');\n}\n\n/** L3. How many elements x satisfy lo <= x <= hi. RangeError if lo > hi. */\nexport function countInRange(nums: number[], lo: number, hi: number): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

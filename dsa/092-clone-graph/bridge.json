@@ -1,0 +1,278 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "092-clone-graph",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "GraphNode": [
+   "L1",
+   "L3"
+  ],
+  "buildGraph": [
+   "L1",
+   "L2"
+  ],
+  "reachable": [
+   "L1",
+   "L2"
+  ],
+  "toAdjList": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "cloneGraph": [
+   "L1",
+   "L2"
+  ],
+  "buildNodes": [
+   "L2",
+   "L3"
+  ],
+  "cloneGraphs": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "GraphNode",
+   "user": false,
+   "role": "node",
+   "ctor": {
+    "params": [
+     {
+      "name": "val",
+      "type": {
+       "t": "int"
+      },
+      "default": "0"
+     },
+     {
+      "name": "neighbors",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "GraphNode"
+       }
+      },
+      "default": "[]"
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "val",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "neighbors",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "GraphNode"
+      }
+     }
+    }
+   ],
+   "methods": []
+  },
+  {
+   "kind": "function",
+   "name": "buildNodes",
+   "user": false,
+   "mutates": false,
+   "params": [
+    {
+     "name": "adj",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "GraphNode"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "buildGraph",
+   "user": false,
+   "mutates": false,
+   "params": [
+    {
+     "name": "adj",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "nullable",
+    "of": {
+     "t": "ref",
+     "name": "GraphNode"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "reachable",
+   "user": false,
+   "mutates": false,
+   "params": [
+    {
+     "name": "start",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "GraphNode"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "GraphNode"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "toAdjList",
+   "user": false,
+   "mutates": false,
+   "params": [
+    {
+     "name": "start",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "GraphNode"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "array",
+     "of": {
+      "t": "int"
+     }
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "cloneGraph",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "node",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "GraphNode"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "nullable",
+    "of": {
+     "t": "ref",
+     "name": "GraphNode"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "cloneGraphs",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nodes",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "GraphNode"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "ref",
+     "name": "GraphNode"
+    }
+   }
+  }
+ ],
+ "types": {
+  "GraphNode": {
+   "kind": "class"
+  }
+ },
+ "throws": [],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// ---------------------------------------------------------------------------\n// Given: finished helpers shared by the tests and by you. Don't change them.\n// ---------------------------------------------------------------------------\n\nexport class GraphNode {\n  val: number;\n  neighbors: GraphNode[];\n  constructor(val = 0, neighbors: GraphNode[] = []) {\n    this.val = val;\n    this.neighbors = neighbors;\n  }\n}\n\n/**\n * Given. Builds nodes 1..n from an adjacency list: adj[i] lists the values of\n * the neighbours of node i + 1, in order. Returns every node (index i holds value i + 1).\n */\nexport function buildNodes(adj: number[][]): GraphNode[] {\n  const nodes = adj.map((_, i) => new GraphNode(i + 1));\n  adj.forEach((list, i) => {\n    nodes[i]!.neighbors = list.map((v) => {\n      const n = nodes[v - 1];\n      if (!n) throw new RangeError(`node ${v} does not exist`);\n      return n;\n    });\n  });\n  return nodes;\n}\n\n/** Given. Builds the graph and returns node 1, or null for an empty list. */\nexport function buildGraph(adj: number[][]): GraphNode | null {\n  return buildNodes(adj)[0] ?? null;\n}\n\n/** Given. Every node reachable from `start`, in BFS order. Iterative, so safe on deep graphs. */\nexport function reachable(start: GraphNode | null): GraphNode[] {\n  if (!start) return [];\n  const seen = new Set<GraphNode>([start]);\n  const order: GraphNode[] = [start];\n  for (let i = 0; i < order.length; i++) {\n    for (const n of order[i]!.neighbors) {\n      if (!seen.has(n)) {\n        seen.add(n);\n        order.push(n);\n      }\n    }\n  }\n  return order;\n}\n\n/**\n * Given. The adjacency list of everything reachable from `start`: entry i lists the\n * neighbour values of the node with value i + 1 ([] if that node is not reachable).\n */\nexport function toAdjList(start: GraphNode | null): number[][] {\n  const nodes = reachable(start);\n  let max = 0;\n  for (const n of nodes) max = Math.max(max, n.val);\n  const adj: number[][] = Array.from({ length: max }, () => []);\n  for (const n of nodes) adj[n.val - 1] = n.neighbors.map((m) => m.val);\n  return adj;\n}\n\n// ---------------------------------------------------------------------------\n// Your code\n// ---------------------------------------------------------------------------\n\n// L1 and L2: deep-copy the graph reachable from `node`. L2 adds 100,000-node graphs,\n// so avoid deep recursion.\nexport function cloneGraph(node: GraphNode | null): GraphNode | null {\n  throw new Error('TODO');\n}\n\n// L3: clone several entry points at once, sharing one copy of every node.\nexport function cloneGraphs(nodes: GraphNode[]): GraphNode[] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

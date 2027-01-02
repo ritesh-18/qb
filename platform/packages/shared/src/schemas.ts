@@ -1,6 +1,6 @@
 // zod schemas (validation). Imported by the API; the web app imports them only where it validates.
 import { z } from 'zod';
-import { TRACKS, TODO_COLORS, MAX_FILE_BYTES, MAX_TOTAL_BYTES, LEVEL_IDS, AI_MODES, AI_MAX_MESSAGE, INTERVIEW_KINDS, INTERVIEW_VOICES } from './constants.js';
+import { LANGUAGES, TRACKS, TODO_COLORS, MAX_FILE_BYTES, MAX_TOTAL_BYTES, LEVEL_IDS, AI_MODES, AI_MAX_MESSAGE, INTERVIEW_KINDS, INTERVIEW_VOICES } from './constants.js';
 
 const email = z.string().trim().toLowerCase().email().max(200);
 const password = z.string().min(8, 'Use at least 8 characters').max(200);
@@ -38,8 +38,9 @@ export const UpdateProfileSchema = z.object({
 });
 export type UpdateProfileInput = z.infer<typeof UpdateProfileSchema>;
 
+// Any supported language's extension; the API then checks the names against the run's language.
 export const FileMapSchema = z
-  .record(z.string().regex(/^[A-Za-z0-9_\-./]+\.ts$/).max(120), z.string().max(MAX_FILE_BYTES))
+  .record(z.string().regex(/^[A-Za-z0-9_\-./]+\.(ts|js|py|java|cpp|h|hpp)$/, 'Unsupported file name').max(120), z.string().max(MAX_FILE_BYTES))
   .refine((f) => Object.keys(f).length > 0 && Object.keys(f).length <= 30, 'Between 1 and 30 files')
   .refine((f) => Object.keys(f).every((p) => !p.includes('..') && !p.startsWith('/')), 'Invalid path')
   .refine((f) => Object.values(f).reduce((n, s) => n + s.length, 0) <= MAX_TOTAL_BYTES, 'Code too large');
@@ -50,10 +51,12 @@ export const CreateSubmissionSchema = z.object({
   files: FileMapSchema,
   /** Level mode: run only this level's tests (describe blocks named "L1 · …"). */
   level: z.enum(LEVEL_IDS).nullable().default(null),
+  /** Language of `files`; the question must support it. */
+  language: z.enum(LANGUAGES).default('ts'),
 });
 export type CreateSubmissionInput = z.infer<typeof CreateSubmissionSchema>;
 
-export const SaveDraftSchema = z.object({ files: FileMapSchema.nullable() });
+export const SaveDraftSchema = z.object({ files: FileMapSchema.nullable(), language: z.enum(LANGUAGES).default('ts') });
 export const UpdateProgressSchema = z.object({
   bookmarked: z.boolean().optional(),
   notes: z.string().max(20_000).optional(),
@@ -155,6 +158,8 @@ export const AiChatSchema = z.object({
   hintStep: z.number().int().min(1).max(3).default(1),
   /** debug / review: the run to talk about. */
   submissionId: z.string().uuid().nullable().default(null),
+  /** The language the user is coding in (debug / review use the run's own language). */
+  language: z.enum(LANGUAGES).nullable().default(null),
   /** chat / hint: the code in the editor right now (optional, capped). */
   files: z
     .record(z.string().max(120), z.string().max(30_000))
@@ -175,6 +180,8 @@ export const StartInterviewSchema = z.object({
   /** Custom interviews: the parsed resume (required) and job description (optional). */
   resumeId: z.string().uuid().nullable().default(null),
   jdId: z.string().uuid().nullable().default(null),
+  /** Coding rounds: the language the candidate will code in (can change during the round). */
+  language: z.enum(LANGUAGES).default('ts'),
 });
 export type StartInterviewInput = z.input<typeof StartInterviewSchema>;
 
@@ -189,6 +196,8 @@ export const InterviewTurnSchema = z.object({
     .default(null),
   /** Coding rounds: the latest test run, summarised by the client. */
   run: z.string().max(4000).nullable().default(null),
+  /** Coding rounds: the language in the editor now. */
+  language: z.enum(LANGUAGES).nullable().default(null),
 });
 export type InterviewTurnInput = z.input<typeof InterviewTurnSchema>;
 

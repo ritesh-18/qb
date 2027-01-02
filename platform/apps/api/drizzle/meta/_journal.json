@@ -57,6 +57,13 @@
       "when": 1798526777075,
       "tag": "0007_resume_jd",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798876697534,
+      "tag": "0008_multi_language",
+      "breakpoints": true
     }
   ]
 }

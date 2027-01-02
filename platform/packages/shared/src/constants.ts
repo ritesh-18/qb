@@ -43,6 +43,68 @@ export interface QuestionSummary {
 
 export type FileMap = Record<string, string>; // relative path (e.g. "index.ts") -> content
 
+// ─── Languages ─────────────────────────────────────────────────────────────
+
+/** Languages a learner can solve a code question in. TypeScript is the bank's own language. */
+export const LANGUAGES = ['ts', 'js', 'python', 'java', 'cpp'] as const;
+export type Language = (typeof LANGUAGES)[number];
+
+export const LANGUAGE_LABELS: Record<Language, string> = { ts: 'TypeScript', js: 'JavaScript', python: 'Python', java: 'Java', cpp: 'C++' };
+/** Monaco editor language ids. */
+export const LANGUAGE_MONACO_IDS: Record<Language, string> = { ts: 'typescript', js: 'javascript', python: 'python', java: 'java', cpp: 'cpp' };
+/** File extensions a learner's files may have, per language. */
+export const LANGUAGE_EXTENSIONS: Record<Language, readonly string[]> = {
+  ts: ['.ts'],
+  js: ['.js'],
+  python: ['.py'],
+  java: ['.java'],
+  cpp: ['.cpp', '.h', '.hpp'],
+};
+/** The starter file of each non-TS language, in a question's starters/ folder (TS starters stay in src/). */
+export const LANGUAGE_STARTER_FILES: Record<Exclude<Language, 'ts'>, string> = { js: 'index.js', python: 'solution.py', java: 'Solution.java', cpp: 'solution.cpp' };
+
+export const isLanguage = (x: unknown): x is Language => typeof x === 'string' && (LANGUAGES as readonly string[]).includes(x);
+
+/** Language of a file path by its extension (for the editor), or null. Test files (*.test.ts) are TypeScript. */
+export function languageOfPath(path: string): Language | null {
+  const ext = /\.[a-z]+$/i.exec(path)?.[0]?.toLowerCase() ?? '';
+  for (const l of LANGUAGES) if (LANGUAGE_EXTENSIONS[l].includes(ext)) return l;
+  return null;
+}
+
+/**
+ * Checks a learner's file names for a language: right extensions, no "..", no absolute paths.
+ * Returns an error message, or null when the files are fine. Used by the API and the runner.
+ */
+export function checkLanguageFiles(language: Language, files: FileMap): string | null {
+  const exts = LANGUAGE_EXTENSIONS[language];
+  for (const path of Object.keys(files)) {
+    if (path.includes('..') || path.startsWith('/') || path.includes('\\')) return `Invalid file path "${path}".`;
+    if (!exts.some((e) => path.endsWith(e))) {
+      return `"${path}" is not a ${LANGUAGE_LABELS[language]} file. ${LANGUAGE_LABELS[language]} files must end in ${exts.join(', ')}.`;
+    }
+  }
+  return null;
+}
+
+/** One non-TS language in a question's bridge.json. */
+export interface BridgeLanguage {
+  /** Levels this language supports (e.g. ["L1", "L2"]). */
+  levels: LevelId[];
+  /** Shown next to unsupported levels, e.g. "L3 uses a generator: TypeScript/JavaScript only". */
+  note?: string;
+}
+
+/**
+ * A question's bridge.json: how the TypeScript tests call code in other languages. The platform reads only
+ * `languages`; the rest is for the sandbox, so the whole object is stored and sent with each run.
+ */
+export interface BridgeConfig {
+  version: number;
+  languages: Partial<Record<Language, BridgeLanguage>>;
+  [key: string]: unknown;
+}
+
 export interface QuestionProgress {
   status: QuestionStatus;
   bookmarked: boolean;
@@ -50,7 +112,10 @@ export interface QuestionProgress {
   bestPassed: number;
   bestTotal: number;
   levels: LevelResult[];
+  /** TypeScript draft (level mode: files prefixed "L1/", "L2/", ...). */
   draftFiles: FileMap | null;
+  /** Drafts in the other languages, same shape as draftFiles. */
+  langDrafts: Partial<Record<Language, FileMap>>;
   revealedAt: string | null;
   solvedAt: string | null;
   hintsUsed: number;
@@ -62,6 +127,16 @@ export interface QuestionDetail extends QuestionSummary {
   testFiles: FileMap; // visible tests, read-only in the editor
   hasChecks: boolean; // bug-squash: hidden checks exist
   hasSolution: boolean;
+  /** Languages this question can be solved in; always starts with "ts". */
+  languages: Language[];
+  /** Levels each non-TS language supports (level mode). A language missing here supports every level. */
+  langLevels: Partial<Record<Language, LevelId[]>>;
+  /** Optional note per non-TS language from bridge.json (e.g. why a level is TypeScript-only). */
+  langNotes: Partial<Record<Language, string>>;
+  /** Starter files of the non-TS languages (TS uses starterFiles). */
+  langStarters: Partial<Record<Language, FileMap>>;
+  /** The language the user last ran code in (any question), or null. */
+  preferredLanguage: Language | null;
   progress: QuestionProgress;
   prev: { id: string; title: string } | null;
   next: { id: string; title: string } | null;
@@ -70,6 +145,10 @@ export interface QuestionDetail extends QuestionSummary {
 export interface SolutionPayload {
   solutionMd: string;
   solutionFiles: FileMap;
+  /** Language of solutionFiles. */
+  language: Language;
+  /** True when another language was asked for but only the TypeScript solution exists. */
+  fallback: boolean;
 }
 
 // ─── Submissions ───────────────────────────────────────────────────────────
@@ -109,6 +188,7 @@ export interface Submission extends Partial<Omit<SubmissionResult, 'status'>> {
   questionId: string;
   mode: RunMode;
   level: LevelId | null;
+  language: Language;
   status: SubmissionStatus;
   createdAt: string;
   finishedAt: string | null;
@@ -121,6 +201,7 @@ export interface SubmissionListItem {
   questionTitle: string;
   mode: RunMode;
   level: LevelId | null;
+  language: Language;
   status: SubmissionStatus;
   passed: number | null;
   total: number | null;
@@ -133,12 +214,17 @@ export interface RunJobData {
   submissionId: string;
   questionId: string; // "sde/001-lru-cache"
   mode: RunMode;
-  files: FileMap; // user's src/ files
+  /** Language of `files`. */
+  language: Language;
+  files: FileMap; // the user's files (TS: src/ files; other languages: e.g. solution.py)
   /** Level mode: only tests under this level's describe block run. */
   level?: LevelId | null;
-  /** Community questions: their tests travel with the job (the sandbox image only has the Git bank). */
-  tests?: FileMap;
+  /** The question's tests, from the database (every question, so editing tests needs no image rebuild). */
+  tests: FileMap;
+  /** Hidden checks, in check mode only. */
   checks?: FileMap;
+  /** The question's bridge.json (how the tests call non-TS code), or null. */
+  bridge: BridgeConfig | null;
 }
 
 export const LEVEL_IDS = ['L1', 'L2', 'L3'] as const;
@@ -195,6 +281,8 @@ export interface User {
   reminderPrefs: ReminderPrefs;
   hasPassword: boolean;
   googleLinked: boolean;
+  /** Language the user last ran code in; the default for questions that support it. */
+  preferredLanguage: Language | null;
   createdAt: string;
 }
 
@@ -585,6 +673,8 @@ export interface InterviewBrief {
 }
 
 export interface InterviewSession extends Omit<InterviewSummary, 'turns'> {
+  /** Coding rounds: the language the candidate codes in. */
+  language: Language;
   /** Custom interviews: the resume / JD summary the interviewer works from. */
   brief: InterviewBrief | null;
   /** Question slug, for loading the editor in coding rounds. */

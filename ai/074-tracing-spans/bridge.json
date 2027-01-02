@@ -1,0 +1,584 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "074-tracing-spans",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L3"
+   ],
+   "note": "L1, L2 are TypeScript/JavaScript-only in Python for now: its tests tell null and undefined apart, and Python has only None."
+  }
+ },
+ "levels": {
+  "Tracer": [
+   "L1",
+   "L2",
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "Tracer",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "TracerOptions"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "startSpan",
+     "mutates": true,
+     "params": [
+      {
+       "name": "name",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "parent",
+       "type": {
+        "t": "ref",
+        "name": "Span"
+       },
+       "optional": true
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Span"
+     }
+    },
+    {
+     "name": "run",
+     "mutates": true,
+     "params": [
+      {
+       "name": "name",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "fn",
+       "type": {
+        "t": "fn",
+        "params": [
+         {
+          "name": "span",
+          "type": {
+           "t": "ref",
+           "name": "Span"
+          }
+         }
+        ],
+        "ret": {
+         "t": "union",
+         "of": [
+          {
+           "t": "unknown"
+          },
+          {
+           "t": "promise",
+           "of": {
+            "t": "unknown"
+           }
+          }
+         ]
+        }
+       }
+      },
+      {
+       "name": "parent",
+       "type": {
+        "t": "ref",
+        "name": "Span"
+       },
+       "optional": true
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "unknown",
+       "runtime": [
+        "int",
+        "str"
+       ]
+      }
+     },
+     "async": true
+    },
+    {
+     "name": "spans",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Span"
+      }
+     }
+    },
+    {
+     "name": "getSpan",
+     "mutates": true,
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "Span"
+      },
+      "undef": true
+     }
+    },
+    {
+     "name": "exportTree",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "SpanNode"
+      }
+     }
+    },
+    {
+     "name": "slowestPath",
+     "mutates": true,
+     "params": [
+      {
+       "name": "rootId",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "selfTime",
+     "mutates": true,
+     "params": [
+      {
+       "name": "id",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "totals",
+     "mutates": true,
+     "params": [
+      {
+       "name": "rootId",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Totals"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "TracerOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "now",
+     "type": {
+      "t": "fn",
+      "params": [],
+      "ret": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "pricing",
+     "type": {
+      "t": "record",
+      "k": {
+       "t": "string"
+      },
+      "v": {
+       "t": "ref",
+       "name": "ModelPrice"
+      }
+     },
+     "optional": true
+    }
+   ]
+  },
+  "Span": {
+   "kind": "interface",
+   "fields": [
+    {
+     "name": "id",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "name",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "parentId",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "startTime",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "endTime",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "int"
+      },
+      "undef": true
+     }
+    },
+    {
+     "name": "duration",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "int"
+      },
+      "undef": true
+     }
+    },
+    {
+     "name": "status",
+     "type": {
+      "t": "ref",
+      "name": "SpanStatus"
+     }
+    },
+    {
+     "name": "attributes",
+     "type": {
+      "t": "record",
+      "k": {
+       "t": "string"
+      },
+      "v": {
+       "t": "ref",
+       "name": "AttrValue"
+      }
+     }
+    }
+   ],
+   "methods": [
+    {
+     "name": "child",
+     "params": [
+      {
+       "name": "name",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Span"
+     }
+    },
+    {
+     "name": "end",
+     "params": [],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "setAttribute",
+     "params": [
+      {
+       "name": "key",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "value",
+       "type": {
+        "t": "ref",
+        "name": "AttrValue"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Span"
+     }
+    },
+    {
+     "name": "setAttributes",
+     "params": [
+      {
+       "name": "attrs",
+       "type": {
+        "t": "record",
+        "k": {
+         "t": "string"
+        },
+        "v": {
+         "t": "ref",
+         "name": "AttrValue"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Span"
+     }
+    },
+    {
+     "name": "recordLLM",
+     "params": [
+      {
+       "name": "usage",
+       "type": {
+        "t": "ref",
+        "name": "LLMUsage"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Span"
+     }
+    },
+    {
+     "name": "recordError",
+     "params": [
+      {
+       "name": "err",
+       "type": {
+        "t": "unknown"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Span"
+     }
+    }
+   ]
+  },
+  "SpanNode": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "id",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "name",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "duration",
+     "type": {
+      "t": "nullable",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "status",
+     "type": {
+      "t": "ref",
+      "name": "SpanStatus"
+     }
+    },
+    {
+     "name": "attributes",
+     "type": {
+      "t": "record",
+      "k": {
+       "t": "string"
+      },
+      "v": {
+       "t": "ref",
+       "name": "AttrValue"
+      }
+     }
+    },
+    {
+     "name": "children",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "SpanNode"
+      }
+     }
+    }
+   ]
+  },
+  "Totals": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "inputTokens",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "outputTokens",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "costUsd",
+     "type": {
+      "t": "double"
+     }
+    }
+   ]
+  },
+  "ModelPrice": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "inputPer1M",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "outputPer1M",
+     "type": {
+      "t": "int"
+     }
+    }
+   ]
+  },
+  "SpanStatus": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "unset",
+     "ok",
+     "error"
+    ]
+   }
+  },
+  "AttrValue": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "string"
+     },
+     {
+      "t": "int"
+     },
+     {
+      "t": "bool"
+     }
+    ]
+   }
+  },
+  "LLMUsage": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "model",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "inputTokens",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "outputTokens",
+     "type": {
+      "t": "int"
+     }
+    }
+   ]
+  }
+ },
+ "throws": [
+  "end",
+  "mustGet",
+  "recordLLM",
+  "setAttribute",
+  "slowestPath"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n// Tip: implement Span as a private class (for example `class SpanImpl implements Span`).\n\nexport type AttrValue = string | number | boolean;\nexport type SpanStatus = 'unset' | 'ok' | 'error';\n\nexport interface ModelPrice {\n  inputPer1M: number;\n  outputPer1M: number;\n}\n\nexport interface TracerOptions {\n  now: () => number;\n  /** L2: USD per 1M tokens, by model name. */\n  pricing?: Record<string, ModelPrice>;\n}\n\nexport interface LLMUsage {\n  model: string;\n  inputTokens: number;\n  outputTokens: number;\n}\n\nexport interface Span {\n  readonly id: string;\n  readonly name: string;\n  readonly parentId: string | null;\n  readonly startTime: number;\n  readonly endTime: number | undefined;\n  readonly duration: number | undefined;\n  readonly status: SpanStatus;\n  readonly attributes: Readonly<Record<string, AttrValue>>;\n  child(name: string): Span;\n  end(): void;\n  // L2\n  setAttribute(key: string, value: AttrValue): Span;\n  setAttributes(attrs: Record<string, AttrValue>): Span;\n  recordLLM(usage: LLMUsage): Span;\n  recordError(err: unknown): Span;\n}\n\nexport interface SpanNode {\n  id: string;\n  name: string;\n  duration: number | null;\n  status: SpanStatus;\n  attributes: Record<string, AttrValue>;\n  children: SpanNode[];\n}\n\nexport interface Totals {\n  inputTokens: number;\n  outputTokens: number;\n  costUsd: number;\n}\n\nexport class Tracer {\n  constructor(opts: TracerOptions) {\n    throw new Error('TODO: implement Tracer');\n  }\n\n  // L1\n  startSpan(name: string, parent?: Span): Span {\n    throw new Error('TODO');\n  }\n\n  async run<T>(name: string, fn: (span: Span) => T | Promise<T>, parent?: Span): Promise<T> {\n    throw new Error('TODO');\n  }\n\n  spans(): Span[] {\n    throw new Error('TODO');\n  }\n\n  getSpan(id: string): Span | undefined {\n    throw new Error('TODO');\n  }\n\n  // L3\n  exportTree(): SpanNode[] {\n    throw new Error('TODO');\n  }\n\n  slowestPath(rootId: string): string[] {\n    throw new Error('TODO');\n  }\n\n  selfTime(id: string): number {\n    throw new Error('TODO');\n  }\n\n  totals(rootId: string): Totals {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

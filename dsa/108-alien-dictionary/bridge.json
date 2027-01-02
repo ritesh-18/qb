@@ -1,0 +1,106 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "108-alien-dictionary",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "alienOrder": [
+   "L1",
+   "L2"
+  ],
+  "alienOrderDetails": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "alienOrder",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "words",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "alienOrderDetails",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "words",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "order",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "unique",
+      "type": {
+       "t": "bool"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "alienOrder"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n/** L1 + L2: any letter order consistent with the sorted word list, or '' if none exists. */\nexport function alienOrder(words: string[]): string {\n  throw new Error('TODO');\n}\n\n// L3: the alphabetically smallest valid order, and whether it is the only valid order.\nexport function alienOrderDetails(words: string[]): { order: string; unique: boolean } {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

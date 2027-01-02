@@ -1,0 +1,316 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "092-speculative-fallback",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "hedgedRequest": [
+   "L1"
+  ],
+  "Hedger": [
+   "L2",
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "hedgedRequest",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "primary",
+     "type": {
+      "t": "ref",
+      "name": "Attempt"
+     }
+    },
+    {
+     "name": "fallback",
+     "type": {
+      "t": "ref",
+      "name": "Attempt"
+     }
+    },
+    {
+     "name": "delayMs",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "promise",
+    "of": {
+     "t": "string"
+    }
+   }
+  },
+  {
+   "kind": "class",
+   "name": "Hedger",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "ref",
+       "name": "HedgerOptions"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "run",
+     "mutates": true,
+     "params": [
+      {
+       "name": "primary",
+       "type": {
+        "t": "ref",
+        "name": "Attempt"
+       }
+      },
+      {
+       "name": "fallback",
+       "type": {
+        "t": "ref",
+        "name": "Attempt"
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "ref",
+       "name": "HedgeResult"
+      }
+     }
+    },
+    {
+     "name": "stats",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "ref",
+      "name": "HedgeStats"
+     }
+    },
+    {
+     "name": "currentDelay",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "recordLatency",
+     "mutates": true,
+     "params": [
+      {
+       "name": "ms",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "Attempt": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "signal",
+      "type": {
+       "t": "ref",
+       "name": "AbortSignal"
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "unknown"
+     }
+    }
+   }
+  },
+  "HedgerOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "delayMs",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "now",
+     "type": {
+      "t": "fn",
+      "params": [],
+      "ret": {
+       "t": "int"
+      }
+     },
+     "optional": true
+    },
+    {
+     "name": "adaptive",
+     "type": {
+      "t": "ref",
+      "name": "AdaptiveOptions"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "HedgeResult": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "value",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "winner",
+     "type": {
+      "t": "ref",
+      "name": "Winner"
+     }
+    },
+    {
+     "name": "hedged",
+     "type": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "latencyMs",
+     "type": {
+      "t": "int"
+     }
+    }
+   ]
+  },
+  "HedgeStats": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "requests",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "hedged",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "primaryWins",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "fallbackWins",
+     "type": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "failures",
+     "type": {
+      "t": "int"
+     }
+    }
+   ]
+  },
+  "AbortSignal": {
+   "kind": "external"
+  },
+  "AdaptiveOptions": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "percentile",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "window",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "minSamples",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "minDelayMs",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    },
+    {
+     "name": "maxDelayMs",
+     "type": {
+      "t": "int"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "Winner": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "primary",
+     "fallback"
+    ]
+   }
+  }
+ },
+ "throws": [
+  "Hedger",
+  "constructor",
+  "hedgedRequest"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Attempt<T> = (signal: AbortSignal) => Promise<T>;\nexport type Winner = 'primary' | 'fallback';\n\nexport interface HedgeResult<T> {\n  value: T;\n  winner: Winner;\n  /** true if the fallback was started at all */\n  hedged: boolean;\n  latencyMs: number;\n}\n\nexport interface HedgeStats {\n  requests: number;\n  hedged: number;\n  primaryWins: number;\n  fallbackWins: number;\n  failures: number;\n}\n\nexport interface AdaptiveOptions {\n  percentile?: number; // default 95\n  window?: number; // default 100\n  minSamples?: number; // default 20\n  minDelayMs?: number; // default 0\n  maxDelayMs?: number; // default Infinity\n}\n\nexport interface HedgerOptions {\n  delayMs: number;\n  now?: () => number; // default Date.now\n  adaptive?: AdaptiveOptions; // L3\n}\n\n// L1\nexport function hedgedRequest<T>(primary: Attempt<T>, fallback: Attempt<T>, delayMs: number): Promise<T> {\n  throw new Error('TODO');\n}\n\nexport class Hedger {\n  constructor(opts: HedgerOptions) {\n    throw new Error('TODO: implement Hedger');\n  }\n\n  // L2\n  run<T>(primary: Attempt<T>, fallback: Attempt<T>): Promise<HedgeResult<T>> {\n    throw new Error('TODO');\n  }\n\n  stats(): HedgeStats {\n    throw new Error('TODO');\n  }\n\n  // L3\n  currentDelay(): number {\n    throw new Error('TODO');\n  }\n\n  recordLatency(ms: number): void {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

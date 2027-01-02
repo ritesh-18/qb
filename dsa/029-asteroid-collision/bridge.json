@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "029-asteroid-collision",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "asteroidCollision": [
+   "L1",
+   "L2"
+  ],
+  "robotCollisions": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "asteroidCollision",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "asteroids",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "long"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "long"
+    }
+   }
+  },
+  {
+   "kind": "function",
+   "name": "robotCollisions",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "positions",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "healths",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "directions",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "int"
+    }
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "asteroidCollision"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1 and L2: positive moves right, negative moves left. Throws RangeError for 0.\nexport function asteroidCollision(asteroids: number[]): number[] {\n  throw new Error('TODO');\n}\n\n// L3: robots with positions, healths and directions ('L' or 'R').\n// Returns the healths of the survivors, in input order.\nexport function robotCollisions(positions: number[], healths: number[], directions: string): number[] {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

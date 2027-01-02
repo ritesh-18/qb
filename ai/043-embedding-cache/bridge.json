@@ -1,0 +1,388 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "043-embedding-cache",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "EmbeddingCache": [
+   "L1",
+   "L2",
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "EmbeddingCache",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "capacity",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "model",
+      "type": {
+       "t": "string"
+      },
+      "default": "'default'"
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "size",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "has",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "get",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "nullable",
+      "of": {
+       "t": "ref",
+       "name": "Vector"
+      },
+      "undef": true
+     }
+    },
+    {
+     "name": "set",
+     "mutates": false,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "vector",
+       "type": {
+        "t": "ref",
+        "name": "Vector"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "keyFor",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "model",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "string"
+     },
+     "static": true
+    },
+    {
+     "name": "model",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "useModel",
+     "mutates": true,
+     "params": [
+      {
+       "name": "model",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "purgeOtherModels",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "getMany",
+     "mutates": false,
+     "params": [
+      {
+       "name": "texts",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "string"
+        }
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "BatchGetResult"
+     }
+    },
+    {
+     "name": "embedMany",
+     "mutates": false,
+     "params": [
+      {
+       "name": "texts",
+       "type": {
+        "t": "array",
+        "of": {
+         "t": "string"
+        }
+       }
+      },
+      {
+       "name": "embed",
+       "type": {
+        "t": "ref",
+        "name": "BatchEmbedder"
+       }
+      }
+     ],
+     "ret": {
+      "t": "promise",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Vector"
+       }
+      }
+     },
+     "async": true
+    },
+    {
+     "name": "toJSON",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "ref",
+      "name": "SerializedCache"
+     }
+    },
+    {
+     "name": "fromJSON",
+     "mutates": true,
+     "params": [
+      {
+       "name": "data",
+       "type": {
+        "t": "ref",
+        "name": "SerializedCache"
+       }
+      },
+      {
+       "name": "capacity",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "EmbeddingCache"
+     },
+     "static": true
+    }
+   ]
+  }
+ ],
+ "types": {
+  "Vector": {
+   "kind": "alias",
+   "type": {
+    "t": "array",
+    "of": {
+     "t": "int"
+    }
+   }
+  },
+  "BatchGetResult": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "found",
+     "type": {
+      "t": "map",
+      "k": {
+       "t": "string"
+      },
+      "v": {
+       "t": "ref",
+       "name": "Vector"
+      }
+     }
+    },
+    {
+     "name": "missing",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    }
+   ]
+  },
+  "BatchEmbedder": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "texts",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "string"
+       }
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "Vector"
+      }
+     }
+    }
+   }
+  },
+  "SerializedCache": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "version",
+     "type": {
+      "t": "literal",
+      "values": [
+       1
+      ]
+     }
+    },
+    {
+     "name": "model",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "entries",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "ref",
+       "name": "SerializedEntry"
+      }
+     }
+    }
+   ]
+  },
+  "EmbeddingCache": {
+   "kind": "class"
+  },
+  "SerializedEntry": {
+   "kind": "struct",
+   "fields": [
+    {
+     "name": "key",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "model",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "vector",
+     "type": {
+      "t": "ref",
+      "name": "Vector"
+     }
+    }
+   ]
+  }
+ },
+ "throws": [
+  "EmbeddingCache",
+  "constructor",
+  "fromJSON"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Vector = number[];\nexport type BatchEmbedder = (texts: string[]) => Promise<Vector[]>;\n\nexport interface SerializedEntry {\n  key: string;\n  model: string;\n  vector: Vector;\n}\n\nexport interface SerializedCache {\n  version: 1;\n  model: string;\n  /** Least recently used first. */\n  entries: SerializedEntry[];\n}\n\nexport interface BatchGetResult {\n  found: Map<string, Vector>;\n  missing: string[];\n}\n\nexport class EmbeddingCache {\n  constructor(capacity: number, model = 'default') {\n    throw new Error('TODO: implement EmbeddingCache');\n  }\n\n  // L1\n  get size(): number {\n    throw new Error('TODO');\n  }\n\n  has(text: string): boolean {\n    throw new Error('TODO');\n  }\n\n  get(text: string): Vector | undefined {\n    throw new Error('TODO');\n  }\n\n  set(text: string, vector: Vector): void {\n    throw new Error('TODO');\n  }\n\n  // L2\n  static keyFor(text: string, model: string): string {\n    throw new Error('TODO');\n  }\n\n  get model(): string {\n    throw new Error('TODO');\n  }\n\n  useModel(model: string): void {\n    throw new Error('TODO');\n  }\n\n  purgeOtherModels(): number {\n    throw new Error('TODO');\n  }\n\n  // L3\n  getMany(texts: string[]): BatchGetResult {\n    throw new Error('TODO');\n  }\n\n  async embedMany(texts: string[], embed: BatchEmbedder): Promise<Vector[]> {\n    throw new Error('TODO');\n  }\n\n  toJSON(): SerializedCache {\n    throw new Error('TODO');\n  }\n\n  static fromJSON(data: SerializedCache, capacity: number): EmbeddingCache {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

@@ -1,0 +1,429 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "068-prompt-injection-detector",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "DEFAULT_RULES": [
+   "L1"
+  ],
+  "normalize": [
+   "L1"
+  ],
+  "InjectionDetector": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "wrapUntrusted": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "const",
+   "name": "DEFAULT_RULES",
+   "user": false
+  },
+  {
+   "kind": "function",
+   "name": "normalize",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "wrapUntrusted",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "text",
+     "type": {
+      "t": "string"
+     }
+    },
+    {
+     "name": "source",
+     "type": {
+      "t": "literal",
+      "values": [
+       "retrieved",
+       "tool"
+      ]
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "class",
+   "name": "InjectionDetector",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "opts",
+      "type": {
+       "t": "obj",
+       "fields": [
+        {
+         "name": "rules",
+         "type": {
+          "t": "array",
+          "of": {
+           "t": "ref",
+           "name": "Rule"
+          }
+         },
+         "optional": true
+        },
+        {
+         "name": "threshold",
+         "type": {
+          "t": "double"
+         },
+         "optional": true
+        },
+        {
+         "name": "untrustedMultiplier",
+         "type": {
+          "t": "int"
+         },
+         "optional": true
+        }
+       ]
+      },
+      "default": "{}"
+     }
+    ]
+   },
+   "fields": [
+    {
+     "name": "threshold",
+     "type": {
+      "t": "double"
+     }
+    },
+    {
+     "name": "untrustedMultiplier",
+     "type": {
+      "t": "double"
+     }
+    }
+   ],
+   "methods": [
+    {
+     "name": "score",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Assessment"
+     }
+    },
+    {
+     "name": "isSuspicious",
+     "mutates": true,
+     "params": [
+      {
+       "name": "text",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "assess",
+     "mutates": true,
+     "params": [
+      {
+       "name": "input",
+       "type": {
+        "t": "obj",
+        "fields": [
+         {
+          "name": "source",
+          "type": {
+           "t": "ref",
+           "name": "Source"
+          }
+         },
+         {
+          "name": "text",
+          "type": {
+           "t": "string"
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Assessment"
+     }
+    },
+    {
+     "name": "decide",
+     "mutates": true,
+     "params": [
+      {
+       "name": "input",
+       "type": {
+        "t": "obj",
+        "fields": [
+         {
+          "name": "source",
+          "type": {
+           "t": "ref",
+           "name": "Source"
+          }
+         },
+         {
+          "name": "text",
+          "type": {
+           "t": "string"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "policy",
+       "type": {
+        "t": "ref",
+        "name": "Policy"
+       },
+       "default": "{ sanitizeAt: 0.3, blockAt: 0.7 }"
+      }
+     ],
+     "ret": {
+      "t": "ref",
+      "name": "Decision"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {
+  "Rule": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "pattern",
+      "type": {
+       "t": "ref",
+       "name": "RegExp"
+      }
+     },
+     {
+      "name": "weight",
+      "type": {
+       "t": "double"
+      }
+     },
+     {
+      "name": "sources",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Source"
+       }
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "Assessment": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "score",
+      "type": {
+       "t": "double"
+      }
+     },
+     {
+      "name": "matches",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "RuleMatch"
+       }
+      }
+     },
+     {
+      "name": "suspicious",
+      "type": {
+       "t": "bool"
+      }
+     }
+    ]
+   }
+  },
+  "Source": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "user",
+     "retrieved",
+     "tool"
+    ]
+   }
+  },
+  "Policy": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "sanitizeAt",
+      "type": {
+       "t": "double"
+      }
+     },
+     {
+      "name": "blockAt",
+      "type": {
+       "t": "double"
+      }
+     }
+    ]
+   }
+  },
+  "Decision": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "action",
+      "type": {
+       "t": "literal",
+       "values": [
+        "allow",
+        "sanitize",
+        "block"
+       ]
+      }
+     },
+     {
+      "name": "score",
+      "type": {
+       "t": "double"
+      }
+     },
+     {
+      "name": "matches",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "RuleMatch"
+       }
+      }
+     },
+     {
+      "name": "text",
+      "type": {
+       "t": "nullable",
+       "of": {
+        "t": "string"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "RegExp": {
+   "kind": "external"
+  },
+  "RuleMatch": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "rule",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "weight",
+      "type": {
+       "t": "double"
+      }
+     },
+     {
+      "name": "index",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "text",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [
+  "InjectionDetector",
+  "constructor",
+  "decide"
+ ],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type Source = 'user' | 'retrieved' | 'tool';\nexport type Rule = { id: string; pattern: RegExp; weight: number; sources?: Source[] };\nexport type RuleMatch = { rule: string; weight: number; index: number; text: string };\nexport type Assessment = { score: number; matches: RuleMatch[]; suspicious: boolean };\nexport type Policy = { sanitizeAt: number; blockAt: number };\nexport type Decision = {\n  action: 'allow' | 'sanitize' | 'block';\n  score: number;\n  matches: RuleMatch[];\n  text: string | null;\n};\n\n/** Fill in the rules described in the README (ids, patterns, weights, sources). */\nexport const DEFAULT_RULES: Rule[] = [];\n\n// L1\nexport function normalize(text: string): string {\n  throw new Error('TODO');\n}\n\n// L3\nexport function wrapUntrusted(text: string, source: 'retrieved' | 'tool'): string {\n  throw new Error('TODO');\n}\n\nexport class InjectionDetector {\n  readonly threshold: number = 0.5;\n  readonly untrustedMultiplier: number = 1.5;\n\n  constructor(opts: { rules?: Rule[]; threshold?: number; untrustedMultiplier?: number } = {}) {\n    throw new Error('TODO');\n  }\n\n  // ---------- L1 ----------\n\n  score(text: string): Assessment {\n    throw new Error('TODO');\n  }\n\n  isSuspicious(text: string): boolean {\n    throw new Error('TODO');\n  }\n\n  // ---------- L2 ----------\n\n  assess(input: { source: Source; text: string }): Assessment {\n    throw new Error('TODO');\n  }\n\n  // ---------- L3 ----------\n\n  decide(input: { source: Source; text: string }, policy: Policy = { sanitizeAt: 0.3, blockAt: 0.7 }): Decision {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}

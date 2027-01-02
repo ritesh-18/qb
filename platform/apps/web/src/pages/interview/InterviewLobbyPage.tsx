@@ -10,6 +10,8 @@ import { DocsPicker } from '@/components/interview/DocsPicker';
 import { errorMessage } from '@/lib/api';
 import { isPositive, KIND_LABEL, useDeleteInterview, useInterviewConfig, useInterviews, useStartInterview, VERDICT_LABEL } from '@/lib/interview';
 import { useQuestions } from '@/lib/queries';
+import { useAuth } from '@/lib/auth';
+import { lastLanguage } from '@/lib/languages';
 import { cn } from '@/lib/utils';
 
 const KINDS: { kind: InterviewKind; icon: LucideIcon; blurb: string; what: string }[] = [
@@ -28,6 +30,7 @@ export default function InterviewLobbyPage() {
   const cfg = useInterviewConfig();
   const list = useInterviews();
   const start = useStartInterview();
+  const { user } = useAuth();
   const del = useDeleteInterview();
 
   const saved = useMemo(() => {
@@ -70,6 +73,8 @@ export default function InterviewLobbyPage() {
         voice: voiceOn,
         resumeId: kind === 'custom' ? docs.resumeId || null : null,
         jdId: kind === 'custom' ? docs.jdId || null : null,
+        // Coding rounds start in the last language used; the room falls back to TypeScript if the question lacks it.
+        language: lastLanguage(user?.preferredLanguage),
       },
       {
         onSuccess: (s) => nav(`/interview/${s.id}`, { state: { voiceId: voicePick } }),

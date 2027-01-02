@@ -6,3 +6,5 @@
 !bug-squash/[0-9]*/checks
 !platform/sandbox/runner.mjs
 !platform/sandbox/vitest.config.mjs
+!platform/sandbox/bridge/runtime
+!platform/sandbox/bridge/runtime/**

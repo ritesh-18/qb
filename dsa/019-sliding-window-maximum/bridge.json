@@ -1,0 +1,159 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "019-sliding-window-maximum",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "maxSlidingWindow": [
+   "L1",
+   "L2"
+  ],
+  "SlidingWindowMax": [
+   "L3"
+  ],
+  "longestSubarrayWithinLimit": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "maxSlidingWindow",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "k",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "array",
+    "of": {
+     "t": "int"
+    }
+   }
+  },
+  {
+   "kind": "class",
+   "name": "SlidingWindowMax",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": [
+     {
+      "name": "k",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "push",
+     "mutates": true,
+     "params": [
+      {
+       "name": "x",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "max",
+     "mutates": true,
+     "params": [],
+     "ret": {
+      "t": "nullable",
+      "of": {
+       "t": "int"
+      },
+      "undef": true
+     }
+    }
+   ]
+  },
+  {
+   "kind": "function",
+   "name": "longestSubarrayWithinLimit",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    {
+     "name": "limit",
+     "type": {
+      "t": "int"
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "SlidingWindowMax",
+  "constructor",
+  "longestSubarrayWithinLimit",
+  "maxSlidingWindow"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n// L1 (must be O(n) for L2)\nexport function maxSlidingWindow(nums: number[], k: number): number[] {\n  throw new Error('TODO');\n}\n\n// L3\nexport class SlidingWindowMax {\n  constructor(k: number) {\n    throw new Error('TODO');\n  }\n\n  push(x: number): number {\n    throw new Error('TODO');\n  }\n\n  max(): number | undefined {\n    throw new Error('TODO');\n  }\n}\n\n// L3\nexport function longestSubarrayWithinLimit(nums: number[], limit: number): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

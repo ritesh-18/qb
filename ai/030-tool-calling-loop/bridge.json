@@ -1,0 +1,435 @@
+{
+ "version": 1,
+ "track": "ai",
+ "question": "030-tool-calling-loop",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1"
+   ],
+   "note": "L2, L3 are TypeScript/JavaScript-only in Python for now: its tests depend on JavaScript timers, promise timing, cancellation or concurrent calls, which don't cross the language bridge yet."
+  }
+ },
+ "levels": {
+  "runAgent": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "canonicalJson": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "canonicalJson",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "value",
+     "type": {
+      "t": "unknown",
+      "runtime": [
+       "obj"
+      ]
+     }
+    }
+   ],
+   "ret": {
+    "t": "string"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "runAgent",
+   "user": true,
+   "mutates": true,
+   "params": [
+    {
+     "name": "opts",
+     "type": {
+      "t": "ref",
+      "name": "AgentOptions"
+     }
+    }
+   ],
+   "ret": {
+    "t": "promise",
+    "of": {
+     "t": "ref",
+     "name": "AgentResult"
+    }
+   },
+   "async": true
+  }
+ ],
+ "types": {
+  "AgentOptions": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "llm",
+      "type": {
+       "t": "ref",
+       "name": "LLM"
+      }
+     },
+     {
+      "name": "tools",
+      "type": {
+       "t": "record",
+       "k": {
+        "t": "string"
+       },
+       "v": {
+        "t": "ref",
+        "name": "Tool"
+       }
+      }
+     },
+     {
+      "name": "messages",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Message"
+       }
+      }
+     },
+     {
+      "name": "maxSteps",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     },
+     {
+      "name": "maxConcurrency",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     },
+     {
+      "name": "maxTokens",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     },
+     {
+      "name": "maxRepeats",
+      "type": {
+       "t": "int"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "AgentResult": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "output",
+      "type": {
+       "t": "nullable",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "messages",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Message"
+       }
+      }
+     },
+     {
+      "name": "steps",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "stopReason",
+      "type": {
+       "t": "ref",
+       "name": "StopReason"
+      }
+     },
+     {
+      "name": "usage",
+      "type": {
+       "t": "ref",
+       "name": "Usage"
+      }
+     }
+    ]
+   }
+  },
+  "LLM": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "messages",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "Message"
+       }
+      }
+     }
+    ],
+    "ret": {
+     "t": "promise",
+     "of": {
+      "t": "ref",
+      "name": "LLMResponse"
+     }
+    }
+   }
+  },
+  "Tool": {
+   "kind": "alias",
+   "type": {
+    "t": "fn",
+    "params": [
+     {
+      "name": "args",
+      "type": {
+       "t": "record",
+       "k": {
+        "t": "string"
+       },
+       "v": {
+        "t": "unknown"
+       }
+      }
+     }
+    ],
+    "ret": {
+     "t": "union",
+     "of": [
+      {
+       "t": "unknown"
+      },
+      {
+       "t": "promise",
+       "of": {
+        "t": "unknown"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "Message": {
+   "kind": "alias",
+   "type": {
+    "t": "union",
+    "of": [
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "role",
+        "type": {
+         "t": "literal",
+         "values": [
+          "system",
+          "user"
+         ]
+        }
+       },
+       {
+        "name": "content",
+        "type": {
+         "t": "string"
+        }
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "role",
+        "type": {
+         "t": "literal",
+         "values": [
+          "assistant"
+         ]
+        }
+       },
+       {
+        "name": "content",
+        "type": {
+         "t": "nullable",
+         "of": {
+          "t": "string"
+         }
+        }
+       },
+       {
+        "name": "toolCalls",
+        "type": {
+         "t": "array",
+         "of": {
+          "t": "ref",
+          "name": "ToolCall"
+         }
+        },
+        "optional": true
+       }
+      ]
+     },
+     {
+      "t": "obj",
+      "fields": [
+       {
+        "name": "role",
+        "type": {
+         "t": "literal",
+         "values": [
+          "tool"
+         ]
+        }
+       },
+       {
+        "name": "toolCallId",
+        "type": {
+         "t": "string"
+        }
+       },
+       {
+        "name": "content",
+        "type": {
+         "t": "string"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "StopReason": {
+   "kind": "alias",
+   "type": {
+    "t": "literal",
+    "values": [
+     "done",
+     "max_steps",
+     "budget",
+     "repeated_call"
+    ]
+   }
+  },
+  "Usage": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "inputTokens",
+      "type": {
+       "t": "int"
+      }
+     },
+     {
+      "name": "outputTokens",
+      "type": {
+       "t": "int"
+      }
+     }
+    ]
+   }
+  },
+  "LLMResponse": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "content",
+      "type": {
+       "t": "nullable",
+       "of": {
+        "t": "string"
+       }
+      }
+     },
+     {
+      "name": "toolCalls",
+      "type": {
+       "t": "array",
+       "of": {
+        "t": "ref",
+        "name": "ToolCall"
+       }
+      },
+      "optional": true
+     },
+     {
+      "name": "usage",
+      "type": {
+       "t": "ref",
+       "name": "Usage"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  "ToolCall": {
+   "kind": "alias",
+   "type": {
+    "t": "obj",
+    "fields": [
+     {
+      "name": "id",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "name",
+      "type": {
+       "t": "string"
+      }
+     },
+     {
+      "name": "arguments",
+      "type": {
+       "t": "string"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "throws": [],
+ "starter": "// Write your solution here. Keep exported names and signatures.\n\nexport type ToolCall = { id: string; name: string; arguments: string };\nexport type Message =\n  | { role: 'system' | 'user'; content: string }\n  | { role: 'assistant'; content: string | null; toolCalls?: ToolCall[] }\n  | { role: 'tool'; toolCallId: string; content: string };\nexport type Usage = { inputTokens: number; outputTokens: number };\nexport type LLMResponse = { content: string | null; toolCalls?: ToolCall[]; usage?: Usage };\nexport type LLM = (messages: Message[]) => Promise<LLMResponse>;\nexport type Tool = (args: Record<string, unknown>) => unknown | Promise<unknown>;\nexport type StopReason = 'done' | 'max_steps' | 'budget' | 'repeated_call';\n\nexport type AgentOptions = {\n  llm: LLM;\n  tools: Record<string, Tool>;\n  messages: Message[];\n  maxSteps?: number; // L3, default 10\n  maxConcurrency?: number; // L2, default Infinity\n  maxTokens?: number; // L3, default: no budget\n  maxRepeats?: number; // L3, default 2\n};\nexport type AgentResult = {\n  output: string | null;\n  messages: Message[];\n  steps: number;\n  stopReason: StopReason;\n  usage: Usage;\n};\n\n// L3\nexport function canonicalJson(value: unknown): string {\n  throw new Error('TODO');\n}\n\nexport async function runAgent(opts: AgentOptions): Promise<AgentResult> {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

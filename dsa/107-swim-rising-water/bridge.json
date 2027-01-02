@@ -1,0 +1,99 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "107-swim-rising-water",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "swimInWater": [
+   "L1",
+   "L2"
+  ],
+  "minimumEffortPath": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "swimInWater",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "grid",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "minimumEffortPath",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "heights",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "array",
+       "of": {
+        "t": "int"
+       }
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "minimumEffortPath",
+  "swimInWater"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n/** L1 + L2: the smallest time t at which you can swim from the top-left to the bottom-right cell. */\nexport function swimInWater(grid: number[][]): number {\n  throw new Error('TODO');\n}\n\n// L3: Path With Minimum Effort — minimise the largest height step between neighbouring cells.\nexport function minimumEffortPath(heights: number[][]): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

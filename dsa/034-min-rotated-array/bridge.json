@@ -1,0 +1,117 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "034-min-rotated-array",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "findMin": [
+   "L1",
+   "L2"
+  ],
+  "findRotationCount": [
+   "L2"
+  ],
+  "findMinWithDuplicates": [
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "function",
+   "name": "findMin",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "findRotationCount",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  },
+  {
+   "kind": "function",
+   "name": "findMinWithDuplicates",
+   "user": true,
+   "mutates": false,
+   "params": [
+    {
+     "name": "nums",
+     "type": {
+      "t": "array",
+      "of": {
+       "t": "int"
+      }
+     }
+    }
+   ],
+   "ret": {
+    "t": "int"
+   }
+  }
+ ],
+ "types": {},
+ "throws": [
+  "findMin",
+  "findMinWithDuplicates",
+  "findRotationCount"
+ ],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\n/** L1 (and L2: O(log n)). Minimum of a rotated sorted array with no duplicates. RangeError if empty. */\nexport function findMin(nums: number[]): number {\n  throw new Error('TODO');\n}\n\n/** L2. Index of the minimum = how many times the sorted array was rotated to the right. */\nexport function findRotationCount(nums: number[]): number {\n  throw new Error('TODO');\n}\n\n/** L3. Minimum of a rotated sorted array that may contain duplicates. */\nexport function findMinWithDuplicates(nums: number[]): number {\n  throw new Error('TODO');\n}\n",
+ "recorded": true
+}

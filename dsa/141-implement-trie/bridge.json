@@ -1,0 +1,197 @@
+{
+ "version": 1,
+ "track": "dsa",
+ "question": "141-implement-trie",
+ "languages": {
+  "js": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "python": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "java": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "cpp": {
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  }
+ },
+ "levels": {
+  "Trie": [
+   "L1",
+   "L2",
+   "L3"
+  ]
+ },
+ "exports": [
+  {
+   "kind": "class",
+   "name": "Trie",
+   "user": true,
+   "role": "object",
+   "ctor": {
+    "params": []
+   },
+   "fields": [],
+   "methods": [
+    {
+     "name": "insert",
+     "mutates": true,
+     "params": [
+      {
+       "name": "word",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "void"
+     }
+    },
+    {
+     "name": "search",
+     "mutates": true,
+     "params": [
+      {
+       "name": "word",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "startsWith",
+     "mutates": true,
+     "params": [
+      {
+       "name": "prefix",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "size",
+     "getter": true,
+     "params": [],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "countWordsEqualTo",
+     "mutates": true,
+     "params": [
+      {
+       "name": "word",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "countWordsStartingWith",
+     "mutates": true,
+     "params": [
+      {
+       "name": "prefix",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "int"
+     }
+    },
+    {
+     "name": "erase",
+     "mutates": true,
+     "params": [
+      {
+       "name": "word",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    },
+    {
+     "name": "suggest",
+     "mutates": true,
+     "params": [
+      {
+       "name": "prefix",
+       "type": {
+        "t": "string"
+       }
+      },
+      {
+       "name": "k",
+       "type": {
+        "t": "int"
+       }
+      }
+     ],
+     "ret": {
+      "t": "array",
+      "of": {
+       "t": "string"
+      }
+     }
+    },
+    {
+     "name": "matchPattern",
+     "mutates": true,
+     "params": [
+      {
+       "name": "pattern",
+       "type": {
+        "t": "string"
+       }
+      }
+     ],
+     "ret": {
+      "t": "bool"
+     }
+    }
+   ]
+  }
+ ],
+ "types": {},
+ "throws": [],
+ "starter": "// Write your solution here. The tests import from this file.\n// Keep the exported names and signatures; change everything else freely.\n\nexport class Trie {\n  insert(word: string): void {\n    throw new Error('TODO');\n  }\n\n  search(word: string): boolean {\n    throw new Error('TODO');\n  }\n\n  startsWith(prefix: string): boolean {\n    throw new Error('TODO');\n  }\n\n  // L2\n  get size(): number {\n    throw new Error('TODO');\n  }\n\n  countWordsEqualTo(word: string): number {\n    throw new Error('TODO');\n  }\n\n  countWordsStartingWith(prefix: string): number {\n    throw new Error('TODO');\n  }\n\n  erase(word: string): boolean {\n    throw new Error('TODO');\n  }\n\n  // L3\n  suggest(prefix: string, k: number): string[] {\n    throw new Error('TODO');\n  }\n\n  matchPattern(pattern: string): boolean {\n    throw new Error('TODO');\n  }\n}\n",
+ "recorded": true
+}
